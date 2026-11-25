@@ -2,12 +2,12 @@
 
 Next.js frontend: App Router, TypeScript (strict), Tailwind CSS v4 and shadcn/ui (Radix). It is built as a static export: `next build` writes plain HTML/JS/CSS to `out/`, with no server at runtime.
 
-| Script | What it does |
-|---|---|
-| `pnpm dev` | Dev server on http://localhost:3000 |
-| `pnpm build` | Static export to `out/` |
-| `pnpm lint` | ESLint (`eslint-config-next`, `no-explicit-any` is an error) |
-| `pnpm typecheck` | Generates route types, then runs `tsc --noEmit` |
+| Script           | What it does                                               |
+| ---------------- | ---------------------------------------------------------- |
+| `pnpm dev`       | Dev server on http://localhost:3000                        |
+| `pnpm build`     | Static export to `out/`                                    |
+| `pnpm lint`      | ESLint with the shared `@devkit/config-eslint/next` preset |
+| `pnpm typecheck` | Generates route types, then runs `tsc --noEmit`            |
 
 Imports:
 

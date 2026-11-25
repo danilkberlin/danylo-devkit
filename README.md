@@ -14,15 +14,18 @@ pnpm install
 pnpm build
 ```
 
-| Script | What it does |
-|---|---|
-| `pnpm build` | Build all workspaces |
-| `pnpm dev` | Start dev servers |
-| `pnpm lint` | Lint all workspaces |
-| `pnpm typecheck` | Type-check all workspaces |
-| `pnpm test` | Run unit tests |
+| Script              | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `pnpm build`        | Build all workspaces                          |
+| `pnpm dev`          | Start dev servers                             |
+| `pnpm lint`         | Lint all workspaces                           |
+| `pnpm lint:fix`     | Lint and auto-fix (import order, unused code) |
+| `pnpm typecheck`    | Type-check all workspaces                     |
+| `pnpm test`         | Run unit tests                                |
+| `pnpm format`       | Format the repo with Prettier                 |
+| `pnpm format:check` | Check formatting without writing              |
 
-All scripts run through [Turborepo](https://turborepo.com), which caches results in `.turbo/`.
+Workspace scripts run through [Turborepo](https://turborepo.com), which caches results in `.turbo/`. Shared TypeScript and ESLint presets live in `packages/config-typescript` and `packages/config-eslint`; Prettier is configured once at the root.
 
 ## Repository layout
 

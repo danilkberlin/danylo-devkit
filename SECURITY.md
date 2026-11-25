@@ -20,10 +20,10 @@ Report privately through GitHub's [private vulnerability reporting](https://gith
 
 This is a single-maintainer project, so timelines are best effort:
 
-| Step | Target |
-|---|---|
-| Acknowledgement | within 7 days |
-| Initial assessment | within 14 days |
+| Step                                   | Target                                     |
+| -------------------------------------- | ------------------------------------------ |
+| Acknowledgement                        | within 7 days                              |
+| Initial assessment                     | within 14 days                             |
 | Fix or mitigation for confirmed issues | depends on severity; critical issues first |
 
 You will be kept informed while the issue is being fixed. Once a fix is released, the advisory is published and you are credited, unless you prefer to stay anonymous.
