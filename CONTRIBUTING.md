@@ -5,8 +5,9 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 ## Workflow
 
 - Branch from `main`: `feat/DK-123-short-name`, `fix/DK-123-short-name`, `chore/…`.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat(json-formatter): add key sorting (DK-100)`.
-- One ticket per pull request. PRs are squash-merged.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): subject`, e.g. `feat(json-formatter): add key sorting (DK-100)`. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. A `commit-msg` hook (husky + commitlint, installed by `pnpm install`) rejects other messages.
+- One ticket per pull request. PRs are squash-merged, so the **PR title becomes the commit on `main`** and must follow the same format.
+- Issues use the forms under **New issue** (bug, feature, new tool). Security problems go through [private reporting](SECURITY.md), never public issues.
 - Before pushing, run what CI runs:
 
   ```sh
@@ -17,12 +18,13 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and on every push to `main`. It has two parallel jobs:
-
-| Job (status check)             | Steps                                                                                  |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| `Lint, typecheck, test, build` | `pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test`, `build` |
-| `E2E`                          | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)       |
+| Workflow                                             | Runs on                                          | Job (status check)                                     | What it does                                                                                                               |
+| ---------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test`, `build`                                     |
+|                                                      |                                                  | `E2E`                                                  | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)                                           |
+| [`commitlint.yml`](.github/workflows/commitlint.yml) | PRs (also when the title is edited)              | `Conventional commits`                                 | commitlint on every commit in the PR and on the PR title                                                                   |
+| [`codeql.yml`](.github/workflows/codeql.yml)         | PRs, push to `main`, weekly                      | `Analyze (javascript-typescript)`, `Analyze (actions)` | CodeQL `security-extended` queries for the code and the workflows. Needs a public repository (or GitHub Advanced Security) |
+| [`labels.yml`](.github/workflows/labels.yml)         | Push to `main` when `labels.yml` changes, manual | `Sync labels`                                          | Syncs [`.github/labels.yml`](.github/labels.yml) to the repository; dry run on PRs                                         |
 
 - The pnpm store is cached by `actions/setup-node`, keyed on `pnpm-lock.yaml`.
 - The Turborepo cache (`.turbo/cache`) is saved per job and commit and restored from the most recent run, so unchanged packages are not rebuilt or retested.
@@ -30,21 +32,37 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 - Newer runs on the same PR cancel older ones.
 - Actions are pinned to commit SHAs (version in a comment).
 
+## Labels
+
+[`.github/labels.yml`](.github/labels.yml) is the source of truth: add, change or rename labels there (`from_name` renames without losing issues). Labels that aren't in the file are **deleted** on the next sync, including ones created in the GitHub UI.
+
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com) ([`.github/renovate.json`](.github/renovate.json)) opens update PRs on Monday mornings (Europe/Berlin), labelled `dependencies`. Releases must be 3 days old, GitHub Action SHA pins are kept up to date, monorepos (Next.js, Vitest, typescript-eslint, …) are grouped, and the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) issue lists everything pending. Held back on purpose, with the reason in the config:
+
+- ESLint 10: `eslint-config-next`'s plugins don't support it yet.
+- TypeScript 6.1+ and 7: typescript-eslint supports TypeScript < 6.1.
+- Node.js majors: upgraded by hand, LTS lines only.
+
+Remove a hold once its reason is gone.
+
 ## Branch protection for `main`
 
 Maintainers configure this once under **Settings → Rules → Rulesets → New ruleset → New branch ruleset**:
 
-| Setting                               | Value                                                                                                                              |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Ruleset name                          | `main`                                                                                                                             |
-| Enforcement status                    | Active                                                                                                                             |
-| Target branches                       | Include default branch                                                                                                             |
-| Restrict deletions                    | On                                                                                                                                 |
-| Block force pushes                    | On                                                                                                                                 |
-| Require linear history                | On                                                                                                                                 |
-| Require a pull request before merging | On: **1** required approval, dismiss stale approvals on new commits, require conversation resolution, allowed merge method: Squash |
-| Require status checks to pass         | On: require branches to be up to date; checks `Lint, typecheck, test, build` and `E2E` (source: GitHub Actions)                    |
+| Setting                               | Value                                                                                                                                   |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Ruleset name                          | `main`                                                                                                                                  |
+| Enforcement status                    | Active                                                                                                                                  |
+| Target branches                       | Include default branch                                                                                                                  |
+| Restrict deletions                    | On                                                                                                                                      |
+| Block force pushes                    | On                                                                                                                                      |
+| Require linear history                | On                                                                                                                                      |
+| Require a pull request before merging | On: **1** required approval, dismiss stale approvals on new commits, require conversation resolution, allowed merge method: Squash      |
+| Require status checks to pass         | On: require branches to be up to date; checks `Lint, typecheck, test, build`, `E2E` and `Conventional commits` (source: GitHub Actions) |
 
 The status checks only show up in the picker after the workflow has run once, so open a first PR before adding them.
+
+Also under **Settings → General → Pull Requests**: allow only **squash merging**, with the default commit message set to **Pull request title** (otherwise a single-commit PR uses the commit message instead of the checked title).
 
 GitHub doesn't let authors approve their own pull requests. While the project has a single maintainer, add **Repository admin** to the ruleset's bypass list with mode **For pull requests only**: the maintainer can merge their own green PRs, but direct pushes to `main` stay blocked.
