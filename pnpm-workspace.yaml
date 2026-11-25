@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Fail `pnpm install` when Node/pnpm don't match `engines` in package.json.
+engineStrict: true
