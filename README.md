@@ -37,6 +37,10 @@ apps/api     Laravel API (from release R6)
 packages/*   Shared packages and tool logic (@devkit/*)
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, CI and branch protection.
+
 ## License
 
 [MIT](LICENSE)
