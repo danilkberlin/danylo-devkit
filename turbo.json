@@ -20,6 +20,11 @@
       "dependsOn": ["transit"],
       "outputs": ["coverage/**"]
     },
+    "e2e": {
+      "dependsOn": ["build"],
+      "passThroughEnv": ["CI", "PLAYWRIGHT_*"],
+      "outputs": ["playwright-report/**", "test-results/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

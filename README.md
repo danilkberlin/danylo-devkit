@@ -12,6 +12,7 @@ Requirements:
 ```sh
 pnpm install
 pnpm build
+pnpm --filter @devkit/web e2e:install   # once: Playwright browsers for e2e tests
 ```
 
 | Script              | What it does                                  |
@@ -21,11 +22,12 @@ pnpm build
 | `pnpm lint`         | Lint all workspaces                           |
 | `pnpm lint:fix`     | Lint and auto-fix (import order, unused code) |
 | `pnpm typecheck`    | Type-check all workspaces                     |
-| `pnpm test`         | Run unit tests                                |
+| `pnpm test`         | Run unit tests (Vitest) with coverage         |
+| `pnpm e2e`          | Build, serve `out/` and run Playwright e2e    |
 | `pnpm format`       | Format the repo with Prettier                 |
 | `pnpm format:check` | Check formatting without writing              |
 
-Workspace scripts run through [Turborepo](https://turborepo.com), which caches results in `.turbo/`. Shared TypeScript and ESLint presets live in `packages/config-typescript` and `packages/config-eslint`; Prettier is configured once at the root.
+Workspace scripts run through [Turborepo](https://turborepo.com), which caches results in `.turbo/`. Shared TypeScript, ESLint and Vitest presets live in `packages/config-*`; Prettier is configured once at the root.
 
 ## Repository layout
 
