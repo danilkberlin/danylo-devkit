@@ -1,0 +1,151 @@
+# Source of truth for the repository's labels, synced by .github/workflows/labels.yml
+# on push to main. Labels missing from this file are deleted from the repository,
+# so add or rename labels here (use `from_name` to rename without losing issues).
+
+# Type
+- name: bug
+  color: "d73a4a"
+  description: Something isn't working
+- name: feature
+  color: "a2eeef"
+  description: Improvement to an existing tool or the site
+- name: tool
+  color: "1d76db"
+  description: A new tool, or work on a specific tool
+- name: spike
+  color: "fbca04"
+  description: Time-boxed research that ends with an ADR
+- name: dependencies
+  color: "0366d6"
+  description: Dependency updates (Renovate)
+
+# Status
+- name: needs-triage
+  color: "ededed"
+  description: New, not reviewed yet
+- name: good first issue
+  color: "7057ff"
+  description: Good for newcomers
+- name: help wanted
+  color: "008672"
+  description: Extra attention is needed
+- name: question
+  color: "d876e3"
+  description: Further information is requested
+- name: duplicate
+  color: "cfd3d7"
+  description: This issue or pull request already exists
+- name: invalid
+  color: "e4e669"
+  description: This doesn't seem right
+- name: wontfix
+  color: "ffffff"
+  description: This will not be worked on
+
+# Area
+- name: frontend
+  color: "c5def5"
+  description: Next.js app, UI components
+- name: backend
+  color: "c5def5"
+  description: Laravel API
+- name: infra
+  color: "c5def5"
+  description: Hosting, servers, deployment
+- name: ci
+  color: "c5def5"
+  description: GitHub Actions workflows
+- name: docs
+  color: "c5def5"
+  description: Documentation
+- name: testing
+  color: "c5def5"
+  description: Unit, e2e and other tests
+- name: security
+  color: "e99695"
+  description: Security hardening or a vulnerability fix
+- name: privacy
+  color: "e99695"
+  description: Keeping user data on the device
+- name: a11y
+  color: "c5def5"
+  description: Accessibility
+- name: performance
+  color: "c5def5"
+  description: Speed, bundle size, Core Web Vitals
+- name: seo
+  color: "c5def5"
+  description: Search engine optimization
+- name: i18n
+  color: "c5def5"
+  description: Internationalization and translations
+- name: design
+  color: "c5def5"
+  description: Visual design, design tokens
+- name: ux
+  color: "c5def5"
+  description: User experience and interaction
+- name: dx
+  color: "c5def5"
+  description: Developer experience and tooling
+- name: architecture
+  color: "c5def5"
+  description: Cross-cutting structure and contracts
+- name: editor
+  color: "c5def5"
+  description: Code editor (CodeMirror)
+- name: content
+  color: "c5def5"
+  description: Site copy and editorial content
+- name: analytics
+  color: "c5def5"
+  description: Privacy-friendly usage analytics
+- name: observability
+  color: "c5def5"
+  description: Monitoring, logging, error tracking
+- name: quality
+  color: "c5def5"
+  description: Code quality and maintenance
+- name: legal
+  color: "c5def5"
+  description: Impressum, privacy policy, licensing
+- name: marketing
+  color: "c5def5"
+  description: Launch and promotion
+- name: open-source
+  color: "c5def5"
+  description: Contributor experience and community
+
+# Domain
+- name: json
+  color: "d4c5f9"
+  description: JSON tools
+- name: http
+  color: "d4c5f9"
+  description: HTTP and API tools
+- name: database
+  color: "d4c5f9"
+  description: SQL and database tools
+- name: devops
+  color: "d4c5f9"
+  description: DevOps tools
+- name: webhooks
+  color: "d4c5f9"
+  description: Webhook Inspector and related tools
+- name: utility
+  color: "d4c5f9"
+  description: Encoding, time and other utilities
+
+# Story points
+- name: "sp:3"
+  color: "bfdadc"
+  description: "Story points: 3"
+- name: "sp:5"
+  color: "bfdadc"
+  description: "Story points: 5"
+- name: "sp:8"
+  color: "bfdadc"
+  description: "Story points: 8"
+- name: "sp:13"
+  color: "bfdadc"
+  description: "Story points: 13"

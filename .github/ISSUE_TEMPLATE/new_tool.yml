@@ -1,0 +1,74 @@
+name: New tool
+description: Propose a new developer tool for DevKit.
+labels: ["tool", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        DevKit tools are **privacy-first**: they run entirely in the browser unless a server is unavoidable (for example, receiving webhooks). Tell us what the tool does and why it's worth adding.
+
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: YAML ↔ JSON Converter
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - JSON
+        - Security & Auth
+        - HTTP & APIs
+        - Database
+        - DevOps
+        - Webhooks
+        - Utilities
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem it solves
+      description: Who needs it, and in what situation?
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and output
+      description: A small example of what goes in and what should come out.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runs-on
+    attributes:
+      label: Where can it run?
+      description: Tools that need a server are only added when the browser can't do the job.
+      options:
+        - Browser only (no data leaves the device)
+        - Needs a server
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing tools
+      description: Links to similar tools, and what they get wrong or what's missing.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this tool hasn't been proposed yet.
+          required: true
+        - label: I'd like to help build it.

@@ -1,0 +1,60 @@
+name: Feature request
+description: Suggest an improvement to an existing tool or the site.
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a completely new tool, use the **New tool** form instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - JSON
+        - Security & Auth
+        - HTTP & APIs
+        - Database
+        - DevOps
+        - Webhooks
+        - Utilities
+        - Site-wide (navigation, search, docs, …)
+    validations:
+      required: true
+
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Which tool is this about, if any?
+      placeholder: JSON Formatter
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work? Examples, sketches or screenshots help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this hasn't been requested yet.
+          required: true

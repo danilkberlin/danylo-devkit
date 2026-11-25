@@ -1,0 +1,82 @@
+name: Bug report
+description: Something doesn't work as expected.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        **Don't paste real secrets, tokens, credentials, production payloads or personal data.** Issues are public. Redact values or reproduce the problem with sample data.
+
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or page
+      description: Which tool or page is affected? A link helps.
+      placeholder: JWT Debugger, https://…/tools/jwt-debugger
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include error messages exactly as shown.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Paste the sample input below
+        3. Click …
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample-input
+    attributes:
+      label: Sample input (redacted)
+      description: The smallest input that reproduces the problem. Redact anything sensitive.
+      render: text
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      multiple: true
+      options:
+        - Chrome / Edge / other Chromium
+        - Firefox
+        - Safari
+        - Mobile browser
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser version and OS
+      placeholder: Firefox 159, macOS 26
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this hasn't been reported yet.
+          required: true
+        - label: I removed secrets and personal data from everything above.
+          required: true
