@@ -1,9 +1,13 @@
-import type { ComponentType } from "react";
-
 import type { CategorySlug } from "./categories";
 import type { IconName } from "./icons";
 
-/** Everything the site knows about a tool. Rules are checked in `validate.ts`. */
+/**
+ * Everything the site knows about a tool. Rules are checked in `validate.ts`.
+ *
+ * Manifests are plain data and never import the tool's UI, not even with `import()`:
+ * server components on every page read them, and Next.js would then ship the UI of
+ * all tools to all pages.
+ */
 export interface ToolManifest {
   /** Stable kebab-case id, used for storage keys and feedback. Never change it. */
   id: string;
@@ -28,8 +32,6 @@ export interface ToolManifest {
   popularity: number;
   /** Ids of related tools. */
   related: readonly string[];
-  /** Imports the tool's UI, so its code loads only on its own page. */
-  load: () => Promise<{ default: ComponentType }>;
 }
 
 type OptionalField = "keywords" | "featured" | "popularity" | "related";
