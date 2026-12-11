@@ -32,4 +32,11 @@ Texts:
 - Tool and category names are in their manifests, in English. Other languages can translate them under `manifests` in their catalog.
 - To add a language, add it to `src/i18n/config.ts` and create `messages/<locale>.json`. `pnpm build` then also writes `out/<locale>/` and fails when keys are missing. For development: `NEXT_PUBLIC_LOCALE=<locale> pnpm dev`. Why it works this way: [ADR-011](../../docs/adr/011-one-build-per-locale.md).
 
+Accessibility:
+
+- The root layout renders `<main id="content">` and the skip link, so pages start with a plain element, not with their own `<main>`.
+- Every focusable element shows a ring: `outline-none focus-visible:ring-3 focus-visible:ring-ring/50`. `tokens.test.ts` checks its contrast.
+- `prefers-reduced-motion` turns off all CSS animations and transitions, in `globals.css`. Animations in JavaScript must check it themselves.
+- `e2e/a11y.e2e.ts` runs axe in both themes and fails on serious and critical violations. Add new kinds of pages to its list.
+
 Static export rules: no API routes, server actions, middleware or `next/image` optimization. Dynamic routes need `generateStaticParams`.
