@@ -80,6 +80,13 @@
   /* Dims the page behind dialogs */
   --overlay: oklch(0 0 0 / 20%);
 
+  /* Code highlighting (packages/editor) */
+  --syntax-keyword: oklch(0.5 0.2 300);
+  --syntax-string: oklch(0.46 0.12 151);
+  --syntax-number: oklch(0.488 0.243 264.376);
+  --syntax-property: oklch(0.473 0.137 46.201);
+  --syntax-type: oklch(0.47 0.09 210);
+
   /* Data visualization */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -136,6 +143,12 @@
   --ring: oklch(0.556 0 0);
 
   --overlay: oklch(0 0 0 / 60%);
+
+  --syntax-keyword: oklch(0.79 0.13 305);
+  --syntax-string: oklch(0.792 0.15 151.711);
+  --syntax-number: oklch(0.78 0.12 254);
+  --syntax-property: oklch(0.828 0.13 70);
+  --syntax-type: oklch(0.82 0.1 205);
 
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -200,6 +213,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-property: var(--syntax-property);
+  --color-syntax-type: var(--syntax-type);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

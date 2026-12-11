@@ -48,6 +48,10 @@ const TEXT_ON_SURFACE: [text: string, surfaces: string[]][] = [
   ["sidebar-foreground", ["sidebar", "sidebar-accent"]],
   ["sidebar-primary-foreground", ["sidebar-primary"]],
   ["sidebar-accent-foreground", ["sidebar-accent"]],
+  ...["keyword", "string", "number", "property", "type"].map((name): [string, string[]] => [
+    `syntax-${name}`,
+    ["background", "muted"],
+  ]),
   ...STATUSES.flatMap((status): [string, string[]][] => [
     [status, ["background", "card", "popover", "muted"]],
     [`${status}-foreground`, [status]],

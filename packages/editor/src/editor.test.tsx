@@ -1,0 +1,141 @@
+import { forEachDiagnostic } from "@codemirror/lint";
+import { EditorView } from "@codemirror/view";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { createRef } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { Editor, type EditorHandle, type EditorProps } from "./index";
+
+afterEach(cleanup);
+
+function setup(props: Partial<EditorProps> = {}) {
+  const ref = createRef<EditorHandle>();
+  const all: EditorProps = { value: "", "aria-label": "Source", ref, ...props };
+  const { rerender, unmount } = render(<Editor {...all} />);
+  const textbox = screen.getByRole("textbox", { name: "Source" });
+  const view = EditorView.findFromDOM(textbox);
+  if (!view || !ref.current) throw new Error("editor not mounted");
+  return {
+    view,
+    handle: ref.current,
+    textbox,
+    unmount,
+    update: (next: Partial<EditorProps>) => {
+      rerender(<Editor {...all} {...next} />);
+    },
+  };
+}
+
+function diagnosticsOf(view: EditorView) {
+  const found: [from: number, to: number, severity: string, message: string][] = [];
+  forEachDiagnostic(view.state, (d, from, to) => found.push([from, to, d.severity, d.message]));
+  return found;
+}
+
+describe("Editor", () => {
+  it("shows the value and reports edits", () => {
+    const onChange = vi.fn();
+    const { view } = setup({ value: "abc", onChange });
+
+    view.dispatch({ changes: { from: 3, insert: "d" } });
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("abcd");
+  });
+
+  it("takes a new value without reporting it as an edit", () => {
+    const onChange = vi.fn();
+    const { view, update } = setup({ value: "abc", onChange });
+
+    update({ value: "xyz", onChange });
+
+    expect(view.state.doc.toString()).toBe("xyz");
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("restores the old value when the parent rejects an edit", () => {
+    const { view, update } = setup({ value: "abc" });
+
+    view.dispatch({ changes: { from: 0, insert: "!" } });
+    update({ value: "" });
+    update({ value: "abc" });
+
+    expect(view.state.doc.toString()).toBe("abc");
+  });
+
+  it("keeps the cursor when its own edit comes back as the value", () => {
+    const { view, update } = setup({ value: "abc" });
+    view.dispatch({ changes: { from: 1, insert: "X" }, selection: { anchor: 2 } });
+
+    update({ value: "aXbc" });
+
+    expect(view.state.selection.main.head).toBe(2);
+  });
+
+  it("switches read-only mode, label and placeholder", () => {
+    const { view, textbox, update } = setup();
+    expect(view.state.readOnly).toBe(false);
+
+    update({ readOnly: true, "aria-label": "Result", placeholder: "Nothing yet" });
+
+    expect(view.state.readOnly).toBe(true);
+    expect(textbox.getAttribute("aria-readonly")).toBe("true");
+    expect(textbox.getAttribute("aria-label")).toBe("Result");
+    expect(screen.getByText("Nothing yet")).toBeTruthy();
+  });
+
+  it("marks, replaces and clears diagnostics, clamped to the document", () => {
+    const { view, handle } = setup({ value: "{oops}" });
+
+    handle.setDiagnostics([{ from: 1, to: 5, severity: "error", message: "Unquoted key" }]);
+    expect(diagnosticsOf(view)).toEqual([[1, 5, "error", "Unquoted key"]]);
+
+    handle.setDiagnostics([{ from: 4, to: 99, severity: "warning", message: "Long" }]);
+    expect(diagnosticsOf(view)).toEqual([[4, 6, "warning", "Long"]]);
+
+    handle.setDiagnostics([]);
+    expect(diagnosticsOf(view)).toEqual([]);
+  });
+
+  it("moves the cursor to a line and column", () => {
+    const { view, handle } = setup({ value: "one\ntwo\nthree" });
+
+    handle.goTo({ line: 2, column: 3 });
+    expect(view.state.selection.main.head).toBe(6);
+    expect(view.hasFocus).toBe(true);
+
+    handle.goTo({ line: 99, column: 99 });
+    expect(view.state.selection.main.head).toBe(13);
+  });
+
+  // Brackets next to the cursor are marked in every language.
+  const highlighted = (view: EditorView) =>
+    view.contentDOM.querySelector(".cm-line span:not(.cm-matchingBracket)");
+
+  it("highlights once the language has loaded", async () => {
+    const { view, update } = setup({ value: '{"a": 1}', language: "json" });
+
+    await waitFor(() => {
+      expect(highlighted(view)).toBeTruthy();
+    });
+
+    update({ value: '{"a": 1}', language: "plain" });
+    await waitFor(() => {
+      expect(highlighted(view)).toBeNull();
+    });
+  });
+
+  it("can be removed while a language is loading", async () => {
+    const { unmount, handle } = setup({ language: "sql" });
+
+    unmount();
+    await act(async () => {
+      await import("@codemirror/lang-sql");
+    });
+
+    expect(() => {
+      handle.focus();
+      handle.goTo({ line: 1, column: 1 });
+      handle.setDiagnostics([]);
+    }).not.toThrow();
+  });
+});

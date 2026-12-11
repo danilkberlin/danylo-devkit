@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@devkit/core": "workspace:*",
+    "@devkit/editor": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "geist": "1.9.2",
