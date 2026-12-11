@@ -13,6 +13,7 @@ editor.current?.goTo({ line: 3, column: 7 });
 
 - It fills its container: give the container a height.
 - Languages: `json`, `sql`, `javascript`, `typescript`, `php`, `python`, `go`, `java`, `yaml`, `dotenv`, `plain`. Each is a separate chunk, loaded on first use.
+- Documents over 2 million characters (`HIGHLIGHT_LIMIT`) are shown without highlighting, so typing stays fast.
 - Colors come from the app's CSS variables, so it follows the theme. Syntax colors are the `--syntax-*` tokens in `apps/web/src/styles/tokens.css`.
 - Tab moves focus and doesn't indent, so keyboard users are never stuck in the editor.
 - `/dev/editor` in the web app has a live example.

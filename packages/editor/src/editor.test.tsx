@@ -4,7 +4,7 @@ import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Editor, type EditorHandle, type EditorProps } from "./index";
+import { Editor, type EditorHandle, type EditorProps, HIGHLIGHT_LIMIT } from "./index";
 
 afterEach(cleanup);
 
@@ -119,6 +119,19 @@ describe("Editor", () => {
     });
 
     update({ value: '{"a": 1}', language: "plain" });
+    await waitFor(() => {
+      expect(highlighted(view)).toBeNull();
+    });
+  });
+
+  it("stops highlighting above the size limit", async () => {
+    const { view, update } = setup({ value: '{"a": 1}', language: "json" });
+    await waitFor(() => {
+      expect(highlighted(view)).toBeTruthy();
+    });
+
+    update({ value: `{"a": 1}${" ".repeat(HIGHLIGHT_LIMIT)}`, language: "json" });
+
     await waitFor(() => {
       expect(highlighted(view)).toBeNull();
     });

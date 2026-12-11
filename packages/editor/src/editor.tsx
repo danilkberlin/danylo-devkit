@@ -22,6 +22,12 @@ import type { Position, Severity } from "@devkit/core";
 import { type EditorLanguage, loadLanguage } from "./languages";
 import { theme } from "./theme";
 
+/**
+ * Longer documents are shown without highlighting. Parsing them after every keystroke
+ * would take typing below 30 fps.
+ */
+export const HIGHLIGHT_LIMIT = 2_000_000;
+
 export interface EditorDiagnostic {
   /** Start and end as string offsets into the value. Equal offsets mark a point. */
   from: number;
@@ -168,9 +174,11 @@ export function Editor({
     });
   }, [label, readOnly, placeholder]);
 
+  const activeLanguage = value.length > HIGHLIGHT_LIMIT ? "plain" : language;
+
   useEffect(() => {
     let cancelled = false;
-    loadLanguage(language).then(
+    loadLanguage(activeLanguage).then(
       (extension) => {
         const compartment = compartmentsRef.current?.language;
         if (cancelled || !compartment) return;
@@ -183,7 +191,7 @@ export function Editor({
     return () => {
       cancelled = true;
     };
-  }, [language]);
+  }, [activeLanguage]);
 
   useImperativeHandle(
     ref,
