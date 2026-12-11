@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
+import { StatusPanel } from "@/components/tool/status-panel";
 import { SplitPane } from "@/components/workspace/split-pane";
 
 interface ToolLayoutProps {
@@ -9,8 +10,8 @@ interface ToolLayoutProps {
   toolbar?: ReactNode;
   input: { label: string; content: ReactNode };
   result: { label: string; content: ReactNode };
-  /** Errors, warnings or facts about the result, announced to screen readers. */
-  status?: ReactNode;
+  /** Outcome of the last run, announced to screen readers. */
+  status: ComponentProps<typeof StatusPanel>;
 }
 
 /** The interactive part of every tool: toolbar, input and result panes, status line. */
@@ -23,8 +24,8 @@ export function ToolLayout({ id, toolbar, input, result, status }: ToolLayoutPro
         </div>
       )}
       <SplitPane id={id} first={input} second={result} className="min-h-80 md:h-[32rem]" />
-      <div role="status" className="min-h-5 text-sm text-muted-foreground">
-        {status}
+      <div role="status" className="min-h-5 text-sm">
+        <StatusPanel {...status} />
       </div>
     </div>
   );

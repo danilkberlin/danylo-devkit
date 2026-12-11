@@ -1,0 +1,76 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { err, ok } from "@devkit/core";
+
+import { StatusPanel } from "@/components/tool/status-panel";
+import { formatDuration, timed } from "@/lib/timed";
+
+const failed = {
+  result: err({
+    code: "trailing-comma",
+    message: "Trailing comma.",
+    hint: "Remove the comma.",
+    line: 3,
+    column: 7,
+  }),
+  durationMs: 1,
+};
+
+describe("StatusPanel", () => {
+  it("shows the idle text before the first run", () => {
+    render(<StatusPanel run={null} idle="Waiting for input" />);
+
+    expect(screen.getByText("Waiting for input")).toBeInTheDocument();
+  });
+
+  it("shows an error with its hint and jumps to its position", async () => {
+    const user = userEvent.setup();
+    const onSelectPosition = vi.fn();
+    render(<StatusPanel run={failed} onSelectPosition={onSelectPosition} />);
+
+    expect(screen.getByText("Error:")).toBeInTheDocument();
+    expect(screen.getByText("Remove the comma.")).toBeInTheDocument();
+    expect(screen.queryByText(/Done in/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Line 3, column 7" }));
+    expect(onSelectPosition).toHaveBeenCalledExactlyOnceWith({ line: 3, column: 7 });
+  });
+
+  it("shows the position as text when there is nothing to jump to", () => {
+    render(<StatusPanel run={failed} />);
+
+    expect(screen.getByText(/Line 3, column 7/)).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("shows warnings and info next to the processing time", () => {
+    const result = ok("", [
+      { code: "a", message: "Duplicate key.", severity: "warning" },
+      { code: "b", message: "Sorted.", severity: "info" },
+    ]);
+    render(<StatusPanel run={{ result, durationMs: 12.4 }} />);
+
+    expect(screen.getByText("Warning:")).toBeInTheDocument();
+    expect(screen.getByText("Info:")).toBeInTheDocument();
+    expect(screen.getByText("Done in 12 ms")).toBeInTheDocument();
+  });
+});
+
+describe("timing", () => {
+  it("returns the result with its duration", () => {
+    const run = timed(() => ok(42));
+
+    expect(run.result).toEqual(ok(42));
+    expect(run.durationMs).toBeGreaterThanOrEqual(0);
+  });
+
+  it.each([
+    [0.2, "less than 1 ms"],
+    [12.4, "12 ms"],
+    [1530, "1.5 s"],
+  ])("formats %d ms", (ms, text) => {
+    expect(formatDuration(ms)).toBe(text);
+  });
+});
