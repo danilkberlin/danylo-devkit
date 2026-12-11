@@ -48,6 +48,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SplitPane } from "@/components/workspace/split-pane";
 
 const BUTTON_VARIANTS = [
   "default",
@@ -112,6 +113,7 @@ export function Showcase() {
       <Dialogs />
       <Menus />
       <Toasts />
+      <SplitPanes />
     </>
   );
 }
@@ -457,4 +459,28 @@ function Toasts() {
       </Row>
     </Section>
   );
+}
+
+function SplitPanes() {
+  return (
+    <Section title="Split pane">
+      <SplitPane
+        id="dev-horizontal"
+        className="md:h-48"
+        first={{ label: "Source", content: <DemoPane>First pane</DemoPane> }}
+        second={{ label: "Result", content: <DemoPane>Second pane</DemoPane> }}
+      />
+      <SplitPane
+        id="dev-vertical"
+        orientation="vertical"
+        className="md:h-72"
+        first={{ label: "Top", content: <DemoPane>Top pane</DemoPane> }}
+        second={{ label: "Bottom", content: <DemoPane>Bottom pane</DemoPane> }}
+      />
+    </Section>
+  );
+}
+
+function DemoPane({ children }: { children: ReactNode }) {
+  return <div className="h-full min-h-24 rounded-lg border bg-muted p-3">{children}</div>;
 }
