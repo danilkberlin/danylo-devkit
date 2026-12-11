@@ -1,10 +1,11 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { ShortcutsDialog } from "@/components/tool/actions/shortcuts-dialog";
 import { useRunShortcut } from "@/hooks/use-shortcut";
 import { shortcutKeys } from "@/lib/shortcuts";
+import { render } from "@/test/render";
 
 function Tool({ onRun, onInputKey }: { onRun: () => void; onInputKey?: () => void }) {
   useRunShortcut(onRun, "Format");

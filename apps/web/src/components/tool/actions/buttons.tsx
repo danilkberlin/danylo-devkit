@@ -8,6 +8,7 @@ import {
   RotateCcwIcon,
   UploadIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { type ComponentProps, useRef } from "react";
 import { toast } from "sonner";
 
@@ -32,13 +33,15 @@ function ActionButton({
 
 /** Copies text and confirms with a toast. Disabled when there is nothing to copy. */
 export function CopyButton({ text, ...props }: ActionProps & { text: string }) {
+  const t = useTranslations("actions");
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      toast.success("Copied to clipboard");
+      toast.success(t("copied"));
     } catch {
-      toast.error("Couldn’t copy", {
-        description: "Your browser blocked clipboard access. Select the text and copy it yourself.",
+      toast.error(t("copyFailed"), {
+        description: t("copyFailedHint"),
       });
     }
   };
@@ -46,7 +49,7 @@ export function CopyButton({ text, ...props }: ActionProps & { text: string }) {
   return (
     <ActionButton
       Icon={CopyIcon}
-      label="Copy"
+      label={t("copy")}
       disabled={text === ""}
       onClick={() => void copy()}
       {...props}
@@ -68,14 +71,16 @@ export function DownloadButton({
   mimeType = "text/plain",
   ...props
 }: DownloadButtonProps) {
+  const t = useTranslations("actions");
+
   return (
     <ActionButton
       Icon={DownloadIcon}
-      label="Download"
+      label={t("download")}
       disabled={text === ""}
       onClick={() => {
         downloadText(text, filename, mimeType);
-        toast.success(`Saved as ${filename}`);
+        toast.success(t("downloaded", { filename }));
       }}
       {...props}
     />
@@ -89,6 +94,7 @@ interface UploadButtonProps extends ActionProps {
 
 /** Opens a text file from disk. */
 export function UploadButton({ accept, onText, ...props }: UploadButtonProps) {
+  const t = useTranslations("actions");
   const inputRef = useRef<HTMLInputElement>(null);
   const openFile = useTextFile(accept, onText);
 
@@ -96,7 +102,7 @@ export function UploadButton({ accept, onText, ...props }: UploadButtonProps) {
     <>
       <ActionButton
         Icon={UploadIcon}
-        label="Upload"
+        label={t("upload")}
         onClick={() => {
           inputRef.current?.click();
         }}
@@ -120,11 +126,23 @@ export function UploadButton({ accept, onText, ...props }: UploadButtonProps) {
 }
 
 export function SampleButton({ onLoad, ...props }: ActionProps & { onLoad: () => void }) {
-  return <ActionButton Icon={FlaskConicalIcon} label="Load sample" onClick={onLoad} {...props} />;
+  const t = useTranslations("actions");
+
+  return (
+    <ActionButton Icon={FlaskConicalIcon} label={t("loadSample")} onClick={onLoad} {...props} />
+  );
 }
 
 export function ResetButton({ onReset, ...props }: ActionProps & { onReset: () => void }) {
+  const t = useTranslations("actions");
+
   return (
-    <ActionButton Icon={RotateCcwIcon} label="Reset" variant="ghost" onClick={onReset} {...props} />
+    <ActionButton
+      Icon={RotateCcwIcon}
+      label={t("reset")}
+      variant="ghost"
+      onClick={onReset}
+      {...props}
+    />
   );
 }
