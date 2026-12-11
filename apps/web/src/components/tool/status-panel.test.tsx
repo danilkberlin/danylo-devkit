@@ -1,11 +1,12 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { err, ok } from "@devkit/core";
 
 import { StatusPanel } from "@/components/tool/status-panel";
-import { formatDuration, timed } from "@/lib/timed";
+import { timed } from "@/lib/timed";
+import { render } from "@/test/render";
 
 const failed = {
   result: err({
@@ -58,19 +59,19 @@ describe("StatusPanel", () => {
   });
 });
 
-describe("timing", () => {
-  it("returns the result with its duration", () => {
-    const run = timed(() => ok(42));
+it.each([
+  [0.2, "Done in less than 1 ms"],
+  [12.4, "Done in 12 ms"],
+  [1530, "Done in 1.5 sec"],
+])("shows %d ms as %j", (durationMs, text) => {
+  render(<StatusPanel run={{ result: ok(""), durationMs }} />);
 
-    expect(run.result).toEqual(ok(42));
-    expect(run.durationMs).toBeGreaterThanOrEqual(0);
-  });
+  expect(screen.getByText(text)).toBeInTheDocument();
+});
 
-  it.each([
-    [0.2, "less than 1 ms"],
-    [12.4, "12 ms"],
-    [1530, "1.5 s"],
-  ])("formats %d ms", (ms, text) => {
-    expect(formatDuration(ms)).toBe(text);
-  });
+it("timed returns the result with its duration", () => {
+  const run = timed(() => ok(42));
+
+  expect(run.result).toEqual(ok(42));
+  expect(run.durationMs).toBeGreaterThanOrEqual(0);
 });
