@@ -1,0 +1,66 @@
+import { AxeBuilder } from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+/** Pages that stand for the rest. Add the catalog here once it exists. */
+const PAGES = [
+  { name: "home", path: "/" },
+  { name: "tool", path: "/tools/example" },
+  { name: "UI kit", path: "/dev/ui" },
+  { name: "editor", path: "/dev/editor" },
+  { name: "404", path: "/no-such-page" },
+];
+
+/** Serious and critical violations: what fails the check, and on which elements. */
+async function violations(page: Page): Promise<string[]> {
+  const { violations: found } = await new AxeBuilder({ page }).analyze();
+  return found
+    .filter(({ impact }) => impact === "serious" || impact === "critical")
+    .map(({ id, help, nodes }) => `${id}: ${help}\n${nodes.map((n) => n.html).join("\n")}`);
+}
+
+for (const { name, path } of PAGES) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`${name} page has no serious axe violations (${colorScheme})`, async ({ page }) => {
+      // Without motion, so that axe doesn't measure colors halfway through a transition.
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path, { waitUntil: "networkidle" });
+
+      expect(await violations(page)).toEqual([]);
+    });
+  }
+}
+
+test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
+  await page.goto("/");
+  const skipLink = page.getByRole("link", { name: "Skip to content" });
+  await expect(skipLink).toHaveCSS("opacity", "0");
+
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "View on GitHub" })).toBeFocused();
+});
+
+test("animations are off when the user prefers reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/dev/ui");
+  const running = () =>
+    page.evaluate(() =>
+      document
+        .getAnimations()
+        .map((animation) => Number(animation.effect?.getComputedTiming().activeDuration))
+        .filter((duration) => duration > 1),
+    );
+
+  await page.getByRole("button", { name: "Open dialog" }).click();
+  expect(await running()).toEqual([]);
+
+  // Closing still works: Radix waits for the end of the exit animation.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
