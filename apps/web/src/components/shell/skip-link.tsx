@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 
-/** Id of the `<main>` element in the root layout. */
-export const CONTENT_ID = "content";
+/** Id of the `<main>` element in the root layout. Long, so that no docs heading gets the same one. */
+export const CONTENT_ID = "main-content";
 
 /** First link on every page, visible only while focused: jumps past the navigation. */
 export function SkipLink() {

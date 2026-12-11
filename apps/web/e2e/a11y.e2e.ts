@@ -5,6 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 const PAGES = [
   { name: "home", path: "/" },
   { name: "tool", path: "/tools/json-formatter" },
+  { name: "docs", path: "/docs/guides/files" },
   { name: "UI kit", path: "/dev/ui" },
   { name: "editor", path: "/dev/editor" },
   { name: "404", path: "/no-such-page" },

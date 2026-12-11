@@ -1,0 +1,31 @@
+---
+title: Working with files
+description: Open files from your disk and save results.
+order: 20
+---
+
+## Open a file
+
+Press **Upload**, or drop a file on the input. In spite of the name, the file isn't sent anywhere: the browser reads it and gives its text to the tool.
+
+Files have to meet these conditions:
+
+- It is a type that the tool supports, for example `.json`.
+- It is at most 50 MB.
+- It is text in UTF-8 encoding.
+
+### Change the encoding
+
+If a tool can't read a file as text, it probably has a different encoding. This converts a file on Linux and macOS:
+
+```bash
+iconv -f ISO-8859-1 -t UTF-8 data.json > data-utf8.json
+```
+
+## Save a result
+
+**Download** saves the result to your downloads folder. **Copy** puts it on the clipboard.
+
+<Callout type="warning">
+  Results aren't kept. Save them before you close or reload the page.
+</Callout>
