@@ -13,7 +13,6 @@ export function makeTool(id: string, overrides: Partial<ToolManifest> = {}): Too
     status: "beta",
     runsOn: "client",
     addedAt: "2026-12-11",
-    load: () => Promise.resolve({ default: () => null }),
     ...overrides,
   });
 }

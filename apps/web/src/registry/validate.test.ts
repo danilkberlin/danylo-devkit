@@ -26,7 +26,6 @@ describe("validateTools", () => {
     ["no tags", { tags: [] }, /a: tags: /],
     ["unknown icon", { icon: "unicorn" as "braces" }, /a: icon: /],
     ["impossible date", { addedAt: "2026-02-30" }, /a: addedAt: /],
-    ["missing loader", { load: undefined }, /a: load: must be a function/],
     ["unknown field", { colour: "red" } as Partial<ToolManifest>, /a: manifest: .*colour/],
     ["unknown related tool", { related: ["b"] }, /a: related: unknown tool "b"/],
     ["itself as related", { related: ["a"] }, /a: related: lists itself/],

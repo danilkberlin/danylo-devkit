@@ -24,10 +24,6 @@ const manifestSchema: z.ZodType<ToolManifest> = z.strictObject({
   featured: z.boolean(),
   popularity: z.number().nonnegative(),
   related: z.array(kebabCase),
-  load: z.custom<ToolManifest["load"]>(
-    (value) => typeof value === "function",
-    "must be a function",
-  ),
 });
 
 /**
