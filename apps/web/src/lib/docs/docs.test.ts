@@ -6,11 +6,13 @@ import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { tools } from "@/registry/tools";
+import { makeTool } from "@/test/tool";
 
 import { getDocPages } from ".";
 import { compileMdx } from "./compile";
 import { parseFrontmatter } from "./frontmatter";
-import { flattenDocs, readDocs } from "./source";
+import { type DocPage, flattenDocs, readDocs } from "./source";
+import { checkToolDocs, getSection, TOOL_DOC_SECTIONS } from "./tool-docs";
 
 const doc = (title: string, order?: number) =>
   `---\ntitle: ${title}\ndescription: About ${title}.\n${order === undefined ? "" : `order: ${order}\n`}---\n\nText.\n`;
@@ -94,6 +96,52 @@ describe("compileMdx", () => {
     ["an unknown code language", "```nonsense\nx\n```", /a\.mdx: /],
   ])("rejects %s", async (_, source, message) => {
     await expect(compileMdx(source, "a.mdx")).rejects.toThrow(message);
+  });
+});
+
+describe("checkToolDocs", () => {
+  const tool = makeTool("json-diff");
+  const page = (sections: readonly string[], text = "Text."): DocPage => ({
+    title: "JSON Diff",
+    description: "Compares.",
+    order: 1,
+    slug: ["tools", "json-diff"],
+    href: "/docs/tools/json-diff",
+    file: "json-diff.mdx",
+    body: sections.map((title) => `## ${title}\n\n${text}\n`).join("\n"),
+  });
+  const check = (doc: DocPage) => () => {
+    checkToolDocs([doc], [tool]);
+  };
+  const [first, second, ...rest] = TOOL_DOC_SECTIONS;
+
+  it("accepts the template, also with headings inside code", () => {
+    expect(check(page(TOOL_DOC_SECTIONS, "```md\n## Not a section\n```"))).not.toThrow();
+  });
+
+  it.each([
+    ["a missing section", page([first, ...rest]), 'json-diff.mdx: missing section "What it does"'],
+    ["an extra section", page([...TOOL_DOC_SECTIONS, "More"]), 'unknown section "More"'],
+    ["an empty section", page(TOOL_DOC_SECTIONS, ""), 'empty section "FAQ"'],
+    ["the wrong order", page([second, first, ...rest]), "wrong order"],
+    ["a repeated section", page([...TOOL_DOC_SECTIONS, first]), "repeated"],
+  ])("rejects %s", (_, doc, message) => {
+    expect(check(doc)).toThrow(message);
+  });
+
+  it("needs one page per tool and one tool per page", () => {
+    expect(() => {
+      checkToolDocs([], [tool]);
+    }).toThrow("content/docs/tools/json-diff.mdx is missing");
+    expect(() => {
+      checkToolDocs([page(TOOL_DOC_SECTIONS)], []);
+    }).toThrow("there is no such tool");
+  });
+
+  it("finds the text of a section", () => {
+    expect(getSection(page(TOOL_DOC_SECTIONS, "### Why\n\nBecause."), "FAQ")).toBe(
+      "### Why\n\nBecause.",
+    );
   });
 });
 

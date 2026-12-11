@@ -33,6 +33,8 @@
     "beta": "Beta",
     "runsInBrowser": "Runs in your browser",
     "documentation": "Documentation",
+    "howToUse": "How to use",
+    "fullDocumentation": "Full documentation",
     "relatedTools": "Related tools",
     "loading": "Loading tool…",
     "toolbar": "Toolbar",

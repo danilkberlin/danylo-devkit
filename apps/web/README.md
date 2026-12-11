@@ -42,7 +42,7 @@ Accessibility:
 Tools:
 
 - `src/tools/json-formatter/` is the reference for new tools: manifest, UI, saved settings, unit and e2e tests. The logic is in `packages/tools-json`.
-- Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI).
+- Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI), and write its documentation, see below.
 - On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
 - Save settings, never the user's input.
 
@@ -51,6 +51,7 @@ Documentation (`/docs`):
 - Pages are MDX files in `content/docs/`, in English. The folders are the sidebar: `index.mdx` is the folder's own page, and every folder needs one.
 - Frontmatter: `title`, `description` (one sentence, at most 160 characters) and optionally `order`, the position among the siblings. Invalid frontmatter, unknown code languages and broken MDX fail the build; `pnpm test` also finds broken links between our pages.
 - Start sections with `##`; the page title comes from the frontmatter. `<Callout type="note | tip | warning">` needs no import.
+- Every tool needs `content/docs/tools/<slug>.mdx` with the 11 sections listed in `src/lib/docs/tool-docs.ts`, in that order. Missing, empty or extra sections fail the build and the tests. "How to use" is also shown on the tool's page, so it has to make sense on its own.
 - MDX is compiled while building (`src/lib/docs/`), so the browser gets plain HTML. Styles are in `src/styles/prose.css`.
 
 Static export rules: no API routes, server actions, middleware or `next/image` optimization. Dynamic routes need `generateStaticParams`.
