@@ -7,4 +7,5 @@ import type { ComponentType } from "react";
  */
 export const loaders: Readonly<Record<string, () => Promise<{ default: ComponentType }>>> = {
   example: () => import("@/tools/example/example-tool"),
+  "json-formatter": () => import("@/tools/json-formatter/json-formatter"),
 };
