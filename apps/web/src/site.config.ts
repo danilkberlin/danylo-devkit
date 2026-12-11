@@ -1,9 +1,14 @@
+import type messages from "../messages/en.json";
+
 const REPOSITORY_URL = "https://github.com/danilkberlin/danylo-devkit";
 const REPORT_BUG_URL = `${REPOSITORY_URL}/issues/new?template=bug_report.yml`;
 const REQUEST_FEATURE_URL = `${REPOSITORY_URL}/issues/new?template=feature_request.yml`;
 
+type NavKey = keyof (typeof messages)["nav"];
+
 export interface SiteLink {
-  label: string;
+  /** Label: key in the `nav` messages. */
+  key: NavKey;
   /** A path starting with `/`, or a full URL for other sites. */
   href: string;
 }
@@ -11,28 +16,26 @@ export interface SiteLink {
 /** Site name, navigation and external links: the one place to change them. */
 export const siteConfig = {
   name: "Danylo DevKit",
-  description: "Privacy-first developer tools that run in your browser.",
   repositoryUrl: REPOSITORY_URL,
   reportBugUrl: REPORT_BUG_URL,
   requestFeatureUrl: REQUEST_FEATURE_URL,
   headerLinks: [
-    { label: "Tools", href: "/tools" },
-    { label: "Categories", href: "/categories" },
-    { label: "Docs", href: "/docs" },
-    { label: "About", href: "/about" },
-    { label: "GitHub", href: REPOSITORY_URL },
+    { key: "tools", href: "/tools" },
+    { key: "categories", href: "/categories" },
+    { key: "docs", href: "/docs" },
+    { key: "about", href: "/about" },
+    { key: "github", href: REPOSITORY_URL },
   ],
   footerLinks: [
-    { label: "GitHub", href: REPOSITORY_URL },
-    { label: "Docs", href: "/docs" },
-    { label: "Report bug", href: REPORT_BUG_URL },
-    { label: "Request feature", href: REQUEST_FEATURE_URL },
-    { label: "About", href: "/about" },
-    { label: "License", href: `${REPOSITORY_URL}/blob/main/LICENSE` },
+    { key: "github", href: REPOSITORY_URL },
+    { key: "docs", href: "/docs" },
+    { key: "reportBug", href: REPORT_BUG_URL },
+    { key: "requestFeature", href: REQUEST_FEATURE_URL },
+    { key: "about", href: "/about" },
+    { key: "license", href: `${REPOSITORY_URL}/blob/main/LICENSE` },
   ],
 } as const satisfies {
   name: string;
-  description: string;
   repositoryUrl: string;
   reportBugUrl: string;
   requestFeatureUrl: string;
