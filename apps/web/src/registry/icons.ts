@@ -1,0 +1,26 @@
+import {
+  BracesIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  type LucideIcon,
+  ServerIcon,
+  ShieldIcon,
+  WebhookIcon,
+  WrenchIcon,
+} from "lucide-react";
+
+/**
+ * Icons that manifests and categories can name. Add new ones here: an explicit list
+ * keeps the rest of lucide out of the bundle.
+ */
+export const icons = {
+  braces: BracesIcon,
+  database: DatabaseIcon,
+  globe: GlobeIcon,
+  server: ServerIcon,
+  shield: ShieldIcon,
+  webhook: WebhookIcon,
+  wrench: WrenchIcon,
+} as const satisfies Record<string, LucideIcon>;
+
+export type IconName = keyof typeof icons;
