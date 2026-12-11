@@ -33,6 +33,14 @@ export default defineConfig({
       name: "mobile",
       use: { ...devices["Pixel 7"], viewport: { width: 360, height: 800 } },
     },
+    {
+      // Timing tests, `*.perf.ts`: after everything else, so nothing competes for the CPU.
+      name: "performance",
+      testMatch: /.*\.perf\.ts$/,
+      dependencies: ["chromium", "firefox", "webkit", "mobile"],
+      workers: 1,
+      use: { ...devices["Desktop Chrome"] },
+    },
   ],
   webServer: {
     // `serve` mimics Cloudflare Pages: clean URLs and 404.html for unknown paths.
