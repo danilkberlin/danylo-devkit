@@ -1,3 +1,4 @@
+export { offsetAt, type Position, positionAt } from "./position";
 export {
   type Err,
   err,
