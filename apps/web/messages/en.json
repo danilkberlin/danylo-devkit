@@ -77,17 +77,6 @@
     "show": "Show keyboard shortcuts",
     "run": "Run the tool"
   },
-  "exampleTool": {
-    "count": "Count",
-    "input": "Input",
-    "inputLabel": "Text to count",
-    "placeholder": "Type, paste or drop text…",
-    "result": "Result",
-    "idle": "Add text, then press Count",
-    "characters": "Characters",
-    "words": "Words",
-    "lines": "Lines"
-  },
   "jsonFormatter": {
     "format": "Format",
     "minify": "Minify",
