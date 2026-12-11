@@ -12,6 +12,8 @@
   }
   html {
     @apply font-sans;
+    /* Keeps focused elements and link targets clear of the sticky header. */
+    scroll-padding-top: calc(var(--space-unit) * 18);
   }
   body {
     @apply bg-background text-foreground;

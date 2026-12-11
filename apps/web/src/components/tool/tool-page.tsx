@@ -27,7 +27,7 @@ export function ToolPage({ tool, related, children, documentation }: ToolPagePro
   const category = useManifestText("categories", tool.category, getCategory(tool.category));
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <Icon className="size-6" aria-hidden="true" />
@@ -45,6 +45,6 @@ export function ToolPage({ tool, related, children, documentation }: ToolPagePro
       {documentation && <section aria-label={t("documentation")}>{documentation}</section>}
       <RelatedTools tools={related} />
       <ToolFeedback toolName={tool.name} />
-    </main>
+    </div>
   );
 }
