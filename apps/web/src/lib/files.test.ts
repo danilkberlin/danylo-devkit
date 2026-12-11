@@ -32,34 +32,28 @@ it("builds the accept attribute", () => {
 
 describe("readTextFile", () => {
   it("reads UTF-8 without the byte order mark", async () => {
-    const file = new File(["﻿Привіт 👋"], "a.json");
+    const file = new File(["\uFEFFПривіт 👋"], "a.json");
 
-    expect(await readTextFile(file, JSON_FILES)).toMatchObject({ ok: true, value: "Привіт 👋" });
+    expect(await readTextFile(file, JSON_FILES)).toEqual({ ok: true, text: "Привіт 👋" });
   });
 
-  it("explains a wrong file type", async () => {
-    expect(await readTextFile(new File([], "a.png"), JSON_FILES)).toMatchObject({
+  it("rejects other file types", async () => {
+    expect(await readTextFile(new File([], "a.png"), JSON_FILES)).toEqual({
       ok: false,
-      error: {
-        code: "file-type",
-        message: "“a.png” is not a JSON file.",
-        hint: "Supported: .json",
-      },
+      problem: "type",
     });
   });
 
   it("rejects binary content", async () => {
     const file = new File([new Uint8Array([0xff, 0xfe, 0x00])], "a.json");
 
-    expect(await readTextFile(file, JSON_FILES)).toMatchObject({ error: { code: "file-read" } });
+    expect(await readTextFile(file, JSON_FILES)).toEqual({ ok: false, problem: "encoding" });
   });
 
   it("rejects files over the limit without reading them", async () => {
     const file = new File([], "a.json");
     vi.spyOn(file, "size", "get").mockReturnValue(MAX_FILE_BYTES + 1);
 
-    expect(await readTextFile(file, JSON_FILES)).toMatchObject({
-      error: { code: "file-size", hint: "The limit is 50 MB." },
-    });
+    expect(await readTextFile(file, JSON_FILES)).toEqual({ ok: false, problem: "size" });
   });
 });
