@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { ok, type Result } from "@devkit/core";
@@ -20,20 +21,21 @@ import { TEXT_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
 
 interface Counts {
-  Characters: number;
-  Words: number;
-  Lines: number;
+  characters: number;
+  words: number;
+  lines: number;
 }
 
 function countText(text: string): Result<Counts> {
   return ok({
-    Characters: Array.from(text).length,
-    Words: text.match(/\S+/g)?.length ?? 0,
-    Lines: text === "" ? 0 : text.split("\n").length,
+    characters: Array.from(text).length,
+    words: text.match(/\S+/g)?.length ?? 0,
+    lines: text === "" ? 0 : text.split("\n").length,
   });
 }
 
 export default function ExampleTool() {
+  const t = useTranslations("exampleTool");
   const [text, setText] = useState("");
   const [run, setRun] = useState<Run<Counts> | null>(null);
 
@@ -44,9 +46,12 @@ export default function ExampleTool() {
     setText(next);
     setRun(null);
   };
-  useRunShortcut(count, "Count");
+  useRunShortcut(count, t("count"));
 
-  const rows = Object.entries(run?.result.ok ? run.result.value : {}) as [string, number][];
+  const counts = run?.result.ok ? run.result.value : null;
+  const rows = counts
+    ? (["characters", "words", "lines"] as const).map((key) => [t(key), counts[key]] as const)
+    : [];
   const output = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
 
   return (
@@ -54,7 +59,7 @@ export default function ExampleTool() {
       id="example"
       toolbar={
         <>
-          <Button onClick={count}>Count</Button>
+          <Button onClick={count}>{t("count")}</Button>
           <SampleButton
             onLoad={() => {
               replaceText("Hello DevKit\nSecond line");
@@ -72,12 +77,12 @@ export default function ExampleTool() {
         </>
       }
       input={{
-        label: "Input",
+        label: t("input"),
         content: (
           <FileDropZone accept={TEXT_FILES} onText={replaceText} className="h-full">
             <Textarea
-              aria-label="Text to count"
-              placeholder="Type, paste or drop text…"
+              aria-label={t("inputLabel")}
+              placeholder={t("placeholder")}
               value={text}
               onChange={(event) => {
                 replaceText(event.target.value);
@@ -88,7 +93,7 @@ export default function ExampleTool() {
         ),
       }}
       result={{
-        label: "Result",
+        label: t("result"),
         content: (
           <dl className="grid h-full min-h-80 content-start gap-3 rounded-lg border p-4 md:min-h-0">
             {rows.map(([label, value]) => (
@@ -100,7 +105,7 @@ export default function ExampleTool() {
           </dl>
         ),
       }}
-      status={{ run, idle: "Add text, then press Count" }}
+      status={{ run, idle: t("idle") }}
     />
   );
 }
