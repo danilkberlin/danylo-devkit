@@ -49,6 +49,24 @@ describe("SplitPane", () => {
     }
   });
 
+  it("lets the parent choose the pane for small screens", async () => {
+    const user = userEvent.setup();
+    const onActiveChange = vi.fn();
+    render(
+      <SplitPane
+        id="demo"
+        active="second"
+        onActiveChange={onActiveChange}
+        first={{ label: "Input", content: "Source" }}
+        second={{ label: "Output", content: "Result" }}
+      />,
+    );
+    expect(screen.getByRole("tab", { name: "Output" })).toHaveAttribute("aria-selected", "true");
+
+    await user.click(screen.getByRole("tab", { name: "Input" }));
+    expect(onActiveChange).toHaveBeenCalledWith("first");
+  });
+
   it("resizes with the keyboard and saves the position", async () => {
     const user = userEvent.setup();
     const splitter = renderPane();
