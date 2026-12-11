@@ -1,14 +1,17 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 import { loaders } from "@/registry/loaders";
 
 function ToolSkeleton() {
+  const t = useTranslations("toolPage");
+
   return (
     <div role="status" className="flex flex-col gap-3">
-      <span className="sr-only">Loading tool…</span>
+      <span className="sr-only">{t("loading")}</span>
       <div className="h-8 w-48 rounded-lg bg-muted motion-safe:animate-pulse" />
       <div className="grid gap-4 md:h-[32rem] md:grid-cols-2">
         <div className="min-h-80 rounded-lg bg-muted motion-safe:animate-pulse" />
