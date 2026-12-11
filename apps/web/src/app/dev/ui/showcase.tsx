@@ -4,7 +4,6 @@ import { BracesIcon, CopyIcon, TrashIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
 
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -101,10 +100,7 @@ function Field({ id, label, children }: { id: string; label: string; children: R
 export function Showcase() {
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">UI kit</h1>
-        <ThemeToggle />
-      </header>
+      <h1 className="text-2xl font-semibold tracking-tight">UI kit</h1>
       <Buttons />
       <TextFields />
       <Selects />
@@ -394,7 +390,7 @@ function Menus() {
       <Row>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline">Open menu</Button>
+            <Button variant="outline">Open dropdown</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-52">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>

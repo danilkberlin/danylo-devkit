@@ -39,7 +39,7 @@ test("overlays open and close", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
 
-  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("button", { name: "Open dropdown" }).click();
   await page.getByRole("menuitemcheckbox", { name: "Wrap lines" }).click();
   await expect(page.getByRole("menu")).toBeHidden();
 
