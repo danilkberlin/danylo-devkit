@@ -34,7 +34,7 @@ Texts:
 
 Accessibility:
 
-- The root layout renders `<main id="content">` and the skip link, so pages start with a plain element, not with their own `<main>`.
+- The root layout renders `<main id="main-content">` and the skip link, so pages start with a plain element, not with their own `<main>`.
 - Every focusable element shows a ring: `outline-none focus-visible:ring-3 focus-visible:ring-ring/50`. `tokens.test.ts` checks its contrast.
 - `prefers-reduced-motion` turns off all CSS animations and transitions, in `globals.css`. Animations in JavaScript must check it themselves.
 - `e2e/a11y.e2e.ts` runs axe in both themes and fails on serious and critical violations. Add new kinds of pages to its list.
@@ -45,5 +45,12 @@ Tools:
 - Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI).
 - On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
 - Save settings, never the user's input.
+
+Documentation (`/docs`):
+
+- Pages are MDX files in `content/docs/`, in English. The folders are the sidebar: `index.mdx` is the folder's own page, and every folder needs one.
+- Frontmatter: `title`, `description` (one sentence, at most 160 characters) and optionally `order`, the position among the siblings. Invalid frontmatter, unknown code languages and broken MDX fail the build; `pnpm test` also finds broken links between our pages.
+- Start sections with `##`; the page title comes from the frontmatter. `<Callout type="note | tip | warning">` needs no import.
+- MDX is compiled while building (`src/lib/docs/`), so the browser gets plain HTML. Styles are in `src/styles/prose.css`.
 
 Static export rules: no API routes, server actions, middleware or `next/image` optimization. Dynamic routes need `generateStaticParams`.
