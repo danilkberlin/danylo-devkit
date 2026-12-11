@@ -18,6 +18,20 @@ test("the tool's code loads only on its own page", async ({ page }) => {
   expect((await loadedScripts(page, PATH)).some((code) => code.includes(marker))).toBe(true);
 });
 
+test("short docs are collapsed and lead to the full page", async ({ page }) => {
+  await page.goto(PATH);
+  const docs = page.getByRole("region", { name: "Documentation" });
+  const link = docs.getByRole("link", { name: "Full documentation" });
+  await expect(link).toBeHidden();
+
+  await docs.getByText("How to use").click();
+  await expect(docs.getByRole("listitem").first()).toBeVisible();
+  await link.click();
+
+  await expect(page).toHaveURL(/\/docs\/tools\/json-formatter$/);
+  await expect(page.getByRole("heading", { level: 1, name: "JSON Formatter" })).toBeVisible();
+});
+
 test("unknown tools are 404", async ({ page }) => {
   expect((await page.goto("/tools/no-such-tool"))?.status()).toBe(404);
 });
