@@ -1,6 +1,7 @@
 {
   "extends": "@devkit/config-typescript/nextjs.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "paths": {
       "@/*": ["./src/*"]
     }

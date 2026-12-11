@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build.ts",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --coverage",
@@ -21,6 +21,7 @@
     "geist": "1.9.2",
     "lucide-react": "^1.79.0",
     "next": "16.4.6",
+    "next-intl": "^4.17.2",
     "radix-ui": "^1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
