@@ -77,6 +77,17 @@
     "show": "Show keyboard shortcuts",
     "run": "Run the tool"
   },
+  "docs": {
+    "sidebar": "Documentation",
+    "allPages": "All documentation pages",
+    "onThisPage": "On this page",
+    "pager": "Previous and next page",
+    "previous": "Previous",
+    "next": "Next",
+    "note": "Note",
+    "tip": "Tip",
+    "warning": "Warning"
+  },
   "jsonFormatter": {
     "format": "Format",
     "minify": "Minify",

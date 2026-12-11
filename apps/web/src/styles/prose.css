@@ -1,0 +1,65 @@
+/* Text written in MDX, where elements have no classes of their own. */
+
+@layer components {
+  .prose {
+    --shiki-foreground: var(--foreground);
+    --shiki-background: var(--background);
+    --shiki-token-constant: var(--syntax-number);
+    --shiki-token-string: var(--syntax-string);
+    --shiki-token-string-expression: var(--syntax-string);
+    --shiki-token-comment: var(--muted-foreground);
+    --shiki-token-keyword: var(--syntax-keyword);
+    --shiki-token-parameter: var(--foreground);
+    --shiki-token-function: var(--syntax-type);
+    --shiki-token-punctuation: var(--foreground);
+    --shiki-token-link: var(--syntax-string);
+
+    @apply max-w-3xl leading-7;
+
+    > * + * {
+      @apply mt-5;
+    }
+    h2 {
+      @apply mt-10 text-xl font-semibold tracking-tight;
+    }
+    h3 {
+      @apply mt-8 text-lg font-semibold tracking-tight;
+    }
+    > :first-child {
+      @apply mt-0;
+    }
+    :is(h2, h3) + * {
+      @apply mt-3;
+    }
+    ul {
+      @apply list-disc pl-6;
+    }
+    ol {
+      @apply list-decimal pl-6;
+    }
+    li + li {
+      @apply mt-1.5;
+    }
+    a {
+      @apply rounded-sm font-medium underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+    }
+    :not(pre) > code {
+      @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] wrap-anywhere;
+    }
+    .code-block {
+      @apply relative;
+    }
+    pre {
+      @apply overflow-x-auto rounded-lg border p-4 pr-24 font-mono text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+    }
+    table {
+      @apply w-full text-sm;
+    }
+    :is(th, td) {
+      @apply border-b px-3 py-2 text-left align-top;
+    }
+    th {
+      @apply font-medium;
+    }
+  }
+}
