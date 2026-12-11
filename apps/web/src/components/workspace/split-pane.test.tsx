@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SplitPane } from "@/components/workspace/split-pane";
 import { SPLIT_STORAGE_PREFIX } from "@/lib/split-ratio";
+import { render } from "@/test/render";
 
 const saved = () => localStorage.getItem(`${SPLIT_STORAGE_PREFIX}demo`);
 

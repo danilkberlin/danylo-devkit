@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -52,6 +53,7 @@ export function SplitPane({
   orientation = "horizontal",
   className,
 }: SplitPaneProps) {
+  const t = useTranslations("toolPage");
   const savedRatio = useSyncExternalStore(
     subscribeToRatio,
     () => getRatio(id),
@@ -132,7 +134,7 @@ export function SplitPane({
       <div
         role="separator"
         tabIndex={0}
-        aria-label={`Resize ${first.label} and ${second.label}`}
+        aria-label={t("resize", { first: first.label, second: second.label })}
         aria-controls={firstPaneId}
         aria-orientation={isHorizontal ? "vertical" : "horizontal"}
         aria-valuenow={ratio}

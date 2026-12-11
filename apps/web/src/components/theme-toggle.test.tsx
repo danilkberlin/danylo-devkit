@@ -1,8 +1,9 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { setTheme, THEME_STORAGE_KEY } from "@/lib/theme";
+import { render } from "@/test/render";
 import { mockSystemTheme } from "@/test/system-theme";
 
 import { ThemeToggle } from "./theme-toggle";
