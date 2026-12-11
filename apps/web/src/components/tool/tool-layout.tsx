@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 
 import { StatusPanel } from "@/components/tool/status-panel";
-import { SplitPane } from "@/components/workspace/split-pane";
+import { type PaneName, SplitPane } from "@/components/workspace/split-pane";
 
 interface ToolLayoutProps {
   /** Tool id; the split position is saved per tool. */
@@ -11,12 +11,23 @@ interface ToolLayoutProps {
   toolbar?: ReactNode;
   input: { label: string; content: ReactNode };
   result: { label: string; content: ReactNode };
+  /** The pane shown on small screens, where the other one is behind a tab. */
+  activePane?: PaneName;
+  onActivePaneChange?: (pane: PaneName) => void;
   /** Outcome of the last run, announced to screen readers. */
   status: ComponentProps<typeof StatusPanel>;
 }
 
 /** The interactive part of every tool: toolbar, input and result panes, status line. */
-export function ToolLayout({ id, toolbar, input, result, status }: ToolLayoutProps) {
+export function ToolLayout({
+  id,
+  toolbar,
+  input,
+  result,
+  activePane,
+  onActivePaneChange,
+  status,
+}: ToolLayoutProps) {
   const t = useTranslations("toolPage");
 
   return (
@@ -26,7 +37,14 @@ export function ToolLayout({ id, toolbar, input, result, status }: ToolLayoutPro
           {toolbar}
         </div>
       )}
-      <SplitPane id={id} first={input} second={result} className="min-h-80 md:h-[32rem]" />
+      <SplitPane
+        id={id}
+        first={input}
+        second={result}
+        active={activePane}
+        onActiveChange={onActivePaneChange}
+        className="min-h-80 md:h-[32rem]"
+      />
       <div role="status" className="min-h-5 text-sm">
         <StatusPanel {...status} />
       </div>

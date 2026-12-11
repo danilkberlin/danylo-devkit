@@ -212,6 +212,9 @@ importers:
       '@devkit/editor':
         specifier: workspace:*
         version: link:../../packages/editor
+      '@devkit/tools-json':
+        specifier: workspace:*
+        version: link:../../packages/tools-json
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

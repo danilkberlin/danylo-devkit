@@ -4,7 +4,7 @@ import { expect, type Page, test } from "@playwright/test";
 /** Pages that stand for the rest. Add the catalog here once it exists. */
 const PAGES = [
   { name: "home", path: "/" },
-  { name: "tool", path: "/tools/example" },
+  { name: "tool", path: "/tools/json-formatter" },
   { name: "UI kit", path: "/dev/ui" },
   { name: "editor", path: "/dev/editor" },
   { name: "404", path: "/no-such-page" },

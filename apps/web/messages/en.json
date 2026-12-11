@@ -77,15 +77,19 @@
     "show": "Show keyboard shortcuts",
     "run": "Run the tool"
   },
-  "exampleTool": {
-    "count": "Count",
+  "jsonFormatter": {
+    "format": "Format",
+    "minify": "Minify",
+    "indent": "Indentation",
+    "indent2": "2 spaces",
+    "indent4": "4 spaces",
+    "indentTab": "Tabs",
+    "sortKeys": "Sort keys",
     "input": "Input",
-    "inputLabel": "Text to count",
-    "placeholder": "Type, paste or drop text…",
-    "result": "Result",
-    "idle": "Add text, then press Count",
-    "characters": "Characters",
-    "words": "Words",
-    "lines": "Lines"
+    "inputLabel": "JSON input",
+    "placeholder": "Paste, type or drop JSON…",
+    "output": "Output",
+    "outputLabel": "JSON output",
+    "idle": "Add JSON, then press Format or Minify"
   }
 }

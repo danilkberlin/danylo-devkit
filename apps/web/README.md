@@ -39,4 +39,11 @@ Accessibility:
 - `prefers-reduced-motion` turns off all CSS animations and transitions, in `globals.css`. Animations in JavaScript must check it themselves.
 - `e2e/a11y.e2e.ts` runs axe in both themes and fails on serious and critical violations. Add new kinds of pages to its list.
 
+Tools:
+
+- `src/tools/json-formatter/` is the reference for new tools: manifest, UI, saved settings, unit and e2e tests. The logic is in `packages/tools-json`.
+- Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI).
+- On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
+- Save settings, never the user's input.
+
 Static export rules: no API routes, server actions, middleware or `next/image` optimization. Dynamic routes need `generateStaticParams`.

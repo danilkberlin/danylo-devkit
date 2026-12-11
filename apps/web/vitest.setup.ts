@@ -25,4 +25,7 @@ if (typeof window !== "undefined") {
   for (const [name, value] of Object.entries(stubs)) {
     if (!(name in Element.prototype)) Object.defineProperty(Element.prototype, name, { value });
   }
+  // CodeMirror measures text: everything is at 0,0.
+  Range.prototype.getClientRects = () => document.createElement("div").getClientRects();
+  Range.prototype.getBoundingClientRect = () => new DOMRect();
 }

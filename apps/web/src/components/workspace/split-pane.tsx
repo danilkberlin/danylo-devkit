@@ -32,6 +32,8 @@ interface Pane {
   content: ReactNode;
 }
 
+export type PaneName = "first" | "second";
+
 interface SplitPaneProps {
   /** Tool id: the split position is saved per id. */
   id: string;
@@ -39,6 +41,9 @@ interface SplitPaneProps {
   second: Pane;
   /** `horizontal`: side by side. `vertical`: one above the other; needs a height from `className`. */
   orientation?: "horizontal" | "vertical";
+  /** The pane shown on small screens. Without it, the component keeps track itself. */
+  active?: PaneName;
+  onActiveChange?: (pane: PaneName) => void;
   className?: string;
 }
 
@@ -51,6 +56,8 @@ export function SplitPane({
   first,
   second,
   orientation = "horizontal",
+  active,
+  onActiveChange,
   className,
 }: SplitPaneProps) {
   const t = useTranslations("toolPage");
@@ -115,6 +122,8 @@ export function SplitPane({
     <Tabs
       ref={rootRef}
       defaultValue="first"
+      value={active}
+      onValueChange={(value) => onActiveChange?.(value as PaneName)}
       style={{ "--split": `${ratio}%` } as CSSProperties}
       className={cn(
         "min-w-0 md:grid md:gap-0",
