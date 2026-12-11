@@ -27,7 +27,21 @@ pnpm --filter @devkit/web e2e:install   # once: Playwright browsers for e2e test
 | `pnpm format`       | Format the repo with Prettier                 |
 | `pnpm format:check` | Check formatting without writing              |
 
+`make` lists short names for these scripts and for the Docker commands below.
+
 Workspace scripts run through [Turborepo](https://turborepo.com), which caches results in `.turbo/`. Shared TypeScript, ESLint and Vitest presets live in `packages/config-*`; Prettier is configured once at the root.
+
+### Docker
+
+An alternative that needs neither Node.js nor pnpm on your machine, only Docker with Compose:
+
+| Command               | What it does                                           |
+| --------------------- | ------------------------------------------------------ |
+| `make docker-dev`     | Dev server with hot reload on http://localhost:3000    |
+| `make docker-preview` | Production build behind nginx on http://localhost:8080 |
+| `make docker-down`    | Stop and remove the containers                         |
+
+`WEB_PORT` and `PREVIEW_PORT` change the ports, e.g. `WEB_PORT=3001 make docker-dev`. The site itself is deployed to Cloudflare Pages, not from these images.
 
 ## Repository layout
 
