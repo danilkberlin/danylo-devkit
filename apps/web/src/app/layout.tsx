@@ -11,7 +11,12 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
+import { tools } from "@/registry/tools";
+import { validateTools } from "@/registry/validate";
 import { siteConfig } from "@/site.config";
+
+// Fails the build when a tool manifest is invalid.
+validateTools(tools);
 
 export const metadata: Metadata = {
   title: siteConfig.name,
