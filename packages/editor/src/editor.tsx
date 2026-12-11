@@ -1,0 +1,235 @@
+"use client";
+
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import { bracketMatching, foldGutter, foldKeymap, indentOnInput } from "@codemirror/language";
+import { lintGutter, lintKeymap, setDiagnostics } from "@codemirror/lint";
+import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
+import { Compartment, EditorState } from "@codemirror/state";
+import {
+  drawSelection,
+  EditorView,
+  highlightActiveLine,
+  highlightActiveLineGutter,
+  highlightSpecialChars,
+  keymap,
+  lineNumbers,
+  placeholder as placeholderExtension,
+} from "@codemirror/view";
+import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef } from "react";
+
+import type { Position, Severity } from "@devkit/core";
+
+import { type EditorLanguage, loadLanguage } from "./languages";
+import { theme } from "./theme";
+
+/**
+ * Longer documents are shown without highlighting. Parsing them after every keystroke
+ * would take typing below 30 fps.
+ */
+export const HIGHLIGHT_LIMIT = 2_000_000;
+
+export interface EditorDiagnostic {
+  /** Start and end as string offsets into the value. Equal offsets mark a point. */
+  from: number;
+  to: number;
+  severity: Severity;
+  message: string;
+}
+
+export interface EditorHandle {
+  focus: () => void;
+  /** Replaces all markers; an empty list clears them. */
+  setDiagnostics: (diagnostics: readonly EditorDiagnostic[]) => void;
+  /** Moves the cursor to a position, scrolls it into view and focuses the editor. */
+  goTo: (position: Position) => void;
+}
+
+export interface EditorProps {
+  value: string;
+  onChange?: (value: string) => void;
+  language?: EditorLanguage;
+  readOnly?: boolean;
+  placeholder?: string;
+  /** Names the editor for screen readers. */
+  "aria-label": string;
+  className?: string;
+  ref?: Ref<EditorHandle>;
+}
+
+/** The parts of the editor that change after it was created. */
+interface Compartments {
+  language: Compartment;
+  readOnly: Compartment;
+  attributes: Compartment;
+}
+
+// Read-only editors stay focusable, so their text can be selected, searched and copied.
+const readOnlyExtension = (readOnly: boolean) => EditorState.readOnly.of(readOnly);
+
+const attributesExtension = (label: string, readOnly: boolean, placeholder: string) => [
+  EditorView.contentAttributes.of({ "aria-label": label, "aria-readonly": String(readOnly) }),
+  placeholder ? placeholderExtension(placeholder) : [],
+];
+
+/**
+ * Code editor. Fills its container, so give the container a height. Tab moves focus to
+ * the next control, as everywhere else on the page.
+ */
+export function Editor({
+  value,
+  onChange,
+  language = "plain",
+  readOnly = false,
+  placeholder = "",
+  "aria-label": label,
+  className,
+  ref,
+}: EditorProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<EditorView>(null);
+  const compartmentsRef = useRef<Compartments>(null);
+  // The document as last seen outside the editor. Comparing with it avoids building the
+  // string of a large document again after every keystroke.
+  const syncedValueRef = useRef(value);
+
+  const emitChange = useEffectEvent((next: string) => {
+    syncedValueRef.current = next;
+    onChange?.(next);
+  });
+
+  const createView = useEffectEvent((parent: HTMLElement) => {
+    const compartments = {
+      language: new Compartment(),
+      readOnly: new Compartment(),
+      attributes: new Compartment(),
+    };
+    compartmentsRef.current = compartments;
+    syncedValueRef.current = value;
+    return new EditorView({
+      parent,
+      state: EditorState.create({
+        doc: value,
+        extensions: [
+          lineNumbers(),
+          foldGutter(),
+          lintGutter(),
+          highlightActiveLine(),
+          highlightActiveLineGutter(),
+          highlightSpecialChars(),
+          highlightSelectionMatches(),
+          drawSelection(),
+          history(),
+          indentOnInput(),
+          bracketMatching(),
+          keymap.of([
+            ...defaultKeymap,
+            ...historyKeymap,
+            ...searchKeymap,
+            ...foldKeymap,
+            ...lintKeymap,
+          ]),
+          theme,
+          compartments.language.of([]),
+          compartments.readOnly.of(readOnlyExtension(readOnly)),
+          compartments.attributes.of(attributesExtension(label, readOnly, placeholder)),
+          EditorView.updateListener.of((update) => {
+            if (update.docChanged && !update.transactions.some((tr) => tr.isUserEvent("sync"))) {
+              emitChange(update.state.doc.toString());
+            }
+          }),
+        ],
+      }),
+    });
+  });
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const view = createView(containerRef.current);
+    viewRef.current = view;
+    return () => {
+      view.destroy();
+      viewRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view || value === syncedValueRef.current) return;
+    syncedValueRef.current = value;
+    view.dispatch({
+      changes: { from: 0, to: view.state.doc.length, insert: value },
+      userEvent: "sync",
+    });
+  }, [value]);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    const compartments = compartmentsRef.current;
+    if (!view || !compartments) return;
+    view.dispatch({
+      effects: [
+        compartments.readOnly.reconfigure(readOnlyExtension(readOnly)),
+        compartments.attributes.reconfigure(attributesExtension(label, readOnly, placeholder)),
+      ],
+    });
+  }, [label, readOnly, placeholder]);
+
+  const activeLanguage = value.length > HIGHLIGHT_LIMIT ? "plain" : language;
+
+  useEffect(() => {
+    let cancelled = false;
+    loadLanguage(activeLanguage).then(
+      (extension) => {
+        const compartment = compartmentsRef.current?.language;
+        if (cancelled || !compartment) return;
+        viewRef.current?.dispatch({ effects: compartment.reconfigure(extension) });
+      },
+      () => {
+        // Offline or a failed download: the editor still works, without highlighting.
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLanguage]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      focus: () => {
+        viewRef.current?.focus();
+      },
+      setDiagnostics: (diagnostics) => {
+        const view = viewRef.current;
+        if (!view) return;
+        const clamp = (offset: number) => Math.min(Math.max(offset, 0), view.state.doc.length);
+        view.dispatch(
+          setDiagnostics(
+            view.state,
+            diagnostics.map(({ from, to, severity, message }) => ({
+              from: clamp(from),
+              to: Math.max(clamp(from), clamp(to)),
+              severity,
+              message,
+            })),
+          ),
+        );
+      },
+      goTo: ({ line, column }) => {
+        const view = viewRef.current;
+        if (!view) return;
+        const { doc } = view.state;
+        const target = doc.line(Math.min(Math.max(line, 1), doc.lines));
+        const anchor = Math.min(target.from + Math.max(column - 1, 0), target.to);
+        view.dispatch({
+          selection: { anchor },
+          effects: EditorView.scrollIntoView(anchor, { y: "center" }),
+        });
+        view.focus();
+      },
+    }),
+    [],
+  );
+
+  return <div ref={containerRef} className={className} />;
+}
