@@ -1,0 +1,26 @@
+{
+  "name": "@devkit/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@devkit/config-eslint": "workspace:*",
+    "@devkit/config-typescript": "workspace:*",
+    "@devkit/config-vitest": "workspace:*",
+    "@vitest/coverage-v8": "5.1.1",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}
