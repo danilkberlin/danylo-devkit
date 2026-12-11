@@ -38,6 +38,17 @@ describe("SplitPane", () => {
     );
   });
 
+  it("links each tab to its pane", () => {
+    renderPane();
+
+    for (const tab of screen.getAllByRole("tab")) {
+      expect(document.getElementById(tab.getAttribute("aria-controls") ?? "")).toHaveAttribute(
+        "role",
+        "tabpanel",
+      );
+    }
+  });
+
   it("resizes with the keyboard and saves the position", async () => {
     const user = userEvent.setup();
     const splitter = renderPane();
