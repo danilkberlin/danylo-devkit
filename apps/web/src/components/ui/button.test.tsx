@@ -24,7 +24,7 @@ describe("Button", () => {
   it("renders its child element instead of a button when asChild is set", () => {
     render(
       <Button asChild>
-        <a href="/tools">Tools</a>
+        <a href="https://example.com">Tools</a>
       </Button>,
     );
 
