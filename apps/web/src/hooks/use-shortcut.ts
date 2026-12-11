@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent } from "react";
 
 import { matchesShortcut, registerShortcut } from "@/lib/shortcuts";
@@ -35,6 +36,7 @@ export function useShortcut({ key, mod, description, onTrigger }: UseShortcutOpt
 }
 
 /** `Ctrl/Cmd+Enter` runs the tool. */
-export function useRunShortcut(onRun: () => void, description = "Run the tool"): void {
-  useShortcut({ key: "Enter", mod: true, description, onTrigger: onRun });
+export function useRunShortcut(onRun: () => void, description?: string): void {
+  const t = useTranslations("shortcuts");
+  useShortcut({ key: "Enter", mod: true, description: description ?? t("run"), onTrigger: onRun });
 }

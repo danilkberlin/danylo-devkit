@@ -25,4 +25,11 @@ Tests:
 
 Add shadcn/ui components with `pnpm dlx shadcn@latest add <component>` from this directory. They land in `src/components/ui/`. Adapt them to the tokens (no raw colors, no `next-themes`), and show every state on the internal UI kit page, http://localhost:3000/dev/ui. Show toasts with `toast()` from `sonner`; `Toaster` and `TooltipProvider` are mounted in the root layout.
 
+Texts:
+
+- UI texts live in `messages/en.json` (next-intl, ICU syntax): `const t = useTranslations("actions")`, then `t("copy")`. Hard-coded text in components is a lint error; `/dev` pages and tests are exempt. An unknown key fails the type check.
+- Tests of components with texts use `render` from `@/test/render`.
+- Tool and category names are in their manifests, in English. Other languages can translate them under `manifests` in their catalog.
+- To add a language, add it to `src/i18n/config.ts` and create `messages/<locale>.json`. `pnpm build` then also writes `out/<locale>/` and fails when keys are missing. For development: `NEXT_PUBLIC_LOCALE=<locale> pnpm dev`. Why it works this way: [ADR-011](../../docs/adr/011-one-build-per-locale.md).
+
 Static export rules: no API routes, server actions, middleware or `next/image` optimization. Dynamic routes need `generateStaticParams`.

@@ -4,3 +4,9 @@ packages:
 
 # Fail `pnpm install` when Node/pnpm don't match `engines` in package.json.
 engineStrict: true
+
+# Install scripts that may run. These two (from next-intl) have prebuilt binaries and
+# don't need theirs.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false

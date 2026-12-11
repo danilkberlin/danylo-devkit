@@ -1,14 +1,15 @@
 import { CircleCheckIcon, InfoIcon, OctagonXIcon, TriangleAlertIcon } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { type Position, problemsOf, type Severity, type ToolError } from "@devkit/core";
 
-import { formatDuration, type Run } from "@/lib/timed";
+import type { Run } from "@/lib/timed";
 
-const SEVERITIES: Record<Severity, { label: string; Icon: typeof InfoIcon; className: string }> = {
-  error: { label: "Error", Icon: OctagonXIcon, className: "text-destructive" },
-  warning: { label: "Warning", Icon: TriangleAlertIcon, className: "text-warning" },
-  info: { label: "Info", Icon: InfoIcon, className: "text-info" },
+const SEVERITIES: Record<Severity, { Icon: typeof InfoIcon; className: string }> = {
+  error: { Icon: OctagonXIcon, className: "text-destructive" },
+  warning: { Icon: TriangleAlertIcon, className: "text-warning" },
+  info: { Icon: InfoIcon, className: "text-info" },
 };
 
 interface StatusPanelProps {
@@ -22,7 +23,16 @@ interface StatusPanelProps {
 
 /** Outcome of a tool run: problems with their positions, or success and the time it took. */
 export function StatusPanel({ run, idle, onSelectPosition }: StatusPanelProps) {
+  const t = useTranslations("status");
+  const format = useFormatter();
+
   if (!run) return <p className="text-muted-foreground">{idle}</p>;
+
+  const ms = run.durationMs;
+  const duration =
+    ms < 1000
+      ? format.number(ms, { style: "unit", unit: "millisecond", maximumFractionDigits: 0 })
+      : format.number(ms / 1000, { style: "unit", unit: "second", maximumFractionDigits: 1 });
 
   return (
     <div className="flex flex-col gap-2">
@@ -32,7 +42,7 @@ export function StatusPanel({ run, idle, onSelectPosition }: StatusPanelProps) {
       {run.result.ok && (
         <p className="flex items-center gap-2 text-muted-foreground">
           <CircleCheckIcon className="size-4 shrink-0 text-success" aria-hidden="true" />
-          Done in {formatDuration(run.durationMs)}
+          {ms < 1 ? t("doneFast") : t("done", { duration })}
         </p>
       )}
     </div>
@@ -46,16 +56,18 @@ function Problem({
   problem: ToolError;
   onSelectPosition: StatusPanelProps["onSelectPosition"];
 }) {
-  const { label, Icon, className } = SEVERITIES[problem.severity];
+  const t = useTranslations("status");
+  const { Icon, className } = SEVERITIES[problem.severity];
   const { line, column = 1 } = problem;
-  const where = line === undefined ? null : `Line ${line}, column ${column}`;
+  const where = line === undefined ? null : t("position", { line, column });
 
   return (
     <div className="flex items-start gap-2">
       <Icon className={`mt-0.5 size-4 shrink-0 ${className}`} aria-hidden="true" />
       <div className="min-w-0 wrap-anywhere">
         <p>
-          <span className={`font-medium ${className}`}>{label}:</span> {problem.message}{" "}
+          <span className={`font-medium ${className}`}>{t(problem.severity)}:</span>{" "}
+          {problem.message}{" "}
           {line !== undefined && onSelectPosition ? (
             <button
               type="button"

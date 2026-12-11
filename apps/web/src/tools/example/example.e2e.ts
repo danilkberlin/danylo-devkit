@@ -49,7 +49,7 @@ test("explains why a dropped file is rejected", async ({ page }) => {
 
   await input(page).dispatchEvent("drop", { dataTransfer: transfer });
 
-  await expect(page.getByText("“photo.png” is not a text file.")).toBeVisible();
+  await expect(page.getByText("“photo.png” is not a supported file.")).toBeVisible();
   await expect(input(page)).toHaveValue("");
 });
 
@@ -70,8 +70,8 @@ test("shows a skeleton until the tool's code has loaded", async ({ page }) => {
 });
 
 test("the tool's code loads only on its own page", async ({ page }) => {
-  // A string from the tool's UI, so it is in the tool's chunk only.
-  const marker = "Text to count";
+  // Used by the tool only, so it is in no other chunk.
+  const marker = "counts.txt";
 
   expect((await loadedScripts(page, "/")).some((code) => code.includes(marker))).toBe(false);
   expect((await loadedScripts(page, "/tools/example")).some((code) => code.includes(marker))).toBe(

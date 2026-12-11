@@ -1,8 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ToolPage } from "@/components/tool/tool-page";
 import { siteConfig } from "@/site.config";
+import { render } from "@/test/render";
 import { makeTool } from "@/test/tool";
 
 const tool = makeTool("json-formatter", { name: "JSON Formatter" });

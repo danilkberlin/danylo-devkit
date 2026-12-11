@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { type DragEvent, type ReactNode, useState } from "react";
 import { toast } from "sonner";
 
@@ -21,6 +22,7 @@ const hasFiles = (event: DragEvent) => event.dataTransfer.types.includes("Files"
  * does the same for keyboard and touch. Dragging text still works as usual.
  */
 export function FileDropZone({ accept, onText, children, className }: FileDropZoneProps) {
+  const t = useTranslations("files");
   const [over, setOver] = useState(false);
   const openFile = useTextFile(accept, onText);
 
@@ -46,14 +48,14 @@ export function FileDropZone({ accept, onText, children, className }: FileDropZo
         event.stopPropagation();
         setOver(false);
         const [file, ...others] = event.dataTransfer.files;
-        if (others.length > 0) toast.error("Drop one file at a time");
+        if (others.length > 0) toast.error(t("oneAtATime"));
         else if (file) void openFile(file);
       }}
     >
       {children}
       {over && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-ring bg-background/90 font-medium">
-          Drop a {accept.label} file here
+          {t("drop", { extensions: accept.extensions.join(", ") })}
         </div>
       )}
     </div>

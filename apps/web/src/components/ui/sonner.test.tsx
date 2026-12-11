@@ -1,9 +1,10 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, screen } from "@testing-library/react";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Toaster } from "@/components/ui/sonner";
 import { setTheme } from "@/lib/theme";
+import { render } from "@/test/render";
 import { mockSystemTheme } from "@/test/system-theme";
 
 beforeEach(() => {

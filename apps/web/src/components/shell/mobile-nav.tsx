@@ -2,6 +2,7 @@
 
 import { MenuIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { NavLink } from "@/components/shell/nav-link";
@@ -18,6 +19,7 @@ import { siteConfig } from "@/site.config";
 
 /** Menu button and navigation drawer for small screens. */
 export function MobileNav({ className }: { className?: string }) {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -31,16 +33,16 @@ export function MobileNav({ className }: { className?: string }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open menu" className={className}>
+        <Button variant="ghost" size="icon" aria-label={t("openMenu")} className={className}>
           <MenuIcon aria-hidden="true" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Menu</SheetTitle>
-          <SheetDescription className="sr-only">Site navigation</SheetDescription>
+          <SheetTitle>{t("menu")}</SheetTitle>
+          <SheetDescription className="sr-only">{t("siteNavigation")}</SheetDescription>
         </SheetHeader>
-        <nav aria-label="Mobile" className="flex flex-col gap-1 px-2">
+        <nav aria-label={t("mobile")} className="flex flex-col gap-1 px-2">
           {siteConfig.headerLinks.map((link) => (
             <NavLink
               key={link.href}

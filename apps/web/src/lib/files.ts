@@ -1,8 +1,4 @@
-import { err, ok, type Result } from "@devkit/core";
-
 export interface AcceptedFiles {
-  /** Names the kind in messages, e.g. `JSON`. */
-  label: string;
   /** With the dot, lower case: `.json`. */
   extensions: readonly string[];
   /** MIME types; `text/*` style wildcards work. */
@@ -10,13 +6,11 @@ export interface AcceptedFiles {
 }
 
 export const TEXT_FILES: AcceptedFiles = {
-  label: "text",
   extensions: [".txt", ".md", ".log", ".csv"],
   mimeTypes: ["text/*"],
 };
 
 export const JSON_FILES: AcceptedFiles = {
-  label: "JSON",
   extensions: [".json"],
   mimeTypes: ["application/json"],
 };
@@ -40,32 +34,21 @@ export function isAccepted(file: File, { extensions, mimeTypes }: AcceptedFiles)
   );
 }
 
+/** Why a file can't be used; `useTextFile` explains it to the user. */
+export type FileProblem = "type" | "size" | "encoding";
+
+export type TextFile = { ok: true; text: string } | { ok: false; problem: FileProblem };
+
 /** Reads an accepted UTF-8 text file. The file never leaves the browser. */
-export async function readTextFile(file: File, accepted: AcceptedFiles): Promise<Result<string>> {
-  if (!isAccepted(file, accepted)) {
-    return err({
-      code: "file-type",
-      message: `“${file.name}” is not a ${accepted.label} file.`,
-      hint: `Supported: ${accepted.extensions.join(", ")}`,
-    });
-  }
-  if (file.size > MAX_FILE_BYTES) {
-    return err({
-      code: "file-size",
-      message: `“${file.name}” is too large.`,
-      hint: `The limit is ${MAX_FILE_BYTES / 1024 / 1024} MB.`,
-    });
-  }
+export async function readTextFile(file: File, accepted: AcceptedFiles): Promise<TextFile> {
+  if (!isAccepted(file, accepted)) return { ok: false, problem: "type" };
+  if (file.size > MAX_FILE_BYTES) return { ok: false, problem: "size" };
   try {
     // `fatal` rejects binary files instead of showing garbage. Also strips a BOM.
-    const text = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
-    return ok(text);
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    return { ok: true, text: decoder.decode(await file.arrayBuffer()) };
   } catch {
-    return err({
-      code: "file-read",
-      message: `“${file.name}” can’t be read as text.`,
-      hint: "Save it with UTF-8 encoding and try again.",
-    });
+    return { ok: false, problem: "encoding" };
   }
 }
 

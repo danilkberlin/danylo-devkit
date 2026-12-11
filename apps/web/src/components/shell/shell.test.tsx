@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -7,7 +7,10 @@ import { isActive } from "@/components/shell/nav-link";
 import { SiteFooter } from "@/components/shell/site-footer";
 import { SiteHeader } from "@/components/shell/site-header";
 import { siteConfig } from "@/site.config";
+import { render } from "@/test/render";
 import { mockSystemTheme } from "@/test/system-theme";
+
+import messages from "../../../messages/en.json";
 
 const route = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
@@ -35,8 +38,8 @@ describe("SiteHeader", () => {
     render(<SiteHeader localeSwitcher={<span>EN</span>} />);
 
     const nav = within(screen.getByRole("navigation", { name: "Main" }));
-    for (const { label, href } of siteConfig.headerLinks) {
-      expect(nav.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    for (const { key, href } of siteConfig.headerLinks) {
+      expect(nav.getByRole("link", { name: messages.nav[key] })).toHaveAttribute("href", href);
     }
     expect(screen.getByRole("link", { name: siteConfig.name })).toHaveAttribute("href", "/");
     expect(screen.getByRole("group", { name: "Theme" })).toBeInTheDocument();
@@ -57,8 +60,8 @@ describe("SiteFooter", () => {
     render(<SiteFooter />);
 
     const nav = within(screen.getByRole("navigation", { name: "Footer" }));
-    for (const { label, href } of siteConfig.footerLinks) {
-      expect(nav.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    for (const { key, href } of siteConfig.footerLinks) {
+      expect(nav.getByRole("link", { name: messages.nav[key] })).toHaveAttribute("href", href);
     }
   });
 });

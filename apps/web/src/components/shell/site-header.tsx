@@ -1,5 +1,6 @@
 import { SquareTerminalIcon } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { MobileNav } from "@/components/shell/mobile-nav";
@@ -13,6 +14,8 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ localeSwitcher }: SiteHeaderProps) {
+  const t = useTranslations("nav");
+
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
       <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-6 px-4">
@@ -23,7 +26,7 @@ export function SiteHeader({ localeSwitcher }: SiteHeaderProps) {
           <SquareTerminalIcon className="size-5" aria-hidden="true" />
           {siteConfig.name}
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t("main")} className="hidden items-center gap-1 md:flex">
           {siteConfig.headerLinks.map((link) => (
             <NavLink key={link.href} link={link} className="px-2 py-1.5" />
           ))}

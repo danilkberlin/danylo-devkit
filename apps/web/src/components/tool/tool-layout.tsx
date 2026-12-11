@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 
 import { StatusPanel } from "@/components/tool/status-panel";
@@ -16,10 +17,12 @@ interface ToolLayoutProps {
 
 /** The interactive part of every tool: toolbar, input and result panes, status line. */
 export function ToolLayout({ id, toolbar, input, result, status }: ToolLayoutProps) {
+  const t = useTranslations("toolPage");
+
   return (
     <div className="flex flex-col gap-3">
       {toolbar && (
-        <div role="group" aria-label="Toolbar" className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label={t("toolbar")} className="flex flex-wrap items-center gap-2">
           {toolbar}
         </div>
       )}

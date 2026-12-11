@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ interface NavLinkProps extends Omit<ComponentProps<"a">, "href" | "children"> {
 
 /** Navigation link: client-side for our pages, a plain link for other sites. */
 export function NavLink({ link, className, ...props }: NavLinkProps) {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const classes = cn(
     "rounded-md text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current]:font-medium aria-[current]:text-foreground",
@@ -27,7 +29,7 @@ export function NavLink({ link, className, ...props }: NavLinkProps) {
   if (!link.href.startsWith("/")) {
     return (
       <a href={link.href} className={classes} {...props}>
-        {link.label}
+        {t(link.key)}
       </a>
     );
   }
@@ -42,7 +44,7 @@ export function NavLink({ link, className, ...props }: NavLinkProps) {
       className={classes}
       {...props}
     >
-      {link.label}
+      {t(link.key)}
     </Link>
   );
 }

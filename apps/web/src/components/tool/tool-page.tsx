@@ -1,9 +1,11 @@
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { ShortcutsDialog } from "@/components/tool/actions/shortcuts-dialog";
 import { RelatedTools } from "@/components/tool/related-tools";
 import { ToolFeedback } from "@/components/tool/tool-feedback";
 import { Badge } from "@/components/ui/badge";
+import { useManifestText } from "@/i18n/manifest-text";
 import { getCategory } from "@/registry/categories";
 import { icons } from "@/registry/icons";
 import type { ToolManifest } from "@/registry/manifest";
@@ -19,25 +21,28 @@ interface ToolPageProps {
 
 /** Page around every tool: header, the tool, documentation, related tools, feedback. */
 export function ToolPage({ tool, related, children, documentation }: ToolPageProps) {
+  const t = useTranslations("toolPage");
   const Icon = icons[tool.icon];
+  const { name, description } = useManifestText("tools", tool.id, tool);
+  const category = useManifestText("categories", tool.category, getCategory(tool.category));
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <Icon className="size-6" aria-hidden="true" />
-          <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
-          <Badge variant="secondary">{getCategory(tool.category).name}</Badge>
-          {tool.status === "beta" && <Badge variant="warning">Beta</Badge>}
-          {tool.runsOn === "client" && <Badge variant="success">Runs in your browser</Badge>}
+          <h1 className="text-2xl font-semibold tracking-tight">{name}</h1>
+          <Badge variant="secondary">{category.name}</Badge>
+          {tool.status === "beta" && <Badge variant="warning">{t("beta")}</Badge>}
+          {tool.runsOn === "client" && <Badge variant="success">{t("runsInBrowser")}</Badge>}
           <div className="ml-auto">
             <ShortcutsDialog />
           </div>
         </div>
-        <p className="text-muted-foreground">{tool.description}</p>
+        <p className="text-muted-foreground">{description}</p>
       </header>
-      <section aria-label={tool.name}>{children}</section>
-      {documentation && <section aria-label="Documentation">{documentation}</section>}
+      <section aria-label={name}>{children}</section>
+      {documentation && <section aria-label={t("documentation")}>{documentation}</section>}
       <RelatedTools tools={related} />
       <ToolFeedback toolName={tool.name} />
     </main>
