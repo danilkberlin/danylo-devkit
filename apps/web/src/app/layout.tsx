@@ -5,6 +5,8 @@ import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 
 import { ThemeWatcher } from "@/components/theme-watcher";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <ThemeWatcher />
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
+        <Toaster />
       </body>
     </html>
   );

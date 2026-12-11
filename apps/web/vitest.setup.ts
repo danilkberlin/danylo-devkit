@@ -7,3 +7,22 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
 });
+
+// Radix UI uses these browser APIs, which jsdom doesn't implement. Some test files
+// run in the Node environment, where there is no DOM at all.
+if (typeof window !== "undefined") {
+  window.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  const stubs = {
+    scrollIntoView: () => undefined,
+    hasPointerCapture: () => false,
+    setPointerCapture: () => undefined,
+    releasePointerCapture: () => undefined,
+  };
+  for (const [name, value] of Object.entries(stubs)) {
+    if (!(name in Element.prototype)) Object.defineProperty(Element.prototype, name, { value });
+  }
+}
