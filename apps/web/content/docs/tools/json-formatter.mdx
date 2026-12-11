@@ -1,0 +1,113 @@
+---
+title: JSON Formatter
+description: Format, minify and sort JSON, and find syntax errors.
+---
+
+## Overview
+
+The [JSON Formatter](/tools/json-formatter) makes JSON readable or as small as possible. If the JSON is broken, it shows where and explains how to fix it.
+
+## What it does
+
+It changes only the whitespace between values and, if you ask for it, the order of keys. Numbers and strings are copied character by character: `9007199254740993`, `1.0` and `é` stay exactly as they are. Many other formatters turn them into `9007199254740992`, `1` and `é`.
+
+## How to use
+
+1. Paste or type JSON into the input, drop a `.json` file on it, or press **Upload**.
+2. Choose the indentation, and turn on **Sort keys** if you want the keys in order.
+3. Press **Format**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac). **Minify** removes all unnecessary whitespace instead.
+4. **Copy** or **Download** the result.
+
+If there is an error, the input marks its position. Press the line and column below the tool to go there.
+
+## Supported operations
+
+| Operation | What it does                                                          |
+| --------- | --------------------------------------------------------------------- |
+| Format    | One value per line, indented with 2 spaces, 4 spaces or tabs          |
+| Minify    | Removes all whitespace between values                                 |
+| Sort keys | Sorts the keys of all objects, for both operations. Arrays stay as is |
+
+The tool remembers the indentation and the sorting for your next visit.
+
+## Input examples
+
+JSON on one line, as many APIs return it:
+
+```json
+{"name":"DevKit","id":9007199254740993,"tags":["json","free"]}
+```
+
+JSON with whitespace, to minify with sorted keys:
+
+```json
+{
+  "b": 1.0,
+  "a": [1, 2]
+}
+```
+
+## Output examples
+
+The first example, formatted with 2 spaces:
+
+```json
+{
+  "name": "DevKit",
+  "id": 9007199254740993,
+  "tags": [
+    "json",
+    "free"
+  ]
+}
+```
+
+The second one, minified with sorted keys:
+
+```json
+{"a":[1,2],"b":1.0}
+```
+
+## Error handling
+
+The tool stops at the first error and gives its line and column, an explanation and a way to fix it. Common ones:
+
+| Input           | Message                             |
+| --------------- | ----------------------------------- |
+| `{"a": 1,}`     | Trailing comma after the last item. |
+| `{'a': 1}`      | Strings need double quotes, not '.  |
+| `{a: 1}`        | The key “a” needs double quotes.    |
+| `[1 2]`         | Missing comma before “2”.           |
+| `{"a": 1} // x` | Comments are not allowed in JSON.   |
+| `[NaN]`         | “NaN” is not a valid JSON number.   |
+
+Duplicate keys in an object are a warning, not an error. Both are kept, but most parsers use only the last one.
+
+## Limitations
+
+- Files can be at most 50 MB. Very large ones can block the page for a moment.
+- Text with more than 2 million characters is shown without colors.
+- JSON can be nested at most 1000 levels deep.
+- Only standard JSON is accepted. JSON5, JSON with comments and JSON Lines are not.
+
+## Privacy & security
+
+The tool runs in your browser and never sends your JSON anywhere. It saves your settings in the browser, but not the JSON: it is gone when you close or reload the page.
+
+## FAQ
+
+### Does it repair broken JSON?
+
+No. It tells you what is wrong, so that you decide what was meant.
+
+### How are keys sorted?
+
+By the code of their characters: upper case comes before lower case, and `"10"` before `"9"`.
+
+### Can I validate JSON without changing it?
+
+Yes. Press **Format** and look at the line below the tool. Your input is never changed.
+
+## Related tools
+
+There are no related tools yet.
