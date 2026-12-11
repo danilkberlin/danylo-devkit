@@ -1,0 +1,90 @@
+{
+  "site": {
+    "description": "Privacy-first developer tools that run in your browser.",
+    "viewOnGitHub": "View on GitHub"
+  },
+  "nav": {
+    "main": "Main",
+    "mobile": "Mobile",
+    "footer": "Footer",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "siteNavigation": "Site navigation",
+    "tools": "Tools",
+    "categories": "Categories",
+    "docs": "Docs",
+    "about": "About",
+    "github": "GitHub",
+    "reportBug": "Report bug",
+    "requestFeature": "Request feature",
+    "license": "License"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "System theme"
+  },
+  "common": {
+    "close": "Close"
+  },
+  "toolPage": {
+    "beta": "Beta",
+    "runsInBrowser": "Runs in your browser",
+    "documentation": "Documentation",
+    "relatedTools": "Related tools",
+    "loading": "Loading tool…",
+    "toolbar": "Toolbar",
+    "resize": "Resize {first} and {second}",
+    "feedback": "Feedback",
+    "feedbackText": "Something wrong or missing? Tell us on GitHub. Don’t include private data.",
+    "reportBug": "Report bug",
+    "requestFeature": "Request feature"
+  },
+  "status": {
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+    "position": "Line {line, number}, column {column, number}",
+    "done": "Done in {duration}",
+    "doneFast": "Done in less than 1 ms"
+  },
+  "actions": {
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "copyFailed": "Couldn’t copy",
+    "copyFailedHint": "Your browser blocked clipboard access. Select the text and copy it yourself.",
+    "download": "Download",
+    "downloaded": "Saved as {filename}",
+    "upload": "Upload",
+    "loadSample": "Load sample",
+    "reset": "Reset"
+  },
+  "files": {
+    "drop": "Drop a file here ({extensions})",
+    "oneAtATime": "Drop one file at a time",
+    "type": "“{filename}” is not a supported file.",
+    "typeHint": "Supported: {extensions}",
+    "size": "“{filename}” is too large.",
+    "sizeHint": "The limit is {megabytes, number} MB.",
+    "encoding": "“{filename}” can’t be read as text.",
+    "encodingHint": "Save it with UTF-8 encoding and try again."
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "description": "Available on this page.",
+    "show": "Show keyboard shortcuts",
+    "run": "Run the tool"
+  },
+  "exampleTool": {
+    "count": "Count",
+    "input": "Input",
+    "inputLabel": "Text to count",
+    "placeholder": "Type, paste or drop text…",
+    "result": "Result",
+    "idle": "Add text, then press Count",
+    "characters": "Characters",
+    "words": "Words",
+    "lines": "Lines"
+  }
+}
