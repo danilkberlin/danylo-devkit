@@ -1,0 +1,48 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ComponentProps } from "react";
+
+import { cn } from "@/lib/utils";
+import type { SiteLink } from "@/site.config";
+
+/** Whether `pathname` is the link's page or a page below it. */
+export function isActive(href: string, pathname: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+interface NavLinkProps extends Omit<ComponentProps<"a">, "href" | "children"> {
+  link: SiteLink;
+}
+
+/** Navigation link: client-side for our pages, a plain link for other sites. */
+export function NavLink({ link, className, ...props }: NavLinkProps) {
+  const pathname = usePathname();
+  const classes = cn(
+    "rounded-md text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current]:font-medium aria-[current]:text-foreground",
+    className,
+  );
+
+  if (!link.href.startsWith("/")) {
+    return (
+      <a href={link.href} className={classes} {...props}>
+        {link.label}
+      </a>
+    );
+  }
+
+  const current = pathname === link.href ? "page" : isActive(link.href, pathname);
+  return (
+    // No prefetch: these links are on every page and most visits don't follow them.
+    <Link
+      href={link.href}
+      prefetch={false}
+      aria-current={current || undefined}
+      className={classes}
+      {...props}
+    >
+      {link.label}
+    </Link>
+  );
+}
