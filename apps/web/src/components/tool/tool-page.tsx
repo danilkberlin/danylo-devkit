@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ShortcutsDialog } from "@/components/tool/actions/shortcuts-dialog";
 import { RelatedTools } from "@/components/tool/related-tools";
 import { ToolFeedback } from "@/components/tool/tool-feedback";
 import { Badge } from "@/components/ui/badge";
@@ -29,6 +30,9 @@ export function ToolPage({ tool, related, children, documentation }: ToolPagePro
           <Badge variant="secondary">{getCategory(tool.category).name}</Badge>
           {tool.status === "beta" && <Badge variant="warning">Beta</Badge>}
           {tool.runsOn === "client" && <Badge variant="success">Runs in your browser</Badge>}
+          <div className="ml-auto">
+            <ShortcutsDialog />
+          </div>
         </div>
         <p className="text-muted-foreground">{tool.description}</p>
       </header>

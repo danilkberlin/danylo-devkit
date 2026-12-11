@@ -1,16 +1,64 @@
 import { expect, type Page, test } from "@playwright/test";
 
+const input = (page: Page) => page.getByRole("textbox", { name: "Text to count" });
+
+/** On small screens the result is behind a tab. */
+async function showResult(page: Page): Promise<void> {
+  const tab = page.getByRole("tab", { name: "Result" });
+  if (await tab.isVisible()) await tab.click();
+}
+
 test("counts text", async ({ page }) => {
   await page.goto("/tools/example");
   await expect(page).toHaveTitle("Example Tool · Danylo DevKit");
 
   await page.getByRole("button", { name: "Load sample" }).click();
+  await expect(input(page)).toHaveValue(/Hello DevKit/);
+  await page.keyboard.press("ControlOrMeta+Enter");
 
-  await expect(page.getByRole("textbox", { name: "Text to count" })).toHaveValue(/Hello DevKit/);
-  const resultTab = page.getByRole("tab", { name: "Result" });
-  if (await resultTab.isVisible()) await resultTab.click();
+  await showResult(page);
   await expect(page.getByText("Characters", { exact: true })).toBeVisible();
   await expect(page.getByRole("definition").first()).toHaveText("24");
+});
+
+test("uploads a file, counts it and downloads the result", async ({ page }) => {
+  await page.goto("/tools/example");
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Upload" }).click();
+  await (
+    await chooser
+  ).setFiles({ name: "a.txt", mimeType: "text/plain", buffer: Buffer.from("one two") });
+  await expect(input(page)).toHaveValue("one two");
+  await page.getByRole("button", { name: "Count", exact: true }).click();
+
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download" }).click();
+
+  expect((await download).suggestedFilename()).toBe("counts.txt");
+  await expect(page.getByText("Saved as counts.txt")).toBeVisible();
+});
+
+test("explains why a dropped file is rejected", async ({ page }) => {
+  await page.goto("/tools/example");
+  await expect(input(page)).toBeVisible();
+  const transfer = await page.evaluateHandle(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(["x"], "photo.png", { type: "image/png" }));
+    return data;
+  });
+
+  await input(page).dispatchEvent("drop", { dataTransfer: transfer });
+
+  await expect(page.getByText("“photo.png” is not a text file.")).toBeVisible();
+  await expect(input(page)).toHaveValue("");
+});
+
+test("lists shortcuts", async ({ page }) => {
+  await page.goto("/tools/example");
+  await expect(input(page)).toBeVisible();
+  await page.keyboard.press("?");
+
+  await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toContainText("Count");
 });
 
 test("shows a skeleton until the tool's code has loaded", async ({ page }) => {

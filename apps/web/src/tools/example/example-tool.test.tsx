@@ -10,16 +10,17 @@ describe("ExampleTool", () => {
   it("counts characters, words and lines, and resets", async () => {
     const user = userEvent.setup();
     render(<ExampleTool />);
-    expect(screen.getByRole("status")).toHaveTextContent("Waiting for input");
+    expect(screen.getByRole("status")).toHaveTextContent("Add text");
 
     await user.type(screen.getByRole("textbox", { name: "Text to count" }), "two words{Enter}👋");
+    await user.click(screen.getByRole("button", { name: "Count" }));
     expect(count("Characters")).toBe("11");
     expect(count("Words")).toBe("3");
     expect(count("Lines")).toBe("2");
     expect(screen.getByRole("status")).toHaveTextContent(/Done in/);
 
     await user.click(screen.getByRole("button", { name: "Reset" }));
-    expect(count("Characters")).toBe("0");
-    expect(count("Lines")).toBe("0");
+    expect(screen.queryByText("Characters")).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toHaveValue("");
   });
 });
