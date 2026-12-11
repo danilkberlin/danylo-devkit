@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { ToolLoader } from "@/components/tool/tool-loader";
+import { ToolPage } from "@/components/tool/tool-page";
+import { getRelated, getTool, getTools } from "@/registry";
+import { siteConfig } from "@/site.config";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+// Every tool is prerendered; other slugs are 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getTools().map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const tool = getTool((await params).slug);
+  if (!tool) return {};
+  return { title: `${tool.name} · ${siteConfig.name}`, description: tool.description };
+}
+
+export default async function Page({ params }: Props) {
+  const tool = getTool((await params).slug);
+  if (!tool) notFound();
+
+  return (
+    <ToolPage tool={tool} related={getRelated(tool)}>
+      <ToolLoader id={tool.id} />
+    </ToolPage>
+  );
+}

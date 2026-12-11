@@ -4,7 +4,6 @@ import { BracesIcon, CopyIcon, TrashIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
 
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,6 +48,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SplitPane } from "@/components/workspace/split-pane";
 
 const BUTTON_VARIANTS = [
   "default",
@@ -101,10 +101,7 @@ function Field({ id, label, children }: { id: string; label: string; children: R
 export function Showcase() {
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">UI kit</h1>
-        <ThemeToggle />
-      </header>
+      <h1 className="text-2xl font-semibold tracking-tight">UI kit</h1>
       <Buttons />
       <TextFields />
       <Selects />
@@ -116,6 +113,7 @@ export function Showcase() {
       <Dialogs />
       <Menus />
       <Toasts />
+      <SplitPanes />
     </>
   );
 }
@@ -394,7 +392,7 @@ function Menus() {
       <Row>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline">Open menu</Button>
+            <Button variant="outline">Open dropdown</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-52">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
@@ -461,4 +459,28 @@ function Toasts() {
       </Row>
     </Section>
   );
+}
+
+function SplitPanes() {
+  return (
+    <Section title="Split pane">
+      <SplitPane
+        id="dev-horizontal"
+        className="md:h-48"
+        first={{ label: "Source", content: <DemoPane>First pane</DemoPane> }}
+        second={{ label: "Result", content: <DemoPane>Second pane</DemoPane> }}
+      />
+      <SplitPane
+        id="dev-vertical"
+        orientation="vertical"
+        className="md:h-72"
+        first={{ label: "Top", content: <DemoPane>Top pane</DemoPane> }}
+        second={{ label: "Bottom", content: <DemoPane>Bottom pane</DemoPane> }}
+      />
+    </Section>
+  );
+}
+
+function DemoPane({ children }: { children: ReactNode }) {
+  return <div className="h-full min-h-24 rounded-lg border bg-muted p-3">{children}</div>;
 }
