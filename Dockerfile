@@ -16,7 +16,8 @@ USER node
 COPY --chown=node:node pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm fetch
 COPY --chown=node:node . .
-RUN pnpm install --offline --frozen-lockfile
+# Not `--offline`: pnpm checks the lockfile against registry metadata, which `fetch` doesn't keep.
+RUN pnpm install --frozen-lockfile
 
 # Dev server with hot reload, see compose.yaml.
 FROM base AS dev
