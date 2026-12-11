@@ -16,7 +16,7 @@ describe("ExampleTool", () => {
     expect(count("Characters")).toBe("11");
     expect(count("Words")).toBe("3");
     expect(count("Lines")).toBe("2");
-    expect(screen.getByRole("status")).toHaveTextContent("Counted");
+    expect(screen.getByRole("status")).toHaveTextContent(/Done in/);
 
     await user.click(screen.getByRole("button", { name: "Reset" }));
     expect(count("Characters")).toBe("0");
