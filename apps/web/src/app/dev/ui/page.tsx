@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function UiKitPage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-10">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-10">
       <Showcase />
-    </main>
+    </div>
   );
 }

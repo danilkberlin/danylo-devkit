@@ -125,7 +125,10 @@ export function SplitPane({
       )}
     >
       <TabsList className="w-full md:hidden">
-        <TabsTrigger value="first">{first.label}</TabsTrigger>
+        {/* The pane has our id instead of Radix's, because the splitter needs it too. */}
+        <TabsTrigger value="first" aria-controls={firstPaneId}>
+          {first.label}
+        </TabsTrigger>
         <TabsTrigger value="second">{second.label}</TabsTrigger>
       </TabsList>
       <TabsContent id={firstPaneId} value="first" forceMount className={paneClasses}>

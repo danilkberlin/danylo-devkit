@@ -12,8 +12,28 @@
   }
   html {
     @apply font-sans;
+    /* Keeps focused elements and link targets clear of the sticky header. */
+    scroll-padding-top: calc(var(--space-unit) * 18);
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/*
+ * No motion for people who ask for none. Animations jump to their end instead of being
+ * removed: Radix waits for `animationend` before it unmounts a closed dialog or menu.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

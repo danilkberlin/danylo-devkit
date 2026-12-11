@@ -72,10 +72,10 @@
   --info: oklch(0.488 0.243 264.376);
   --info-foreground: oklch(0.985 0 0);
 
-  /* Lines and focus */
+  /* Lines and focus. Focus rings are `ring-ring/50`, which must still be 3:1 on every surface. */
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.145 0 0);
 
   /* Dims the page behind dialogs */
   --overlay: oklch(0 0 0 / 20%);
@@ -102,7 +102,7 @@
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: oklch(0.145 0 0);
 }
 
 .dark {
@@ -140,7 +140,7 @@
 
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.985 0 0);
 
   --overlay: oklch(0 0 0 / 60%);
 
@@ -163,7 +163,7 @@
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: oklch(0.985 0 0);
 }
 
 /* Tokens → Tailwind theme. `inline` makes utilities reference the tokens directly,
