@@ -10,8 +10,8 @@ import { manifestText } from "@/i18n/manifest-text";
 import { getDocPages } from "@/lib/docs";
 import { compileMdx } from "@/lib/docs/compile";
 import { findToolDoc, getSection } from "@/lib/docs/tool-docs";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getRelated, getTool, getTools } from "@/registry";
-import { siteConfig } from "@/site.config";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = getTool((await params).slug);
   if (!tool) return {};
   const { name, description } = manifestText(await getMessages(), "tools", tool.id, tool);
-  return { title: `${name} · ${siteConfig.name}`, description };
+  return pageMetadata({ title: name, description, path: `/tools/${tool.slug}` });
 }
 
 export default async function Page({ params }: Props) {

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { DocsPager, DocsSidebar, TableOfContents } from "@/components/docs/docs-nav";
 import { mdxComponents } from "@/components/docs/mdx-components";
 import { getDocPages, getDocs } from "@/lib/docs";
 import { compileMdx } from "@/lib/docs/compile";
-import { siteConfig } from "@/site.config";
+import { pageMetadata } from "@/lib/page-metadata";
 
 interface Props {
   params: Promise<{ slug?: string[] }>;
@@ -26,7 +27,13 @@ async function findIndex(params: Props["params"]): Promise<number> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getDocPages()[await findIndex(params)];
   if (!page) return {};
-  return { title: `${page.title} · ${siteConfig.name}`, description: page.description };
+  const t = await getTranslations("nav");
+  return pageMetadata({
+    // Tells the documentation of a tool from the tool itself.
+    title: `${page.title} · ${t("docs")}`,
+    description: page.description,
+    path: page.href,
+  });
 }
 
 export default async function Page({ params }: Props) {
