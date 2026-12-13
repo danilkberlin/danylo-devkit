@@ -10,6 +10,7 @@ const PAGES = [
   { name: "docs", path: "/docs/guides/files" },
   { name: "UI kit", path: "/dev/ui" },
   { name: "editor", path: "/dev/editor" },
+  { name: "worker", path: "/dev/worker" },
   { name: "404", path: "/no-such-page" },
 ];
 

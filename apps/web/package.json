@@ -17,6 +17,7 @@
     "@devkit/core": "workspace:*",
     "@devkit/editor": "workspace:*",
     "@devkit/tools-json": "workspace:*",
+    "@devkit/worker": "workspace:*",
     "@mdx-js/mdx": "^3.1.1",
     "@shikijs/rehype": "^4.6.1",
     "@types/mdx": "^2.0.14",

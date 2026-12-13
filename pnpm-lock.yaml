@@ -215,6 +215,9 @@ importers:
       '@devkit/tools-json':
         specifier: workspace:*
         version: link:../../packages/tools-json
+      '@devkit/worker':
+        specifier: workspace:*
+        version: link:../../packages/worker
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1(supports-color@7.2.0)
