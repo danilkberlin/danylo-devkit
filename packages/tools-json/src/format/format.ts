@@ -9,6 +9,8 @@ export type Indent = 2 | 4 | "tab";
 export interface MinifyOptions {
   /** Sorts the keys of all objects, by UTF-16 code units. */
   sortKeys?: boolean;
+  /** Called now and then with the part of the input that is read, from 0 to 1. */
+  onProgress?: (done: number) => void;
 }
 
 export interface FormatOptions extends MinifyOptions {
@@ -18,24 +20,45 @@ export interface FormatOptions extends MinifyOptions {
 /** Nesting limit. Keeps recursion safe and the indentation of the output bounded. */
 export const MAX_DEPTH = 1000;
 
+/** Longest input, in characters. Beyond it, browsers run out of memory. */
+export const MAX_LENGTH = 50 * 1024 * 1024;
+
 const MAX_WARNINGS = 20;
+
+/** Characters between two progress reports. */
+const PROGRESS_STEP = 100_000;
 
 /** Pretty-prints JSON. Numbers and strings are kept character by character. */
 export function formatJson(
   text: string,
-  { indent = 2, sortKeys = false }: FormatOptions = {},
+  { indent = 2, sortKeys = false, onProgress }: FormatOptions = {},
 ): Result<string> {
-  return run(text, indent === "tab" ? "\t" : " ".repeat(indent), sortKeys);
+  return run(text, indent === "tab" ? "\t" : " ".repeat(indent), sortKeys, onProgress);
 }
 
 /** Removes all whitespace between tokens. Numbers and strings are kept as they are. */
-export function minifyJson(text: string, { sortKeys = false }: MinifyOptions = {}): Result<string> {
-  return run(text, "", sortKeys);
+export function minifyJson(
+  text: string,
+  { sortKeys = false, onProgress }: MinifyOptions = {},
+): Result<string> {
+  return run(text, "", sortKeys, onProgress);
 }
 
-function run(text: string, indent: string, sortKeys: boolean): Result<string> {
+function run(
+  text: string,
+  indent: string,
+  sortKeys: boolean,
+  onProgress: MinifyOptions["onProgress"],
+): Result<string> {
+  if (text.length > MAX_LENGTH) {
+    return err({
+      code: "too-large",
+      message: `The JSON is larger than ${MAX_LENGTH / 1024 / 1024} MB.`,
+      hint: "Use a part of it, or a command line tool such as jq.",
+    });
+  }
   try {
-    return new Printer(text, indent, sortKeys).print();
+    return new Printer(text, indent, sortKeys, onProgress).print();
   } catch (error) {
     if (!(error instanceof JsonSyntaxError)) throw error;
     const { code, message, hint, offset } = error;
@@ -58,11 +81,13 @@ class Printer {
   private readonly duplicates: { key: string; offset: number }[] = [];
   /** Line break and indentation for each depth; empty when minifying. */
   private readonly breaks: string[] = [];
+  private nextReport = PROGRESS_STEP;
 
   constructor(
     private readonly text: string,
     private readonly indent: string,
     private readonly sortKeys: boolean,
+    private readonly onProgress: MinifyOptions["onProgress"],
   ) {
     this.scanner = new Scanner(text);
   }
@@ -92,6 +117,10 @@ class Printer {
 
   private value(depth: number): void {
     const { scanner } = this;
+    if (this.onProgress && scanner.offset >= this.nextReport) {
+      this.nextReport = scanner.offset + PROGRESS_STEP;
+      this.onProgress(scanner.offset / this.text.length);
+    }
     switch (scanner.peek()) {
       case "{":
         this.object(depth);
