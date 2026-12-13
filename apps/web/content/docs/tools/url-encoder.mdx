@@ -1,0 +1,100 @@
+---
+title: URL Encoder, Decoder & Parser
+description: Encode and decode text for URLs, split a URL into its parts and edit its query parameters.
+---
+
+## Overview
+
+The [URL Encoder, Decoder & Parser](/tools/url-encoder) works with the special spelling of URLs. A URL may contain only certain characters. Everything else is written as `%` and two hex digits, for example a space as `%20`.
+
+## What it does
+
+**Encode** and **Decode** convert text in both directions while you type. **Parse** splits a URL into its parts and shows its query parameters in a table. Changes in the table update the URL, and changes of the URL update the table.
+
+## How to use
+
+1. Choose **Encode** or **Decode**, and say what the text is: a part of a URL, a whole URL or form data.
+2. Type or paste the text, then **Copy** the result.
+3. To look into a URL, open **Parse** and paste it. Edit, add or remove parameters in the table, then press **Copy URL**.
+
+## Supported operations
+
+| The text is   | Same as              | What happens                                                     |
+| ------------- | -------------------- | ---------------------------------------------------------------- |
+| Part of a URL | `encodeURIComponent` | Encodes everything special, also `/`, `?`, `&` and `=`           |
+| Whole URL     | `encodeURI`          | Keeps the characters that separate the parts of a URL            |
+| Form data     | `URLSearchParams`    | Like a part of a URL, but a space is `+`. Browsers send forms so |
+
+For the value of a parameter, choose **Part of a URL**. **Whole URL** only repairs addresses that contain spaces or letters such as `ü`.
+
+**Parse** shows the scheme, user name, password, host, port, path and fragment. It also reads relative URLs such as `/search?q=tea`, and addresses without `https://`.
+
+## Input examples
+
+Text to encode as **Part of a URL**:
+
+```text
+salt & pepper
+```
+
+Text to decode as **Form data**:
+
+```text
+flat+white%3F
+```
+
+## Output examples
+
+The encoded text:
+
+```text
+salt%20%26%20pepper
+```
+
+The decoded text:
+
+```text
+flat white?
+```
+
+## Error handling
+
+**Decode** marks the place of a problem. **Parse** shows the same messages as warnings and keeps the wrong part as it is.
+
+| Input    | Message                                    |
+| -------- | ------------------------------------------ |
+| `100%`   | “%” is not a valid escape.                 |
+| `%2`     | “%2” is not a valid escape.                |
+| `%zz`    | “%zz” is not a valid escape.               |
+| `caf%E9` | “%E9” doesn't stand for a UTF-8 character. |
+
+## Limitations
+
+- Escapes are read as UTF-8, as every modern website writes them. Other encodings, such as Latin-1, are reported as errors.
+- Encoding an encoded text encodes it twice: `%20` becomes `%2520`. Decode it first.
+- **Parse** shows hosts with letters such as `ü` the way browsers send them, starting with `xn--`.
+- A parameter that you change is written in the usual spelling, with `%20` for a space. The others stay exactly as they were.
+
+## Privacy & security
+
+Text and URLs stay in your browser and are never sent or saved. The tool saves only what the text is. It never opens the URL.
+
+URLs often contain secrets, such as tokens or passwords. Check the parameters in **Parse** before you share a link.
+
+## FAQ
+
+### Is a space `%20` or `+`?
+
+Both, depending on the place. `+` means a space only in form data and in most query strings. In a path it is a plus sign. `%20` works everywhere.
+
+### Which characters never need encoding?
+
+Letters from A to Z, digits, `-`, `_`, `.` and `~`.
+
+### Why does `%E9` not work?
+
+It is an `é` in the old Latin-1 encoding. In UTF-8, the same letter is `%C3%A9`. Ask whoever made the URL to use UTF-8.
+
+## Related tools
+
+- [Base64 Encoder & Decoder](/docs/tools/base64) also has a spelling that is safe in URLs.
