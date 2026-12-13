@@ -48,7 +48,7 @@ export function ToolPage({ tool, related, children, documentation }: ToolPagePro
       <section aria-label={name}>{children}</section>
       {documentation && <section aria-label={t("documentation")}>{documentation}</section>}
       <RelatedTools tools={related} />
-      <ToolFeedback toolName={tool.name} />
+      <ToolFeedback tool={tool} />
     </div>
   );
 }

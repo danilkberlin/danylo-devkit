@@ -33,7 +33,7 @@ test("a tool that crashes leaves the rest of the site working", async ({ page })
   await expect(alert).toBeVisible();
   await expect(alert.getByRole("link", { name: "Report bug" })).toHaveAttribute(
     "href",
-    /issues\/new\?template=bug_report\.yml$/,
+    /issues\/new\?template=bug_report\.yml&title=JSON\+Formatter/,
   );
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();

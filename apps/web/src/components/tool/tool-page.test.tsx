@@ -63,8 +63,13 @@ describe("ToolPage", () => {
       </ToolPage>,
     );
 
-    const href = screen.getByRole("link", { name: "Report bug" }).getAttribute("href") ?? "";
-    expect(href.startsWith(siteConfig.reportBugUrl)).toBe(true);
-    expect(new URL(href).searchParams.get("title")).toBe("JSON Formatter: ");
+    for (const [name, form] of [
+      ["Report bug", siteConfig.reportBugUrl],
+      ["Request feature", siteConfig.requestFeatureUrl],
+    ] as const) {
+      const href = screen.getByRole("link", { name }).getAttribute("href") ?? "";
+      expect(href.startsWith(form)).toBe(true);
+      expect(new URL(href).searchParams.get("tool")).toBe("JSON Formatter (json-formatter)");
+    }
   });
 });

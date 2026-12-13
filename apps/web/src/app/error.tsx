@@ -1,10 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
+import { ReportBugLink } from "@/components/report-bug-link";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/site.config";
+import { getTool } from "@/registry";
 
 /**
  * Takes the place of a page that crashed; the header and footer stay. The message of the
@@ -12,6 +14,7 @@ import { siteConfig } from "@/site.config";
  */
 export default function ErrorPage({ error }: { error: unknown }) {
   const t = useTranslations("errorPage");
+  const tool = getTool(/^\/tools\/([^/]+)/.exec(usePathname())?.[1] ?? "");
 
   useEffect(() => {
     console.error(error);
@@ -35,9 +38,7 @@ export default function ErrorPage({ error }: { error: unknown }) {
         >
           {t("reload")}
         </Button>
-        <Button asChild variant="outline">
-          <a href={siteConfig.reportBugUrl}>{t("reportBug")}</a>
-        </Button>
+        <ReportBugLink tool={tool}>{t("reportBug")}</ReportBugLink>
       </div>
     </div>
   );

@@ -51,6 +51,7 @@ Errors:
 - `src/app/not-found.tsx` is the 404 page. It suggests tools by the words in the address (`src/registry/suggest.ts`).
 - `src/app/error.tsx` replaces a page that crashed, inside the header and footer. `src/app/global-error.tsx` replaces the whole site when the root layout crashed; its text can't come from the messages.
 - Never show the message of an unexpected error or put it into a link: it can contain user input.
+- Links to the bug form come from `bugReportUrl` (`src/lib/issue-url.ts`), which fills in the tool, the version of the site and the browser. Parameters are the ids of the fields in `.github/ISSUE_TEMPLATE/`.
 
 Accessibility:
 
