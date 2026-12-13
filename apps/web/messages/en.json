@@ -1,7 +1,6 @@
 {
   "site": {
-    "description": "Privacy-first developer tools that run in your browser.",
-    "viewOnGitHub": "View on GitHub"
+    "description": "Privacy-first developer tools that run in your browser."
   },
   "nav": {
     "main": "Main",

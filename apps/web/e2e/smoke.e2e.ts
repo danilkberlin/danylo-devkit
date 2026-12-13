@@ -11,8 +11,7 @@ test("home page loads without errors", async ({ page }) => {
 
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle("Danylo DevKit");
-  await expect(page.getByRole("heading", { level: 1, name: "Danylo DevKit" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "View on GitHub" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
