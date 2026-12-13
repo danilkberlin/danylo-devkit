@@ -129,6 +129,10 @@
     "close": "Close file",
     "unreadable": "“{filename}” can’t be read."
   },
+  "timeZone": {
+    "label": "Time zone",
+    "local": "Local time"
+  },
   "shortcuts": {
     "title": "Keyboard shortcuts",
     "description": "Available on this page.",
@@ -214,8 +218,6 @@
     "decode": "Decode",
     "verify": "Verify",
     "verifyCommand": "Verify JWT signature",
-    "timeZone": "Time zone",
-    "localTime": "Local time",
     "clockSkew": "Clock skew",
     "skewNone": "No clock skew",
     "skewSeconds": "{seconds, number} s clock skew",
