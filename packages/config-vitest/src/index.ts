@@ -11,6 +11,9 @@ export const TOOLS_COVERAGE_THRESHOLD = 80;
 export const base = defineConfig({
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
+    // Calls between our modules are a little slower here than in the built site. That is the
+    // same in every run, so results stay comparable.
+    benchmark: { suppressExportGetterWarnings: true },
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
