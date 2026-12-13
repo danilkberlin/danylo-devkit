@@ -4,8 +4,9 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { bracketMatching, foldGutter, foldKeymap, indentOnInput } from "@codemirror/language";
 import { lintGutter, lintKeymap, setDiagnostics } from "@codemirror/lint";
 import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
-import { Compartment, EditorState, type Extension } from "@codemirror/state";
+import { Compartment, EditorState, type Extension, StateField } from "@codemirror/state";
 import {
+  Decoration,
   drawSelection,
   EditorView,
   highlightActiveLine,
@@ -43,6 +44,14 @@ export interface EditorDiagnostic {
   message: string;
 }
 
+/** A part of the text with its own style. */
+export interface EditorMark {
+  /** Start and end as string offsets into the value; the end must come after the start. */
+  from: number;
+  to: number;
+  className: string;
+}
+
 export interface EditorHandle {
   focus: () => void;
   /** Replaces all markers; an empty list clears them. */
@@ -57,6 +66,13 @@ export interface EditorProps {
   language?: EditorLanguage;
   readOnly?: boolean;
   placeholder?: string;
+  /** Breaks long lines instead of scrolling sideways. Only the first value counts. */
+  wrap?: boolean;
+  /**
+   * Finds the parts of the text to style, in order. It runs after every change, so it must
+   * be fast. Only the first function counts.
+   */
+  marks?: (text: string) => readonly EditorMark[];
   /** Names the editor for screen readers. */
   "aria-label": string;
   className?: string;
@@ -83,6 +99,20 @@ const attributesExtension = (label: string, readOnly: boolean, placeholder: stri
   placeholder ? placeholderExtension(placeholder) : [],
 ];
 
+function marksExtension(marks: NonNullable<EditorProps["marks"]>): Extension {
+  const find = (state: EditorState) =>
+    Decoration.set(
+      marks(state.doc.toString()).map(({ from, to, className }) =>
+        Decoration.mark({ class: className }).range(from, to),
+      ),
+    );
+  return StateField.define({
+    create: find,
+    update: (found, { docChanged, state }) => (docChanged ? find(state) : found),
+    provide: (field) => EditorView.decorations.from(field),
+  });
+}
+
 /**
  * Code editor. Fills its container, so give the container a height. Tab moves focus to
  * the next control, as everywhere else on the page.
@@ -93,6 +123,8 @@ export function Editor({
   language = "plain",
   readOnly = false,
   placeholder = "",
+  wrap = false,
+  marks,
   "aria-label": label,
   className,
   ref,
@@ -133,6 +165,8 @@ export function Editor({
             ...lintKeymap,
           ]),
           theme,
+          wrap ? EditorView.lineWrapping : [],
+          marks ? marksExtension(marks) : [],
           compartments.language.of(content.language),
           compartments.readOnly.of(content.readOnly),
           compartments.attributes.of(content.attributes),

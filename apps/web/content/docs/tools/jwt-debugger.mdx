@@ -1,0 +1,145 @@
+---
+title: JWT Debugger
+description: Decode JSON Web Tokens, understand their claims and verify their signature.
+---
+
+## Overview
+
+The [JWT Debugger](/tools/jwt-debugger) shows what is inside a JSON Web Token (JWT), explains its claims and tells you whether it has expired. In a separate step, it checks the signature with your key.
+
+<Callout type="warning">
+  Decoding is not verifying. Anyone can write a token with any content. Only a matching signature shows who made the token.
+</Callout>
+
+## What it does
+
+A JWT has three parts, separated by dots: a header, a payload and a signature. Header and payload are JSON in base64url, which is an encoding, not encryption. The tool decodes them without changing anything: large numbers such as `9007199254740993` stay exact.
+
+## How to use
+
+1. Paste a token. `Bearer` or `Authorization: Bearer` in front of it is fine. It is decoded immediately.
+2. Read the header, the payload and the explanations in **Decode**. Choose the time zone and the clock skew above the tool.
+3. To check the signature, open **Verify**, enter the shared secret or the public key, and press **Verify signature**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac).
+
+If the token is damaged, the input marks the problem. Press the line and column below the tool to go there.
+
+## Supported operations
+
+**Decode** shows one of these states, judging only by the times in the token:
+
+| State          | Meaning                                                             |
+| -------------- | ------------------------------------------------------------------- |
+| Not expired    | The time is before `exp`, and not before `nbf`                      |
+| Expired        | The time of `exp` has come                                          |
+| Not valid yet  | The time of `nbf` has not come yet                                  |
+| Never expires  | There is no `exp`, so the token can be used forever if it is stolen |
+| Expiry unknown | `exp` or `nbf` is not a number                                      |
+
+The clock skew is the difference between clocks that you want to allow. With 1 minute, a token counts as expired 1 minute after `exp`.
+
+**Verify** supports these algorithms:
+
+| `alg`                     | Key                                             |
+| ------------------------- | ----------------------------------------------- |
+| `HS256`, `HS384`, `HS512` | Shared secret as text, base64 or JWK            |
+| `RS256`, `RS384`, `RS512` | RSA public key                                  |
+| `PS256`, `PS384`, `PS512` | RSA public key                                  |
+| `ES256`, `ES384`, `ES512` | Public key for the curve P-256, P-384 or P-521  |
+| `EdDSA`, `Ed25519`        | Ed25519 public key, in browsers that support it |
+
+Public keys can be PEM (`BEGIN PUBLIC KEY` or `BEGIN RSA PUBLIC KEY`), a JWK, or a JWK set as issuers publish it. In a set, the tool uses the key with the token's `kid`.
+
+## Input examples
+
+A token signed with `HS256`:
+
+```text
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTE4NDIiLCJhdWQiOiJvcmRlcnMtYXBpIiwiZXhwIjo0MTAyNDQ0ODAwfQ.Bra3ail526s99BODORpa-_3LYwyiIVFWnAeu8D3gG5Q
+```
+
+The secret it was signed with, to use in **Verify**:
+
+```text
+a-sample-secret-with-more-than-32-characters
+```
+
+## Output examples
+
+The header:
+
+```json
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+```
+
+The payload:
+
+```json
+{
+  "sub": "user-1842",
+  "aud": "orders-api",
+  "exp": 4102444800
+}
+```
+
+With the secret above, **Verify** says: The signature matches.
+
+## Error handling
+
+Errors say what is wrong, where, and how to fix it. Common ones:
+
+| Input            | Message                                             |
+| ---------------- | --------------------------------------------------- |
+| `abc123`         | This is not a JWT: it has no dots.                  |
+| `e30.e30`        | The token has two parts instead of three.           |
+| `e30.e3+0.c2ln`  | “+” is not allowed in the payload.                  |
+| `e30.e3 0.c2ln`  | There is a space or line break in the payload.      |
+| `e30.e30aa.c2ln` | The payload has an impossible length.               |
+| `e30.W10.c2ln`   | The payload is JSON, but not an object.             |
+| `a.b.c.d.e`      | This is an encrypted token (JWE), not a signed one. |
+
+A token can also be readable but suspicious. The tool warns about `alg: none`, a removed signature, duplicate keys, and times that are text or milliseconds.
+
+**Verify** keeps two cases apart. “The signature does not match” means that the check was done and failed. An error means that it could not be done, for example because the key is for another algorithm.
+
+## Limitations
+
+- Encrypted tokens (JWE) are recognized, but can't be decrypted.
+- Certificates are not read. Get the public key with `openssl x509 -in cert.pem -pubkey -noout`.
+- The tool doesn't download keys, so it doesn't follow `jku`, `x5u` or the address of the issuer. Paste the key instead.
+- It doesn't check whether `iss` and `aud` are what your application expects.
+- `ES256K` and Ed448 are not supported, because browsers don't have them. Tokens with `crit` can't be verified.
+- The tool doesn't create or sign tokens.
+
+## Privacy & security
+
+Tokens and keys never leave your browser: decoding is done on the page, and signatures are checked with the Web Crypto API of the browser. Neither is saved, so both are gone when you close or reload the page. The tool saves only the time zone and the clock skew.
+
+A token that has not expired works like a password, though. Whoever has it can use it, so don't share it in chats, tickets or screenshots, and use expired tokens or test tokens where you can. The same goes for shared secrets: with the secret of `HS256`, anyone can create valid tokens.
+
+For your own servers:
+
+- Verify the signature before you use anything from a token.
+- Fix the allowed algorithms in your code. Never take them from the token's header, and never accept `none`.
+- Check `exp`, `nbf`, `iss` and `aud` too.
+- Use a random secret with at least 32 bytes for `HS256`. Short ones can be guessed from a single token.
+
+## FAQ
+
+### The signature doesn't match, but the secret is right. Why?
+
+Often the secret is base64: the bytes it stands for are the key, not its characters. Switch the secret format to **Base64**. A space or line break at the end of the secret also counts; the tool warns about it.
+
+### Why can everyone read my token?
+
+A signed JWT is not encrypted. The signature protects it against changes, not against reading. Don't put secrets into the payload.
+
+### The signature matches. Can I trust the token?
+
+You know that the owner of the key made it. Whether it has expired and whether it is meant for your application are separate questions.
+
+## Related tools
+
+- [JSON Formatter](/docs/tools/json-formatter) formats the JSON of a claim or an API response.

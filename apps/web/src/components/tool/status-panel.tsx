@@ -67,12 +67,13 @@ export function StatusPanel({ run, idle, running, onSelectPosition }: StatusPane
   );
 }
 
-function Problem({
+/** An error or a warning: what is wrong, where, and how to fix it. */
+export function Problem({
   problem,
   onSelectPosition,
 }: {
   problem: ToolError;
-  onSelectPosition: StatusPanelProps["onSelectPosition"];
+  onSelectPosition?: StatusPanelProps["onSelectPosition"];
 }) {
   const t = useTranslations("status");
   const { Icon, className } = SEVERITIES[problem.severity];

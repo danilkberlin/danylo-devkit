@@ -42,6 +42,24 @@ describe("Editor", () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith("abcd");
   });
 
+  it("styles the marked parts and follows edits", () => {
+    const marks = (text: string) =>
+      [...text.matchAll(/\d+/g)].map((match) => ({
+        from: match.index,
+        to: match.index + match[0].length,
+        className: "digits",
+      }));
+    const { view, textbox, update } = setup({ value: "ab 12 cd 3", marks, wrap: true });
+    const marked = () => [...textbox.querySelectorAll(".digits")].map((node) => node.textContent);
+
+    expect(marked()).toEqual(["12", "3"]);
+    expect(textbox.classList).toContain("cm-lineWrapping");
+    view.dispatch({ changes: { from: 4, to: 10 } });
+    expect(marked()).toEqual(["1"]);
+    update({ value: "7", marks });
+    expect(marked()).toEqual(["7"]);
+  });
+
   it("takes a new value without reporting it as an edit", () => {
     const onChange = vi.fn();
     const { view, update } = setup({ value: "abc", onChange });
