@@ -122,7 +122,12 @@
     "size": "“{filename}” is too large.",
     "sizeHint": "The limit is {megabytes, number} MB.",
     "encoding": "“{filename}” can’t be read as text.",
-    "encodingHint": "Save it with UTF-8 encoding and try again."
+    "encodingHint": "Save it with UTF-8 encoding and try again.",
+    "bytes": "{count, plural, one {# byte} other {# bytes}}",
+    "kilobytes": "{size} KB",
+    "megabytes": "{size} MB",
+    "close": "Close file",
+    "unreadable": "“{filename}” can’t be read."
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
@@ -326,14 +331,11 @@
     "hexUpper": "Hex, upper case",
     "base64": "Base64",
     "openFile": "Open file",
-    "closeFile": "Close file",
     "copyAll": "Copy all",
     "copyHash": "Copy {algorithm}",
     "input": "Input",
     "inputLabel": "Text to hash",
     "placeholder": "Type or paste text, or drop a file of any size…",
-    "bytes": "{count, plural, one {# byte} other {# bytes}}",
-    "megabytes": "{size} MB",
     "algorithms": "Algorithms",
     "hmac": "HMAC: hash with a secret key",
     "hmacName": "HMAC with {algorithm}",
