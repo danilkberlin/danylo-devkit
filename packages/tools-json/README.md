@@ -7,6 +7,8 @@ formatJson('{"b":1,"a":2}', { indent: 2, sortKeys: true });
 minifyJson(text);
 ```
 
+`buildTree(text)` reads valid JSON, such as the output of `formatJson`, into a compact list of nodes for a tree view. `jsonPath`, `jsPath`, `copyableValue` and `searchTree` work on its nodes.
+
 - Numbers and strings are copied from the input, never converted: `9007199254740993`, `1.0` and `\u00e9` stay exactly as they were.
 - Errors have a stable `code`, the line and column, an explanation and a fix hint, e.g. `trailing-comma`, `single-quotes`, `unquoted-key`, `comment`, `not-finite`.
 - Duplicate keys are kept and reported as warnings (at most 20).

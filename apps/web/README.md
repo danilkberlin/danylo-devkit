@@ -46,6 +46,7 @@ Tools:
 - On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
 - Heavy operations run in a worker: `worker.ts` next to the tool exposes them, `useTaskRunner` runs them with progress, cancel and timeout. See [`@devkit/worker`](../../packages/worker/README.md) and the example at `/dev/worker`.
 - Save settings with `createToolSettings` and `useToolSettings`. Keep the input in `useToolInput`: it is saved only when the user turns on "Remember input", which `ToolLayout` shows. Storage keys start with `dk:`, so that "Clear local data" finds them.
+- `JsonTreeView` (`src/components/json-tree/`) shows any valid JSON as a tree with search, keyboard navigation and copying.
 - Add the tool's main actions to the command palette with `useCommand`.
 - The catalog at `/tools` lists every registered tool. Its search (`src/registry/search.ts`) covers names, tags, descriptions and `keywords`, so put words people might search for there.
 
