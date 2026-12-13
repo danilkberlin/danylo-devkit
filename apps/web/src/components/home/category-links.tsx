@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useManifestText } from "@/i18n/manifest-text";
 import { DEFAULT_FILTERS, serializeFilters } from "@/lib/catalog";
-import { categories,type Category } from "@/registry/categories";
+import { categories, type Category } from "@/registry/categories";
 import { icons } from "@/registry/icons";
 import type { ToolManifest } from "@/registry/manifest";
 
