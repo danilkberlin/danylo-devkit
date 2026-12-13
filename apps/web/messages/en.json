@@ -63,6 +63,34 @@
     "clearFilters": "Clear filters",
     "requestTool": "Request a tool"
   },
+  "about": {
+    "title": "About DevKit",
+    "description": "What Danylo DevKit is, how it treats your data and who makes it.",
+    "project": "The project",
+    "projectText": "Danylo DevKit collects the small tools that backend developers need every day in one place: format JSON, read a token, convert a timestamp. Every tool is free, works without an account and comes with documentation.",
+    "privacy": "Your data",
+    "privacyText": "Tokens, logs and payloads are often confidential, so tools run in your browser whenever possible. Tools with the badge “Runs in your browser” never send your input anywhere. What you type is saved only if you ask for it, and only in this browser.",
+    "author": "Who makes it",
+    "authorText": "DevKit is built and maintained by Danylo, a software developer, as an open source project.",
+    "contribute": "Take part",
+    "contributeText": "The code is on GitHub under the MIT license. Bug reports, ideas for new tools and pull requests are welcome.",
+    "browse": "Browse the tools",
+    "source": "Source code",
+    "authorProfile": "Danylo on GitHub"
+  },
+  "notFound": {
+    "title": "This page could not be found.",
+    "text": "The address may be wrong, or the page has moved. Search for the tool you need.",
+    "suggestions": "Did you mean one of these?",
+    "allTools": "All tools",
+    "home": "Home page"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "This page stopped working. Reload it to try again. If it happens again, please report it, without private data.",
+    "reload": "Reload page",
+    "reportBug": "Report bug"
+  },
   "toolLists": {
     "favorites": "Favorites",
     "recent": "Recently used",

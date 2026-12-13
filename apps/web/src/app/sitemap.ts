@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/tools",
+    "/about",
     ...getTools().map(({ slug }) => `/tools/${slug}`),
     ...getDocPages().map(({ href }) => href),
   ];
