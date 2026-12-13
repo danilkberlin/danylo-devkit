@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { FavoriteButton } from "@/components/catalog/favorite-button";
 import { Badge } from "@/components/ui/badge";
 import { useManifestText } from "@/i18n/manifest-text";
 import { getCategory } from "@/registry/categories";
@@ -37,6 +38,12 @@ function ToolCard({ tool }: { tool: ToolManifest }) {
         >
           {name}
         </Link>
+        {/* Above the link that covers the card. */}
+        <FavoriteButton
+          toolId={tool.id}
+          toolName={name}
+          className="relative z-10 -my-1 -mr-1 ml-auto"
+        />
       </div>
       <p className="text-sm text-muted-foreground">{description}</p>
       <div className="flex flex-wrap gap-1.5">

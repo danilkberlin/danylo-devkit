@@ -63,6 +63,13 @@
     "clearFilters": "Clear filters",
     "requestTool": "Request a tool"
   },
+  "toolLists": {
+    "favorites": "Favorites",
+    "recent": "Recently used",
+    "favorite": "Favorite {name}",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
+  },
   "toolPage": {
     "beta": "Beta",
     "runsInBrowser": "Runs in your browser",
