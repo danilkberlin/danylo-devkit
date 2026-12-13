@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { useEffect } from "react";
 
+import { ReportBugLink } from "@/components/report-bug-link";
 import { Button } from "@/components/ui/button";
 import { applyTheme, getTheme } from "@/lib/theme";
 import { siteConfig } from "@/site.config";
@@ -38,9 +39,7 @@ export default function GlobalError({ error }: { error: unknown }) {
             >
               {TEXT.reload}
             </Button>
-            <Button asChild variant="outline">
-              <a href={siteConfig.reportBugUrl}>{TEXT.reportBug}</a>
-            </Button>
+            <ReportBugLink>{TEXT.reportBug}</ReportBugLink>
           </div>
         </main>
       </body>
