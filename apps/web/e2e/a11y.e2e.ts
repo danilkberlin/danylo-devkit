@@ -107,6 +107,20 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`URL Encoder has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/url-encoder", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("tab", { name: "Parse" }).click();
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await expect(page.getByText("shop.example.com", { exact: true })).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
 test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
   await page.goto("/");

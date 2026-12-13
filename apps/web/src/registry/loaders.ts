@@ -10,5 +10,6 @@ export const loaders: Readonly<Record<string, () => Promise<{ default: Component
   "hash-generator": () => import("@/tools/hash-generator/hash-generator"),
   "json-formatter": () => import("@/tools/json-formatter/json-formatter"),
   "jwt-debugger": () => import("@/tools/jwt-debugger/jwt-debugger"),
+  "url-encoder": () => import("@/tools/url-encoder/url-encoder"),
   "uuid-generator": () => import("@/tools/uuid-generator/uuid-generator"),
 };
