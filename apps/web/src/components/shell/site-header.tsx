@@ -1,8 +1,8 @@
-import { SquareTerminalIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { LogoMark } from "@/components/shell/logo-mark";
 import { MobileNav } from "@/components/shell/mobile-nav";
 import { NavLink } from "@/components/shell/nav-link";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -25,7 +25,7 @@ export function SiteHeader({ search, localeSwitcher }: SiteHeaderProps) {
           href="/"
           className="flex items-center gap-2 rounded-md font-semibold tracking-tight whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <SquareTerminalIcon className="size-5" aria-hidden="true" />
+          <LogoMark className="size-6" />
           {siteConfig.name}
         </Link>
         <nav aria-label={t("main")} className="hidden items-center gap-1 md:flex">

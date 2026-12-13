@@ -11,7 +11,8 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "e2e:install": "playwright install --with-deps"
+    "e2e:install": "playwright install --with-deps",
+    "icons": "node scripts/icons.ts"
   },
   "dependencies": {
     "@devkit/core": "workspace:*",

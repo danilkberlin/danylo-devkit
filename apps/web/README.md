@@ -12,6 +12,7 @@ Next.js frontend: App Router, TypeScript (strict), Tailwind CSS v4 and shadcn/ui
 | `pnpm test:watch`  | Vitest in watch mode                                       |
 | `pnpm e2e`         | Playwright against `out/` (build first)                    |
 | `pnpm e2e:install` | Download Playwright browsers (once)                        |
+| `pnpm icons`       | Draws the favicon and app icons from the logo              |
 
 Imports:
 
@@ -31,6 +32,12 @@ Texts:
 - Tests of components with texts use `render` from `@/test/render`.
 - Tool and category names are in their manifests, in English. Other languages can translate them under `manifests` in their catalog.
 - To add a language, add it to `src/i18n/config.ts` and create `messages/<locale>.json`. `pnpm build` then also writes `out/<locale>/` and fails when keys are missing. For development: `NEXT_PUBLIC_LOCALE=<locale> pnpm dev`. Why it works this way: [ADR-011](../../docs/adr/011-one-build-per-locale.md).
+
+Brand:
+
+- The logo is `LogoMark` (`src/components/shell/logo-mark.tsx`); `public/brand/` has it with the name, as SVG for light and dark backgrounds. The shape is defined in `src/lib/brand.ts`.
+- `pnpm icons` draws the favicon, the Apple touch icon and the icons of the web manifest from it. Run it after changing the logo, and update the SVG files.
+- `createOgImage` (`src/lib/og-image.tsx`) draws preview images for social networks, 1200 × 630, while building. `/og/default.png` is the one for pages without their own.
 
 Accessibility:
 
