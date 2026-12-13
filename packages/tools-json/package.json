@@ -1,6 +1,5 @@
 {
   "name": "@devkit/tools-json",
-  "version": "0.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
