@@ -1,4 +1,15 @@
 export {
+  type ArrayStrategy,
+  type Change,
+  type ChangeType,
+  diffJson,
+  type DiffOptions,
+  type DiffProblem,
+  type DiffResult,
+  type JsonDiff,
+  type Place,
+} from "./diff/diff";
+export {
   formatJson,
   type FormatOptions,
   type Indent,
