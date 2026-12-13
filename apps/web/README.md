@@ -46,6 +46,12 @@ Search engines:
 - Tools and docs get into `src/app/sitemap.ts` on their own; add other new pages there. Internal pages need `robots: { index: false }` instead.
 - Tool pages have schema.org data for the application and its breadcrumb (`src/lib/structured-data.ts`). It has no rating, because there are no reviews: never make one up. Check changes with the [Rich Results Test](https://search.google.com/test/rich-results).
 
+Errors:
+
+- `src/app/not-found.tsx` is the 404 page. It suggests tools by the words in the address (`src/registry/suggest.ts`).
+- `src/app/error.tsx` replaces a page that crashed, inside the header and footer. `src/app/global-error.tsx` replaces the whole site when the root layout crashed; its text can't come from the messages.
+- Never show the message of an unexpected error or put it into a link: it can contain user input.
+
 Accessibility:
 
 - The root layout renders `<main id="main-content">` and the skip link, so pages start with a plain element, not with their own `<main>`.
