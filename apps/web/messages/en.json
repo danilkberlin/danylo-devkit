@@ -152,6 +152,8 @@
   "jsonFormatter": {
     "format": "Format",
     "minify": "Minify",
+    "formatCommand": "Format JSON",
+    "minifyCommand": "Minify JSON",
     "indent": "Indentation",
     "indent2": "2 spaces",
     "indent4": "4 spaces",

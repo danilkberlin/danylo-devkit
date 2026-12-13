@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import type { PaneName } from "@/components/workspace/split-pane";
+import { useCommand } from "@/hooks/use-command";
 import { useRunShortcut } from "@/hooks/use-shortcut";
 import { JSON_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
@@ -103,6 +104,21 @@ export default function JsonFormatter() {
   useRunShortcut(() => {
     start("format");
   }, t("format"));
+
+  useCommand({
+    id: "json-formatter.format",
+    label: t("formatCommand"),
+    run: () => {
+      start("format");
+    },
+  });
+  useCommand({
+    id: "json-formatter.minify",
+    label: t("minifyCommand"),
+    run: () => {
+      start("minify");
+    },
+  });
 
   const output = last?.run.result.ok ? last.run.result.value : "";
 
