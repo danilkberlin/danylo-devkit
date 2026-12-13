@@ -71,6 +71,12 @@ body:
       label: Browser version and OS
       placeholder: Firefox 159, macOS 26
 
+  - type: input
+    id: version
+    attributes:
+      label: DevKit version
+      description: Filled in when you open this form from the site.
+
   - type: checkboxes
     id: checks
     attributes:
