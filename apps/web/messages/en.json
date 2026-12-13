@@ -104,6 +104,12 @@
     "loadSample": "Load sample",
     "reset": "Reset"
   },
+  "rememberInput": {
+    "label": "Remember input",
+    "hint": "Saves the input in this browser for your next visit.",
+    "failed": "Couldn’t save the input",
+    "failedHint": "Your browser blocks or has no space for saved data."
+  },
   "files": {
     "drop": "Drop a file here ({extensions})",
     "oneAtATime": "Drop one file at a time",

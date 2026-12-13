@@ -30,6 +30,7 @@ import { Switch } from "@/components/ui/switch";
 import type { PaneName } from "@/components/workspace/split-pane";
 import { useCommand } from "@/hooks/use-command";
 import { useRunShortcut } from "@/hooks/use-shortcut";
+import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolSettings } from "@/hooks/use-tool-settings";
 import { JSON_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
@@ -49,7 +50,7 @@ type Mode = "format" | "minify";
 export default function JsonFormatter() {
   const t = useTranslations("jsonFormatter");
   const editor = useRef<EditorHandle>(null);
-  const [input, setInput] = useState("");
+  const { input, setInput, remembered, setRemembered } = useToolInput("json-formatter");
   const settings = useToolSettings(settingsStore);
   const [last, setLast] = useState<{ mode: Mode; run: Run<string> } | null>(null);
   const [pane, setPane] = useState<PaneName>("first");
@@ -218,6 +219,7 @@ export default function JsonFormatter() {
       }}
       activePane={pane}
       onActivePaneChange={setPane}
+      rememberInput={{ remembered, setRemembered }}
       status={{ run: last?.run ?? null, idle: t("idle"), onSelectPosition: goTo }}
     />
   );

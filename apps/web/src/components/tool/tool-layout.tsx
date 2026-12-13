@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 
+import { RememberInput, type RememberInputProps } from "@/components/tool/remember-input";
 import { StatusPanel } from "@/components/tool/status-panel";
 import { type PaneName, SplitPane } from "@/components/workspace/split-pane";
 
@@ -14,6 +15,8 @@ interface ToolLayoutProps {
   /** The pane shown on small screens, where the other one is behind a tab. */
   activePane?: PaneName;
   onActivePaneChange?: (pane: PaneName) => void;
+  /** Shows "Remember input". Get it from `useToolInput`. */
+  rememberInput?: RememberInputProps;
   /** Outcome of the last run, announced to screen readers. */
   status: ComponentProps<typeof StatusPanel>;
 }
@@ -26,6 +29,7 @@ export function ToolLayout({
   result,
   activePane,
   onActivePaneChange,
+  rememberInput,
   status,
 }: ToolLayoutProps) {
   const t = useTranslations("toolPage");
@@ -45,8 +49,16 @@ export function ToolLayout({
         onActiveChange={onActivePaneChange}
         className="min-h-80 md:h-[32rem]"
       />
-      <div role="status" className="min-h-5 text-sm">
-        <StatusPanel {...status} />
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div role="status" className="min-h-5 min-w-0 flex-1 basis-60 text-sm">
+          <StatusPanel {...status} />
+        </div>
+        {rememberInput && (
+          <RememberInput
+            remembered={rememberInput.remembered}
+            setRemembered={rememberInput.setRemembered}
+          />
+        )}
       </div>
     </div>
   );
