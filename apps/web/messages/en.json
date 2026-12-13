@@ -78,6 +78,13 @@
     "source": "Source code",
     "authorProfile": "Danylo on GitHub"
   },
+  "notFound": {
+    "title": "This page could not be found.",
+    "text": "The address may be wrong, or the page has moved. Search for the tool you need.",
+    "suggestions": "Did you mean one of these?",
+    "allTools": "All tools",
+    "home": "Home page"
+  },
   "toolLists": {
     "favorites": "Favorites",
     "recent": "Recently used",

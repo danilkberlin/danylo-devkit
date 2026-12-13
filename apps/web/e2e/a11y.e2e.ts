@@ -12,7 +12,7 @@ const PAGES = [
   { name: "UI kit", path: "/dev/ui" },
   { name: "editor", path: "/dev/editor" },
   { name: "worker", path: "/dev/worker" },
-  { name: "404", path: "/no-such-page" },
+  { name: "404", path: "/tools/json-format" },
 ];
 
 /** Serious and critical violations: what fails the check, and on which elements. */
