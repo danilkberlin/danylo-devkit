@@ -14,7 +14,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { useTextFile } from "@/hooks/use-text-file";
-import { acceptAttribute, type AcceptedFiles, downloadText } from "@/lib/files";
+import { acceptAttribute, type AcceptedFiles, downloadFile } from "@/lib/files";
 
 type ActionProps = Omit<ComponentProps<typeof Button>, "onClick" | "children" | "asChild">;
 
@@ -67,13 +67,14 @@ export function CopyButton({
 }
 
 interface DownloadButtonProps extends ActionProps {
-  text: string;
+  /** Bytes, if the file isn't text. */
+  text: string | Uint8Array<ArrayBuffer>;
   /** With extension, e.g. `formatted.json`. */
   filename: string;
   mimeType?: string;
 }
 
-/** Saves text as a file. Disabled when there is nothing to save. */
+/** Saves a result as a file. Disabled when there is nothing to save. */
 export function DownloadButton({
   text,
   filename,
@@ -86,9 +87,9 @@ export function DownloadButton({
     <ActionButton
       Icon={DownloadIcon}
       label={t("download")}
-      disabled={text === ""}
+      disabled={text.length === 0}
       onClick={() => {
-        downloadText(text, filename, mimeType);
+        downloadFile(text, filename, mimeType);
         toast.success(t("downloaded", { filename }));
       }}
       {...props}
