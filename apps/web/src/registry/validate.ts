@@ -35,6 +35,9 @@ export function validateTools(tools: readonly ToolManifest[]): void {
   const problems: string[] = [];
   const ids = new Set<string>();
   const slugs = new Set<string>();
+  // They are the title and description of the page, which search engines want to be unique.
+  const names = new Set<string>();
+  const descriptions = new Set<string>();
 
   for (const [index, tool] of tools.entries()) {
     const name = tool.id || `#${index}`;
@@ -44,8 +47,12 @@ export function validateTools(tools: readonly ToolManifest[]): void {
     }
     if (ids.has(tool.id)) problems.push(`${name}: duplicate id`);
     if (slugs.has(tool.slug)) problems.push(`${name}: duplicate slug "${tool.slug}"`);
+    if (names.has(tool.name)) problems.push(`${name}: duplicate name "${tool.name}"`);
+    if (descriptions.has(tool.description)) problems.push(`${name}: duplicate description`);
     ids.add(tool.id);
     slugs.add(tool.slug);
+    names.add(tool.name);
+    descriptions.add(tool.description);
   }
 
   for (const tool of tools) {

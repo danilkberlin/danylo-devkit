@@ -44,4 +44,14 @@ describe("validateTools", () => {
     expect(run).toThrow(/b: duplicate slug "a"/);
     expect(run).toThrow(/b: name: must not be empty/);
   });
+
+  it("rejects tools that share their name or description", () => {
+    const same = { name: "Same", description: "Same text." };
+    const run = () => {
+      validateTools([makeTool("a", same), makeTool("b", same)]);
+    };
+
+    expect(run).toThrow(/b: duplicate name "Same"/);
+    expect(run).toThrow(/b: duplicate description/);
+  });
 });
