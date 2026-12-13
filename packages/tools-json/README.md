@@ -9,7 +9,7 @@ minifyJson(text);
 
 `buildTree(text)` reads valid JSON, such as the output of `formatJson`, into a compact list of nodes for a tree view. `jsonPath`, `jsPath`, `copyableValue` and `searchTree` work on its nodes.
 
-`diffJson(left, right, { arrays: "key", key: "id", ignore: ["updatedAt"] })` lists what was added, removed, changed, moved or got another type, each with its JSONPath and range in both texts.
+`diffJson(left, right, { arrays: "key", key: "id", ignore: ["updatedAt"] })` lists what was added, removed, changed, moved or got another type, each with its JSONPath and range in both texts. For a value that only one text has, `gap` is the offset where the other one lacks it.
 
 - Numbers and strings are copied from the input, never converted: `9007199254740993`, `1.0` and `\u00e9` stay exactly as they were.
 - Errors have a stable `code`, the line and column, an explanation and a fix hint, e.g. `trailing-comma`, `single-quotes`, `unquoted-key`, `comment`, `not-finite`.
