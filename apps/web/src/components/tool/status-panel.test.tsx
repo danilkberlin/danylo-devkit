@@ -46,7 +46,10 @@ describe("StatusPanel", () => {
     expect(screen.queryByText(/Done in/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Line 3, column 7" }));
-    expect(onSelectPosition).toHaveBeenCalledExactlyOnceWith({ line: 3, column: 7 });
+    expect(onSelectPosition).toHaveBeenCalledExactlyOnceWith(
+      { line: 3, column: 7 },
+      expect.objectContaining({ code: "trailing-comma" }),
+    );
   });
 
   it("shows the position as text when there is nothing to jump to", () => {

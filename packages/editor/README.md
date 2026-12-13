@@ -16,5 +16,6 @@ editor.current?.goTo({ line: 3, column: 7 });
 - Documents over 2 million characters (`HIGHLIGHT_LIMIT`) are shown without highlighting, so typing stays fast.
 - Colors come from the app's CSS variables, so it follows the theme. Syntax colors are the `--syntax-*` tokens in `apps/web/src/styles/tokens.css`.
 - `wrap` breaks long lines. `marks` is a function that finds parts of the text to style with a class, such as the three parts of a JWT.
+- `setMarks` on the handle styles parts that come from elsewhere, such as the changes between two texts. `reveal` scrolls to a part and frames it, without moving the cursor or the focus.
 - Tab moves focus and doesn't indent, so keyboard users are never stuck in the editor.
 - `/dev/editor` in the web app has a live example.

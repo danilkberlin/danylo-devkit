@@ -145,6 +145,41 @@ describe("Editor", () => {
     expect(view.state.selection.main.head).toBe(13);
   });
 
+  it("styles parts on request, which move along with edits", () => {
+    const { view, handle, textbox } = setup({ value: "one two three" });
+    const marked = () => [...textbox.querySelectorAll(".new")].map((node) => node.textContent);
+
+    handle.setMarks([
+      { from: 8, to: 13, className: "new" },
+      { from: 0, to: 3, className: "new" },
+      { from: 4, to: 4, className: "new" },
+      { from: 12, to: 99, className: "new" },
+    ]);
+    expect(marked()).toEqual(["one", "three"]);
+
+    view.dispatch({ changes: { from: 0, insert: "zero " } });
+    expect(marked()).toEqual(["one", "three"]);
+
+    handle.setMarks([]);
+    expect(marked()).toEqual([]);
+  });
+
+  it("frames a part or a line without taking the cursor or the focus", () => {
+    const { view, handle, textbox } = setup({ value: "one\ntwo\nthree" });
+    const framed = () =>
+      [...textbox.querySelectorAll(".cm-revealed")].map((node) => node.textContent);
+
+    handle.reveal({ from: 4, to: 6 });
+    expect(framed()).toEqual(["tw"]);
+    handle.reveal({ from: 99, to: 99 });
+    expect(framed()).toEqual(["three"]);
+    expect(view.state.selection.main.head).toBe(0);
+    expect(view.hasFocus).toBe(false);
+
+    handle.reveal(null);
+    expect(framed()).toEqual([]);
+  });
+
   // Brackets next to the cursor are marked in every language.
   const highlighted = (view: EditorView) =>
     view.contentDOM.querySelector(".cm-line span:not(.cm-matchingBracket)");
@@ -187,6 +222,8 @@ describe("Editor", () => {
       handle.focus();
       handle.goTo({ line: 1, column: 1 });
       handle.setDiagnostics([]);
+      handle.setMarks([]);
+      handle.reveal(null);
     }).not.toThrow();
   });
 });

@@ -101,13 +101,35 @@ describe("values and objects", () => {
   it("points to the key and the value in both texts", () => {
     const { changes } = diffText('{\n  "a": 1\n}', '{"x": 0, "a": 22}');
     expect(changes).toEqual([
-      { type: "added", left: null, right: { path: "$.x", key: 1, start: 6, end: 7 } },
+      { type: "added", left: null, right: { path: "$.x", key: 1, start: 6, end: 7 }, gap: 1 },
       {
         type: "changed",
         left: { path: "$.a", key: 4, start: 9, end: 10 },
         right: { path: "$.a", key: 9, start: 14, end: 16 },
+        gap: null,
       },
     ]);
+  });
+});
+
+describe("gaps", () => {
+  /** The text in which a value is missing, with a | where it would be. */
+  const gaps = (left: string, right: string, options?: DiffOptions) =>
+    diffText(left, right, options).changes.flatMap(({ type, gap }) => {
+      if (gap === null) return [];
+      const text = type === "added" ? left : right;
+      return `${text.slice(0, gap)}|${text.slice(gap)}`;
+    });
+
+  it("are after the last child that both sides have", () => {
+    expect(gaps('{"a": 1, "c": 3}', '{"a": 1, "b": 2, "c": 3}')).toEqual(['{"a": 1|, "c": 3}']);
+    expect(gaps("[1, 2, 3]", "[1, 3]")).toEqual(["[1|, 3]"]);
+    expect(gaps("[[1], 2]", "[[1]]")).toEqual(["[[1]|]"]);
+  });
+
+  it("are at the start of the parent without such a child", () => {
+    expect(gaps('{"a": [1]}', '{"a": []}')).toEqual(['{"a": [|]}']);
+    expect(gaps("[2]", "[1, 2]")).toEqual(["[|2]"]);
   });
 });
 

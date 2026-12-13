@@ -44,6 +44,8 @@ export interface Change {
   left: Place | null;
   /** `null` for removed values. */
   right: Place | null;
+  /** For added and removed values: the offset in the other text where they are missing. */
+  gap: number | null;
 }
 
 export interface JsonDiff {
@@ -170,38 +172,44 @@ class Comparison {
     const before = properties(this.left, left);
     const after = properties(this.right, right);
     const partners = pairEqual([...before.keys()], [...after.keys()]);
-    this.children([...before.values()], [...after.values()], partners);
+    this.children([left, right], [...before.values()], [...after.values()], partners);
   }
 
   private arrays(left: number, right: number): void {
     const before = items(this.left, left);
     const after = items(this.right, right);
     const { partners, moved } = this.pairItems(before, after);
-    this.children(before, after, partners, moved);
+    this.children([left, right], before, after, partners, moved);
   }
 
   /** Reports the differences between the children of two nodes, given which belong together. */
   private children(
+    parents: [left: number, right: number],
     left: readonly number[],
     right: readonly number[],
     partners: Partners,
     moved?: ReadonlySet<number>,
   ): void {
     const paired = new Set(partners);
+    // Where the last children end that both sides have, or the brackets of the parents.
+    let leftEnd = (this.left.tree.starts[parents[0]] ?? 0) + 1;
+    let rightEnd = (this.right.tree.starts[parents[1]] ?? 0) + 1;
     let reported = 0;
     const reportRemoved = (end: number) => {
       for (; reported < end; reported++)
-        if (!paired.has(reported)) this.add("removed", left[reported], undefined);
+        if (!paired.has(reported)) this.add("removed", left[reported], undefined, rightEnd);
     };
     for (const [index, node] of right.entries()) {
       const partner = left[partners[index] ?? -1];
       if (partner === undefined) {
-        this.add("added", undefined, node);
+        this.add("added", undefined, node, leftEnd);
         continue;
       }
       reportRemoved(partners[index] ?? 0);
       if (moved?.has(index)) this.add("moved", partner, node);
       this.compare(partner, node);
+      leftEnd = this.left.tree.ends[partner] ?? leftEnd;
+      rightEnd = this.right.tree.ends[node] ?? rightEnd;
     }
     reportRemoved(left.length);
   }
@@ -275,12 +283,18 @@ class Comparison {
     }
   }
 
-  private add(type: ChangeType, left: number | undefined, right: number | undefined): void {
+  private add(
+    type: ChangeType,
+    left: number | undefined,
+    right: number | undefined,
+    gap: number | null = null,
+  ): void {
     this.counts[type]++;
     this.changes.push({
       type,
       left: left === undefined ? null : place(this.left.tree, left),
       right: right === undefined ? null : place(this.right.tree, right),
+      gap,
     });
   }
 }
