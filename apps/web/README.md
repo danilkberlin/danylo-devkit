@@ -37,7 +37,14 @@ Brand:
 
 - The logo is `LogoMark` (`src/components/shell/logo-mark.tsx`); `public/brand/` has it with the name, as SVG for light and dark backgrounds. The shape is defined in `src/lib/brand.ts`.
 - `pnpm icons` draws the favicon, the Apple touch icon and the icons of the web manifest from it. Run it after changing the logo, and update the SVG files.
-- `createOgImage` (`src/lib/og-image.tsx`) draws preview images for social networks, 1200 × 630, while building. `/og/default.png` is the one for pages without their own.
+- `createOgImage` (`src/lib/og-image.tsx`) draws preview images for social networks, 1200 × 630, while building. `/og/default.png` is the one for pages without their own. Every tool gets `/og/tools/<slug>.png`.
+
+Search engines:
+
+- Set `NEXT_PUBLIC_SITE_URL` to the public address, e.g. `https://example.com`, when building for production. Canonical URLs, link previews, `sitemap.xml` and the structured data contain it. Builds without it tell crawlers in `robots.txt` to stay away, so previews are never indexed.
+- Return `pageMetadata()` (`src/lib/page-metadata.ts`) from `generateMetadata` of every public page: title, description, canonical URL and link preview.
+- Tools and docs get into `src/app/sitemap.ts` on their own; add other new pages there. Internal pages need `robots: { index: false }` instead.
+- Tool pages have schema.org data for the application and its breadcrumb (`src/lib/structured-data.ts`). It has no rating, because there are no reviews: never make one up. Check changes with the [Rich Results Test](https://search.google.com/test/rich-results).
 
 Accessibility:
 
