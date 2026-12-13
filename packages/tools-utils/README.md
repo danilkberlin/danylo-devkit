@@ -29,3 +29,18 @@ replaceQuery(url, [{ name: "q", value: "new" }]);
 - Malformed escapes are errors with a position when decoding, and warnings when parsing: `bad-escape` for `%` without two hex digits, `not-utf8` for bytes that are no character.
 - `parseUrl` also reads relative URLs and URLs without `https://`.
 - `replaceQuery` changes only the query. Parameters that come from `parseUrl` keep their spelling (`raw`), so editing one doesn't rewrite the others.
+
+## Time
+
+```ts
+const result = parseTime("1700000000123", { timeZone: "Europe/Berlin" }); // ns and format
+toIso(ns, "Europe/Berlin"); // 2023-11-14T23:13:20.123+01:00
+toRfc2822(ns, "UTC"); // Tue, 14 Nov 2023 22:13:20 +0000
+toUnix(ns, "ms"); // 1700000000123
+fromWallTime({ year: 2026, month: 3, day: 29, hour: 2, minute: 30, second: 0 }, "Europe/Berlin");
+```
+
+- Times are nanoseconds since 1970 as `bigint`, so nothing is rounded.
+- `parseTime` reads Unix time in four units, ISO 8601, RFC 3339 and RFC 2822. `detectUnit` goes by the number of digits: up to 11 are seconds, up to 14 milliseconds, up to 17 microseconds.
+- Dates without an offset are read in the given time zone, with a note. When the clocks change, `fromWallTime` behaves like `Temporal` with `compatible`: it moves a skipped time forward and takes the first of two. Both give a warning: `skipped-time` and `repeated-time`.
+- Time zones come from `Intl`, so there is no database to ship or update.
