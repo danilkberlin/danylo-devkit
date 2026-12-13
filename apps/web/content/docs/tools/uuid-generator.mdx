@@ -1,0 +1,112 @@
+---
+title: UUID Generator & Inspector
+description: Generate UUIDs of version 4, 7, 1 and 5, and read what a UUID contains.
+---
+
+## Overview
+
+The [UUID Generator & Inspector](/tools/uuid-generator) makes up to 1000 UUIDs at once and explains UUIDs you already have. A UUID, also called GUID, is an id of 128 bits that programs can create on their own without asking anyone which ids are taken.
+
+## What it does
+
+**Generate** makes new UUIDs as defined in RFC 9562, in the format you need. **Inspect** shows the version of a UUID and, where it contains them, the time it was made and the computer it came from.
+
+## How to use
+
+1. In **Generate**, choose a version and how many UUIDs you need. For version 5, choose a namespace and enter one name per line.
+2. Press **Generate**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac).
+3. Choose the format. It also changes UUIDs that are already there. Then **Copy** or **Download** them.
+
+To read a UUID, open **Inspect** and paste it in any format.
+
+## Supported operations
+
+| Version | Made from                              | Use it for                                                  |
+| ------- | -------------------------------------- | ----------------------------------------------------------- |
+| 4       | Random bits                            | Ids whose order doesn't matter                              |
+| 7       | Time in milliseconds, then random bits | Database keys: new ones sort last, which keeps indexes fast |
+| 1       | Time in steps of 100 ns, and a node    | Systems that expect it. Otherwise prefer version 7          |
+| 5       | SHA-1 hash of a namespace and a name   | The same id for the same name, every time                   |
+
+UUIDs of version 7 sort in the order they were made, also when many are made in the same millisecond.
+
+The formats are: with hyphens, without hyphens, in braces, and URN. Each can be upper or lower case.
+
+**Inspect** reads all of these formats and versions 1 to 8. It shows the time of versions 1, 6 and 7, the clock sequence and node of versions 1 and 6, and recognizes the nil and max UUIDs.
+
+## Input examples
+
+A name for version 5 in the namespace **DNS**:
+
+```text
+www.example.com
+```
+
+A UUID to inspect:
+
+```text
+{017F22E2-79B0-7CC3-98C4-DC0C0C07398F}
+```
+
+## Output examples
+
+The UUID of version 5 for the name:
+
+```text
+2ed6657d-e927-568b-95e1-2665a8aea6a2
+```
+
+When the inspected UUID, of version 7, was made:
+
+```text
+2022-02-22T19:22:22.000Z
+```
+
+## Error handling
+
+**Inspect** says what is wrong with a UUID, and marks wrong characters:
+
+| Input                                   | Message                               |
+| --------------------------------------- | ------------------------------------- |
+| `017f22e2-79b0-7cc3-98c4-dc0c0c07398`   | The UUID has 31 digits instead of 32. |
+| `017f22e2-79b0-7cc3-98c4-dc0c0c07398g`  | “g” is not allowed in a UUID.         |
+| `017f22e279b0-7cc3-98c4-dc0c0c07398f`   | The hyphens are in the wrong places.  |
+| `{017f22e2-79b0-7cc3-98c4-dc0c0c07398f` | The closing brace is missing.         |
+
+**Generate** explains a wrong number of UUIDs, a missing name and a namespace that is not a UUID.
+
+## Limitations
+
+- At most 1000 UUIDs at once.
+- Versions 2, 3, 6 and 8 can be inspected, but not generated.
+- Version 1 uses a random node, not the MAC address of your computer, which browsers don't reveal.
+- If more UUIDs of version 7 are needed than fit into a millisecond, their time runs a few milliseconds ahead.
+- **Inspect** reads one UUID at a time. It can't tell which name a UUID of version 3 or 5 was made from.
+
+## Privacy & security
+
+UUIDs are made in your browser and never sent anywhere. The tool saves the options in your browser, but not the UUIDs, the names or your own namespace.
+
+Random bits come from the secure random number generator of the browser. Still, a UUID is an id, not a password:
+
+- Versions 1 and 7 reveal when they were made, and version 1 from other programs often the MAC address too.
+- Anyone who knows or guesses the name can calculate a UUID of version 5.
+- Don't use a UUID as the only protection of private data. RFC 9562 advises against it too.
+
+## FAQ
+
+### Should I use version 4 or version 7?
+
+For keys in a database, version 7. New rows go to the end of the index, while random keys scatter them. Use version 4 if the time of creation should stay private.
+
+### Can two UUIDs be the same?
+
+In theory. Version 4 has 122 random bits: you would have to make about 2.7 quintillion UUIDs for a chance of 50% that two of them are equal.
+
+### Is a GUID something else?
+
+No, it is Microsoft's name for the same thing. GUIDs are often written in braces and upper case.
+
+## Related tools
+
+- [JWT Debugger](/docs/tools/jwt-debugger) decodes tokens, whose `jti` claim is often a UUID.
