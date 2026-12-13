@@ -1,5 +1,12 @@
 export { fromBase64Url, toBase64Url } from "./encoding/base64url";
 export { HASH_ALGORITHMS, type HashAlgorithm, isWeakHash } from "./hash/algorithms";
+export {
+  compareHash,
+  formatHash,
+  HASH_FORMATS,
+  type HashComparison,
+  type HashFormat,
+} from "./hash/format";
 export { type Hash, hashBlob, type HashOptions, hashText } from "./hash/hash";
 export { type HmacKey, KEY_ENCODINGS, type KeyEncoding } from "./hash/key";
 export { usesSecret } from "./jwt/algorithms";
