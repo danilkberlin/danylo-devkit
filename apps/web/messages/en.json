@@ -355,5 +355,32 @@
     "mismatch": "It doesn’t match. The content is different, or the hash is of something else.",
     "notCalculated": "This looks like {algorithms}. Choose the algorithm and calculate again.",
     "invalidExpected": "This is not a complete hash in hex or base64."
+  },
+  "base64": {
+    "mode": "What to do",
+    "encode": "Encode",
+    "decode": "Decode",
+    "style": "Output format",
+    "standard": "Standard",
+    "url": "URL-safe",
+    "dataUrl": "Data URL",
+    "openFile": "Open file",
+    "content": "Text or file",
+    "contentLabel": "Text to encode",
+    "contentPlaceholder": "Type or paste text, or drop a file…",
+    "base64": "Base64",
+    "base64Label": "Base64 output",
+    "encodeIdle": "Add text or open a file to encode it",
+    "inputLabel": "Base64 to decode",
+    "inputPlaceholder": "Paste Base64 or a data URL…",
+    "result": "Result",
+    "textLabel": "Decoded text",
+    "decodeIdle": "Paste Base64 to decode it",
+    "decodeEmpty": "The decoded text, image or file appears here.",
+    "preview": "Preview of the decoded image",
+    "about": "{type}, {size}",
+    "plainText": "Text",
+    "unknownType": "Unknown file type",
+    "binary": "This is not text. Download it to open it in another program."
   }
 }
