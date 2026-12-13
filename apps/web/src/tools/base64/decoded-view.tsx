@@ -7,8 +7,6 @@ import { toDataUrl } from "@devkit/tools-utils";
 
 import { useFileSize } from "@/hooks/use-file-size";
 
-import { MAX_WRAPPED_LENGTH } from "./settings";
-
 interface DecodedViewProps {
   decoded: {
     bytes: Uint8Array;
@@ -57,7 +55,7 @@ export function DecodedView({ decoded }: DecodedViewProps) {
           aria-label={t("textLabel")}
           value={text}
           readOnly
-          wrap={text.length <= MAX_WRAPPED_LENGTH}
+          wrap
           className="h-72 min-h-0 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-auto md:flex-1"
         />
       )}

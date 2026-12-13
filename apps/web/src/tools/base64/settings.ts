@@ -1,8 +1,5 @@
 import { createToolSettings } from "@/lib/tool-settings";
 
-/** Longer texts are shown without line wrapping, which is slow for very long lines. */
-export const MAX_WRAPPED_LENGTH = 100_000;
-
 export const STYLES = ["standard", "url", "dataUrl"] as const;
 export type Style = (typeof STYLES)[number];
 

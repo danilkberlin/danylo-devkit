@@ -30,7 +30,7 @@ import { useToolSettings } from "@/hooks/use-tool-settings";
 import { type Run, timed } from "@/lib/timed";
 import { cn } from "@/lib/utils";
 
-import { MAX_WRAPPED_LENGTH, settingsStore, type Style, STYLES } from "./settings";
+import { settingsStore, type Style, STYLES } from "./settings";
 
 const SAMPLE = "Grüße, привіт, 你好 👋";
 
@@ -181,7 +181,7 @@ export function EncodePanel() {
             aria-label={t("base64Label")}
             value={output}
             readOnly
-            wrap={output.length <= MAX_WRAPPED_LENGTH}
+            wrap
             className={cn(EDITOR_CLASSES, "h-96")}
           />
         ),

@@ -22,7 +22,6 @@ import { TEXT_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
 
 import { DecodedView } from "./decoded-view";
-import { MAX_WRAPPED_LENGTH } from "./settings";
 
 /** A small SVG image, so that the sample shows the preview too. */
 const SAMPLE =
@@ -106,7 +105,7 @@ export function DecodePanel() {
               placeholder={t("inputPlaceholder")}
               value={input}
               onChange={changeInput}
-              wrap={input.length <= MAX_WRAPPED_LENGTH}
+              wrap
               className="h-72 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-full"
             />
           </FileDropZone>
