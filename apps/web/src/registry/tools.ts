@@ -1,3 +1,4 @@
+import { base64 } from "@/tools/base64/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
 import { jwtDebugger } from "@/tools/jwt-debugger/manifest";
@@ -11,4 +12,5 @@ export const tools: readonly ToolManifest[] = [
   jwtDebugger,
   uuidGenerator,
   hashGenerator,
+  base64,
 ];
