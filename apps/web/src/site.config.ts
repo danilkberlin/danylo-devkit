@@ -17,6 +17,9 @@ export interface SiteLink {
 /** Site name, navigation and external links: the one place to change them. */
 export const siteConfig = {
   name: "Danylo DevKit",
+  /** Set in `next.config.ts` from `package.json`. */
+  version: process.env.NEXT_PUBLIC_VERSION ?? "dev",
+  releasesUrl: `${REPOSITORY_URL}/releases`,
   repositoryUrl: REPOSITORY_URL,
   authorUrl: "https://github.com/danilkberlin",
   reportBugUrl: REPORT_BUG_URL,
@@ -39,6 +42,8 @@ export const siteConfig = {
   ],
 } as const satisfies {
   name: string;
+  version: string;
+  releasesUrl: string;
   repositoryUrl: string;
   authorUrl: string;
   reportBugUrl: string;

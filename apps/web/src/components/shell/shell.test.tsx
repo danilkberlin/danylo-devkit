@@ -64,6 +64,15 @@ describe("SiteFooter", () => {
       expect(nav.getByRole("link", { name: messages.nav[key] })).toHaveAttribute("href", href);
     }
   });
+
+  it("shows the version and leads to the release notes", () => {
+    render(<SiteFooter />);
+
+    expect(screen.getByRole("link", { name: `Version ${siteConfig.version}` })).toHaveAttribute(
+      "href",
+      siteConfig.releasesUrl,
+    );
+  });
 });
 
 describe("MobileNav", () => {

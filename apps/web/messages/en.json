@@ -1,6 +1,7 @@
 {
   "site": {
-    "description": "Privacy-first developer tools that run in your browser."
+    "description": "Privacy-first developer tools that run in your browser.",
+    "version": "Version {version}"
   },
   "nav": {
     "main": "Main",

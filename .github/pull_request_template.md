@@ -12,4 +12,4 @@ Closes #
 - [ ] Screenshot or GIF attached for UI changes (light and dark, 360px wide).
 - [ ] No `console.log`, debug code or secrets.
 - [ ] New dependencies are justified (size, license, maintenance).
-- [ ] User-facing changes are noted for the changelog.
+- [ ] User-facing changes have a changeset (`pnpm changeset`).
