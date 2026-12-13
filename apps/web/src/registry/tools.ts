@@ -2,6 +2,7 @@ import { base64 } from "@/tools/base64/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
 import { jwtDebugger } from "@/tools/jwt-debugger/manifest";
+import { urlEncoder } from "@/tools/url-encoder/manifest";
 import { uuidGenerator } from "@/tools/uuid-generator/manifest";
 
 import type { ToolManifest } from "./manifest";
@@ -13,4 +14,5 @@ export const tools: readonly ToolManifest[] = [
   uuidGenerator,
   hashGenerator,
   base64,
+  urlEncoder,
 ];
