@@ -1,6 +1,6 @@
 # @devkit/tools-security
 
-Logic of the security tools. Pure TypeScript that uses only web standards (`TextDecoder`, `Intl`), so it runs in browsers, workers and Node. Functions that read user input return a `Result` from `@devkit/core`.
+Logic of the security tools. Pure TypeScript that uses only web standards (`TextDecoder`, `Intl`, Web Crypto), so it runs in browsers, workers and Node. Functions that read user input return a `Result` from `@devkit/core`.
 
 ## JWT
 
@@ -17,3 +17,18 @@ if (result.ok) {
 - Unsigned tokens (`alg: none`), removed signatures, duplicate keys and wrong times are warnings.
 - `json` keeps numbers and strings exactly as they are in the token. `value` is the parsed object.
 - `formatTime` shows the time of a claim in any time zone.
+
+### Signatures
+
+```ts
+const checked = await verifySignature(result.value, { text: publicKeyOrSecret });
+checked.ok && checked.value.verified; // true only when the signature matches
+```
+
+- Algorithms: HS, RS, PS and ES with 256, 384 or 512, and EdDSA with Ed25519 (if the browser supports it).
+- Public keys can be PEM (`PUBLIC KEY` or `RSA PUBLIC KEY`), a JWK, or a JWK set, where the key is found by the token's `kid`. Shared secrets can be text, base64 or an `oct` JWK.
+- A signature that doesn't match is a result, `verified: false`. An `Err` means that it could not be checked, e.g. `key-mismatch`, `invalid-key`, `unsigned-token`.
+- A public key is never accepted as an HMAC secret, so a token forged that way can't look right.
+- Short secrets, short RSA keys and private JWKs give warnings.
+
+The tests use the examples of RFC 7515, RFC 7520 and RFC 8037, copied to `test/vectors.ts`.
