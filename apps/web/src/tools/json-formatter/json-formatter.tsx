@@ -30,10 +30,12 @@ import { Switch } from "@/components/ui/switch";
 import type { PaneName } from "@/components/workspace/split-pane";
 import { useCommand } from "@/hooks/use-command";
 import { useRunShortcut } from "@/hooks/use-shortcut";
+import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolSettings } from "@/hooks/use-tool-settings";
 import { JSON_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
 
-import { INDENTS, loadSettings, saveSettings, type Settings } from "./settings";
+import { INDENTS, type Settings, settingsStore } from "./settings";
 
 const SAMPLE =
   '{"order":{"id":9007199254740993,"total":49.90,"currency":"EUR"},"items":[{"sku":"KB-01","name":"Keyboard","qty":1},{"sku":"CB-07","name":"USB-C cable","qty":2}],"paid":true,"note":null}';
@@ -48,9 +50,8 @@ type Mode = "format" | "minify";
 export default function JsonFormatter() {
   const t = useTranslations("jsonFormatter");
   const editor = useRef<EditorHandle>(null);
-  const [input, setInput] = useState("");
-  // Rendered only in the browser (see `tool-loader.tsx`), so storage is available.
-  const [settings, setSettings] = useState(loadSettings);
+  const { input, setInput, remembered, setRemembered } = useToolInput("json-formatter");
+  const settings = useToolSettings(settingsStore);
   const [last, setLast] = useState<{ mode: Mode; run: Run<string> } | null>(null);
   const [pane, setPane] = useState<PaneName>("first");
 
@@ -74,11 +75,9 @@ export default function JsonFormatter() {
   };
 
   const changeSettings = (change: Partial<Settings>) => {
-    const next = { ...settings, ...change };
-    setSettings(next);
-    saveSettings(next);
+    settingsStore.set(change);
     // Keeps the output in line with the settings shown above it.
-    if (last) execute(last.mode, next);
+    if (last) execute(last.mode, settingsStore.get());
   };
 
   const changeInput = (text: string) => {
@@ -220,6 +219,7 @@ export default function JsonFormatter() {
       }}
       activePane={pane}
       onActivePaneChange={setPane}
+      rememberInput={{ remembered, setRemembered }}
       status={{ run: last?.run ?? null, idle: t("idle"), onSelectPosition: goTo }}
     />
   );

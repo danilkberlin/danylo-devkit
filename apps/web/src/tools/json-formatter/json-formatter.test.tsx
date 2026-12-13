@@ -57,6 +57,20 @@ describe("JsonFormatter", () => {
     expect(Object.values(localStorage)).toEqual(['{"indent":4,"sortKeys":true}']);
   });
 
+  it("doesn't save the input unless the user wants it", async () => {
+    await open('{"secret":1}');
+    await press("Format");
+    await press("Minify");
+    expect(JSON.stringify(localStorage)).not.toContain("secret");
+
+    const remember = screen.getByRole("switch", { name: "Remember input" });
+    await userEvent.click(remember);
+    expect(Object.values(localStorage)).toContain('{"secret":1}');
+
+    await userEvent.click(remember);
+    expect(JSON.stringify(localStorage)).not.toContain("secret");
+  });
+
   it("marks the exact position of an error, also with Windows line breaks", async () => {
     await open('{\r\n  "a": 1,\r\n  "b": 2,\r\n}');
     await press("Format");

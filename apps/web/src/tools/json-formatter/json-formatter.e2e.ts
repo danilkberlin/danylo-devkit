@@ -63,6 +63,25 @@ test("remembers the settings but not the JSON", async ({ page }) => {
   await expect(input(page)).toHaveText("Paste, type or drop JSON…");
 });
 
+test("remembers the JSON only on request, until local data is cleared", async ({ page }) => {
+  const remember = page.getByRole("switch", { name: "Remember input" });
+  await expect(remember).not.toBeChecked();
+  await remember.click();
+  await enter(page, '{"b":1}');
+  await page.reload();
+  await expect(input(page)).toHaveText('{"b":1}');
+  await expect(remember).toBeChecked();
+
+  await page.getByRole("button", { name: "Clear local data" }).click();
+  await expect(page.getByText("Local data cleared")).toBeVisible();
+  await expect(remember).not.toBeChecked();
+  const keys = await page.evaluate(() => Object.keys(localStorage));
+  expect(keys.filter((key) => key.startsWith("dk:"))).toEqual([]);
+
+  await page.reload();
+  await expect(input(page)).toHaveText("Paste, type or drop JSON…");
+});
+
 test("uploads a file and downloads the result", async ({ page }) => {
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Upload" }).click();

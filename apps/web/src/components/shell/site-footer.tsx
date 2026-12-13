@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { ClearDataButton } from "@/components/shell/clear-data-button";
 import { NavLink } from "@/components/shell/nav-link";
 import { siteConfig } from "@/site.config";
 
@@ -14,6 +15,7 @@ export function SiteFooter() {
           {siteConfig.footerLinks.map((link) => (
             <NavLink key={link.key} link={link} className="px-2 py-1.5" />
           ))}
+          <ClearDataButton />
         </nav>
       </div>
     </footer>
