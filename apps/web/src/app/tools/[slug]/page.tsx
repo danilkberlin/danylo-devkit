@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 
 import { mdxComponents } from "@/components/docs/mdx-components";
 import { ToolDocs } from "@/components/tool/tool-docs";
@@ -11,6 +11,7 @@ import { getDocPages } from "@/lib/docs";
 import { compileMdx } from "@/lib/docs/compile";
 import { findToolDoc, getSection } from "@/lib/docs/tool-docs";
 import { pageMetadata } from "@/lib/page-metadata";
+import { toolStructuredData, toScriptJson } from "@/lib/structured-data";
 import { getRelated, getTool, getTools } from "@/registry";
 
 interface Props {
@@ -43,17 +44,28 @@ export default async function Page({ params }: Props) {
   if (!doc) notFound();
   const { Content } = await compileMdx(getSection(doc, "How to use"), doc.file);
 
+  const structuredData = toolStructuredData(tool, {
+    ...manifestText(await getMessages(), "tools", tool.id, tool),
+    catalog: (await getTranslations("catalog"))("title"),
+  });
+
   return (
-    <ToolPage
-      tool={tool}
-      related={getRelated(tool)}
-      documentation={
-        <ToolDocs href={doc.href}>
-          <Content components={mdxComponents} />
-        </ToolDocs>
-      }
-    >
-      <ToolLoader id={tool.id} />
-    </ToolPage>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toScriptJson(structuredData) }}
+      />
+      <ToolPage
+        tool={tool}
+        related={getRelated(tool)}
+        documentation={
+          <ToolDocs href={doc.href}>
+            <Content components={mdxComponents} />
+          </ToolDocs>
+        }
+      >
+        <ToolLoader id={tool.id} />
+      </ToolPage>
+    </>
   );
 }
