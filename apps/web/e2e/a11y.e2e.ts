@@ -121,6 +121,18 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`Timestamp Converter has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/timestamp-converter", { waitUntil: "networkidle" });
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await expect(page.getByText("Unix time in milliseconds")).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
 test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
   await page.goto("/");
