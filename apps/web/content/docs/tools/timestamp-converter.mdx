@@ -1,0 +1,109 @@
+---
+title: Timestamp Converter
+description: Convert Unix time, ISO 8601 and RFC 2822 dates into each other, in any time zone.
+---
+
+## Overview
+
+The [Timestamp Converter](/tools/timestamp-converter) turns the times that computers write into times that people read, and back. Unix time counts the seconds since the start of 1970 in UTC. Many programs count milliseconds, microseconds or nanoseconds instead.
+
+## What it does
+
+It recognizes the format of a time by itself and shows it in all other formats, in UTC and in a time zone of your choice. It also says how long ago the time was, and shows the current Unix time.
+
+## How to use
+
+1. Type or paste a Unix time or a date. Or choose a date and time in the date picker.
+2. Choose the time zone. It is used for the result and for dates that don't say where they are.
+3. Copy the format you need.
+
+If a number is read in the wrong unit, choose the unit yourself.
+
+## Supported operations
+
+| Format    | Example                           |
+| --------- | --------------------------------- |
+| Unix time | `1700000000` or `1700000000.5`    |
+| ISO 8601  | `2026-12-13T15:04:05+01:00`       |
+| RFC 3339  | `2026-12-13 15:04:05.123Z`        |
+| RFC 2822  | `Sun, 13 Dec 2026 15:04:05 +0100` |
+
+The unit of a Unix time is recognized by its size:
+
+| Digits     | Unit         |
+| ---------- | ------------ |
+| Up to 11   | Seconds      |
+| 12 to 14   | Milliseconds |
+| 15 to 17   | Microseconds |
+| 18 or more | Nanoseconds  |
+
+This is right for all seconds until the year 5138, and for the other units from March 1973 on.
+
+## Input examples
+
+A Unix time in milliseconds:
+
+```text
+1700000000123
+```
+
+A date from an e-mail:
+
+```text
+Sun, 13 Dec 2026 15:04:05 +0100
+```
+
+## Output examples
+
+The Unix time as ISO 8601 in UTC:
+
+```text
+2023-11-14T22:13:20.123Z
+```
+
+The date as Unix time in seconds:
+
+```text
+1797170645
+```
+
+## Error handling
+
+| Input                   | Message                               |
+| ----------------------- | ------------------------------------- |
+| `2026-02-29`            | February 2026 has 28 days, not 29.    |
+| `2026-12-13T25:00`      | There is no hour 25.                  |
+| `13 Dec 2026 10:00 CET` | “CET” is not a time zone of RFC 2822. |
+| `12/13/2026`            | This is not a time in a known format. |
+
+When the clocks change for daylight saving time, some local times don't exist and others happen twice. The tool tells you when that is the case and which time it used. An offset such as `+01:00` makes the time unambiguous.
+
+## Limitations
+
+- Dates such as `12/13/2026` are not read, because the order of day and month differs between countries.
+- Unix time has no leap seconds, so `23:59:60` can't be converted.
+- Very old dates use the calendar of today, as ISO 8601 says, also for the time before it was introduced in 1582.
+- The rules of time zones come from your browser. An old browser may not know the latest changes.
+
+## Privacy & security
+
+Times stay in your browser and are never sent or saved. The tool saves only the time zone.
+
+## FAQ
+
+### Why is my date in 1970?
+
+The number is in seconds, but was read as milliseconds. In JavaScript, use `new Date(seconds * 1000)`.
+
+### Why is my date thousands of years ahead?
+
+The other way round: the number is in milliseconds, but was read as seconds. Divide it by 1000.
+
+### What is the problem of the year 2038?
+
+Some old systems store Unix time in 32 bits. The largest number that fits is `2147483647`, which is 19 January 2038, 03:14:07 UTC.
+
+## Related tools
+
+- [JWT Debugger](/docs/tools/jwt-debugger) shows the times in a token, which are Unix times in seconds.
+- [UUID Generator & Inspector](/docs/tools/uuid-generator) shows the time in UUIDs of version 1, 6 and 7.
