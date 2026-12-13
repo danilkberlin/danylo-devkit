@@ -20,6 +20,9 @@
       "dependsOn": ["transit"],
       "outputs": ["coverage/**"]
     },
+    "bench": {
+      "cache": false
+    },
     "e2e": {
       "dependsOn": ["build"],
       "passThroughEnv": ["CI", "PLAYWRIGHT_*"],

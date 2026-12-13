@@ -13,6 +13,7 @@ next-env.d.ts
 
 # Tests
 coverage/
+bench/
 playwright-report/
 test-results/
 blob-report/
