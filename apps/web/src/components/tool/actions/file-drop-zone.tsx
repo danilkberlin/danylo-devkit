@@ -8,9 +8,10 @@ import { useTextFile } from "@/hooks/use-text-file";
 import type { AcceptedFiles } from "@/lib/files";
 import { cn } from "@/lib/utils";
 
-interface FileDropZoneProps {
-  accept: AcceptedFiles;
-  onText: (text: string, filename: string) => void;
+interface DropZoneProps {
+  onFile: (file: File) => void;
+  /** Shown while a file is over the zone. "Drop a file here" by default. */
+  hint?: string;
   children: ReactNode;
   className?: string;
 }
@@ -18,13 +19,12 @@ interface FileDropZoneProps {
 const hasFiles = (event: DragEvent) => event.dataTransfer.types.includes("Files");
 
 /**
- * Opens a text file dropped anywhere on its content. Pair it with `UploadButton`, which
+ * Takes any file dropped anywhere on its content. Pair it with `OpenFileButton`, which
  * does the same for keyboard and touch. Dragging text still works as usual.
  */
-export function FileDropZone({ accept, onText, children, className }: FileDropZoneProps) {
+export function DropZone({ onFile, hint, children, className }: DropZoneProps) {
   const t = useTranslations("files");
   const [over, setOver] = useState(false);
-  const openFile = useTextFile(accept, onText);
 
   // Capture handlers: the code editor would otherwise insert the file itself.
   return (
@@ -49,15 +49,36 @@ export function FileDropZone({ accept, onText, children, className }: FileDropZo
         setOver(false);
         const [file, ...others] = event.dataTransfer.files;
         if (others.length > 0) toast.error(t("oneAtATime"));
-        else if (file) void openFile(file);
+        else if (file) onFile(file);
       }}
     >
       {children}
       {over && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-ring bg-background/90 font-medium">
-          {t("drop", { extensions: accept.extensions.join(", ") })}
+          {hint ?? t("dropAny")}
         </div>
       )}
     </div>
+  );
+}
+
+/** A `DropZone` for text files. Pair it with `UploadButton`. */
+export function FileDropZone({
+  accept,
+  onText,
+  ...props
+}: Omit<DropZoneProps, "onFile" | "hint"> & {
+  accept: AcceptedFiles;
+  onText: (text: string, filename: string) => void;
+}) {
+  const t = useTranslations("files");
+  const openFile = useTextFile(accept, onText);
+
+  return (
+    <DropZone
+      hint={t("drop", { extensions: accept.extensions.join(", ") })}
+      onFile={(file) => void openFile(file)}
+      {...props}
+    />
   );
 }

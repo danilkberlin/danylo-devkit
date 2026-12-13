@@ -96,22 +96,27 @@ export function DownloadButton({
   );
 }
 
-interface UploadButtonProps extends ActionProps {
-  accept: AcceptedFiles;
-  onText: (text: string, filename: string) => void;
-}
-
-/** Opens a text file from disk. */
-export function UploadButton({ accept, onText, ...props }: UploadButtonProps) {
+/** Opens any file from disk. `UploadButton` is the one for text. */
+export function OpenFileButton({
+  accept,
+  onFile,
+  label,
+  ...props
+}: ActionProps & {
+  /** Like the attribute of `<input type="file">`; every file by default. */
+  accept?: string;
+  onFile: (file: File) => void;
+  /** "Upload" by default. */
+  label?: string;
+}) {
   const t = useTranslations("actions");
   const inputRef = useRef<HTMLInputElement>(null);
-  const openFile = useTextFile(accept, onText);
 
   return (
     <>
       <ActionButton
         Icon={UploadIcon}
-        label={t("upload")}
+        label={label ?? t("upload")}
         onClick={() => {
           inputRef.current?.click();
         }}
@@ -122,15 +127,35 @@ export function UploadButton({ accept, onText, ...props }: UploadButtonProps) {
         type="file"
         hidden
         data-testid="file-input"
-        accept={acceptAttribute(accept)}
+        accept={accept}
         onChange={(event) => {
           const file = event.target.files?.[0];
           // Choosing the same file again should work too.
           event.target.value = "";
-          if (file) void openFile(file);
+          if (file) onFile(file);
         }}
       />
     </>
+  );
+}
+
+/** Opens a text file from disk. */
+export function UploadButton({
+  accept,
+  onText,
+  ...props
+}: ActionProps & {
+  accept: AcceptedFiles;
+  onText: (text: string, filename: string) => void;
+}) {
+  const openFile = useTextFile(accept, onText);
+
+  return (
+    <OpenFileButton
+      accept={acceptAttribute(accept)}
+      onFile={(file) => void openFile(file)}
+      {...props}
+    />
   );
 }
 

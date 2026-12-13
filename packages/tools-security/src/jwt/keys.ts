@@ -1,6 +1,6 @@
 import { err, ok, type Result, type ToolError } from "@devkit/core";
 
-import { fromBase64Url } from "../encoding/base64url";
+import { fromAnyBase64, fromBase64Url } from "../encoding/base64url";
 import { keyObjectIds, wrapRsaKey } from "../encoding/der";
 import { type Algorithm, hashLength } from "./algorithms";
 
@@ -25,12 +25,6 @@ const mismatch = (alg: string, expected: string, found: string) =>
     message: `${alg} needs ${expected}, but this is ${found}.`,
     hint: "Use the key that belongs to the token, or check who made the token.",
   });
-
-/** Bytes of base64 or base64url, with or without padding and line breaks. */
-function fromAnyBase64(text: string): Uint8Array<ArrayBuffer> | null {
-  const compact = text.replaceAll(/\s/g, "").replace(/={1,2}$/, "");
-  return fromBase64Url(compact.replaceAll("+", "-").replaceAll("/", "_"));
-}
 
 function parseObject(text: string): Jwk | null {
   if (!text.trimStart().startsWith("{")) return null;

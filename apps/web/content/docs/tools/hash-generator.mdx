@@ -1,0 +1,108 @@
+---
+title: Hash Generator
+description: Calculate MD5, SHA-1, SHA-2, SHA-3 and HMAC of text or files, and compare them with a checksum.
+---
+
+## Overview
+
+The [Hash Generator](/tools/hash-generator) calculates the hash of a text or a file. A hash, also called checksum or digest, is a short fingerprint of data: the same data always gives the same hash, and the smallest change gives a completely different one.
+
+## What it does
+
+It calculates several hashes at once and writes them as hex or base64. It can compare them with a hash you already have, for example the checksum next to a download. With a secret key, it calculates HMACs instead.
+
+## How to use
+
+1. Type or paste text, or open a file. Files are hashed as soon as you open them.
+2. Choose the algorithms. For an HMAC, turn on **HMAC** and enter the key.
+3. Press **Calculate**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac).
+4. To check a file, paste the expected hash into **Compare with**.
+
+## Supported operations
+
+| Algorithm                    | Length          | Use it for                                          |
+| ---------------------------- | --------------- | --------------------------------------------------- |
+| MD5                          | 128 bits        | Old checksums. Not for security                     |
+| SHA-1                        | 160 bits        | Old checksums and Git. Not for security             |
+| SHA-256, SHA-384, SHA-512    | 256 to 512 bits | Nearly everything: downloads, signatures, API keys  |
+| SHA3-256, SHA3-384, SHA3-512 | 256 to 512 bits | Systems that ask for SHA-3, which works differently |
+
+Each algorithm also works as HMAC. The key can be text, hex or base64.
+
+**Compare with** accepts hex in upper or lower case, base64, names in front such as `sha256-`, and whole lines from programs such as `sha256sum`. You don't have to say which algorithm it is.
+
+## Input examples
+
+A text to hash:
+
+```text
+The quick brown fox jumps over the lazy dog
+```
+
+A line from a checksum file, for **Compare with**:
+
+```text
+d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592  fox.txt
+```
+
+## Output examples
+
+The SHA-256 of the text, in hex and in base64:
+
+```text
+d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592
+```
+
+```text
+16j7swfXgJRpypq8sAguT41WUeRtPNt2LQLQvzfJ5ZI=
+```
+
+## Error handling
+
+Problems with the key of an HMAC:
+
+| Format | Key    | Message                      |
+| ------ | ------ | ---------------------------- |
+| Text   | (none) | The key is empty.            |
+| Hex    | `4a6`  | The key is not valid hex.    |
+| Base64 | `a*b=` | The key is not valid base64. |
+
+The tool also tells you when no algorithm is chosen, and when a file can't be read anymore because it was changed or deleted after you opened it.
+
+## Limitations
+
+- Text is hashed in UTF-8, with `LF` as line break. To hash a file with `CRLF` line breaks or another encoding exactly as it is, open the file.
+- One file at a time.
+- Large files take a while: about 2 to 15 seconds per gigabyte and algorithm. Files are read in pieces, so their size doesn't matter for the memory. Choose only the algorithms you need.
+- There are no hashes for storing passwords, such as bcrypt or Argon2.
+
+## Privacy & security
+
+Text, files and keys stay in your browser and are never sent or saved. The tool saves only the algorithms and the output format.
+
+<Callout type="warning">
+  MD5 and SHA-1 are broken: it is possible to make two files with the same hash. They still find
+  damage that happened by accident, but they don't protect against an attacker.
+</Callout>
+
+- A matching hash proves that the file is the one the hash was made from. It doesn't prove that the website you got both from is honest.
+- Don't store passwords as one of these hashes. They are fast, and that helps attackers who try many passwords. Use Argon2 or bcrypt.
+
+## FAQ
+
+### Can I get the text back from a hash?
+
+No, a hash can't be reversed. But short or common texts can be found by trying: people publish the hashes of billions of passwords.
+
+### Why is my hash different from the one of the command line?
+
+Usually because of a line break at the end. `echo "abc" | sha256sum` hashes `abc` and a line break; `printf abc | sha256sum` hashes only `abc`.
+
+### What is an HMAC?
+
+A hash made with a secret key. Only someone with the key can calculate or check it, so it shows that a message is from someone who knows the key. Many webhooks are signed this way, often with HMAC and SHA-256.
+
+## Related tools
+
+- [JWT Debugger](/docs/tools/jwt-debugger) checks tokens that are signed with HMAC or a public key.
+- [UUID Generator & Inspector](/docs/tools/uuid-generator) makes UUIDs of version 5, which are based on SHA-1.

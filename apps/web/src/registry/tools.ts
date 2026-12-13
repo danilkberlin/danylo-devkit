@@ -1,3 +1,4 @@
+import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
 import { jwtDebugger } from "@/tools/jwt-debugger/manifest";
 import { uuidGenerator } from "@/tools/uuid-generator/manifest";
@@ -5,4 +6,9 @@ import { uuidGenerator } from "@/tools/uuid-generator/manifest";
 import type { ToolManifest } from "./manifest";
 
 /** Every tool on the site. Add a tool's manifest here to publish it. */
-export const tools: readonly ToolManifest[] = [jsonFormatter, jwtDebugger, uuidGenerator];
+export const tools: readonly ToolManifest[] = [
+  jsonFormatter,
+  jwtDebugger,
+  uuidGenerator,
+  hashGenerator,
+];

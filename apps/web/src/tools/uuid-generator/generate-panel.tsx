@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import type { Result } from "@devkit/core";
 import { Editor } from "@devkit/editor";
@@ -16,6 +16,7 @@ import {
 } from "@devkit/tools-security";
 
 import { CopyButton, DownloadButton, ResetButton } from "@/components/tool/actions/buttons";
+import { Field } from "@/components/tool/field";
 import { ToolLayout } from "@/components/tool/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -263,31 +264,5 @@ export function GeneratePanel() {
       onActivePaneChange={setPane}
       status={{ run, idle: t("generateIdle") }}
     />
-  );
-}
-
-/** A label, a control and an optional explanation, connected for screen readers. */
-function Field({
-  label,
-  hint,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  children: (ids: { id: string; "aria-describedby"?: string }) => ReactNode;
-}) {
-  const id = useId();
-  const hintId = useId();
-
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      {children({ id, "aria-describedby": hint ? hintId : undefined })}
-      {hint && (
-        <p id={hintId} className="text-sm text-muted-foreground">
-          {hint}
-        </p>
-      )}
-    </div>
   );
 }

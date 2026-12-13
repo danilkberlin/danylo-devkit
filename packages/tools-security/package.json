@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@devkit/core": "workspace:*",
-    "@devkit/tools-json": "workspace:*"
+    "@devkit/tools-json": "workspace:*",
+    "@noble/hashes": "^2.5.0"
   },
   "devDependencies": {
     "@devkit/config-eslint": "workspace:*",

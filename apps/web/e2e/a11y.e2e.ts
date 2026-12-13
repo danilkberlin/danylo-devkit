@@ -78,6 +78,21 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`Hash Generator has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/hash-generator", { waitUntil: "networkidle" });
+    await page.getByRole("switch", { name: /HMAC/ }).click();
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("textbox", { name: "Key" }).fill("key");
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(page.getByText("HMAC with SHA-256")).toBeVisible();
+    await page.getByRole("textbox", { name: "Compare with" }).fill("abc");
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
 test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
   await page.goto("/");

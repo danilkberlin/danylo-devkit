@@ -45,3 +45,18 @@ inspectUuid("{017F22E2-79B0-7CC3-98C4-DC0C0C07398F}"); // version, variant, time
 - UUIDs of version 7 sort in the order they were made, also within one millisecond and when the clock goes back.
 - Version 1 uses a random node instead of the MAC address.
 - `formatUuid` writes upper case, no hyphens, braces or a URN. `parseUuid` reads all of them.
+
+## Hashes
+
+```ts
+hashText("abc", { algorithms: ["SHA-256", "SHA3-256"] });
+await hashBlob(file, { algorithms: ["SHA-512"] }, onProgress);
+hashText(body, { algorithms: ["SHA-256"], key: { text: secret, encoding: "text" } }); // HMAC
+compareHash("ba7816bf…  download.zip", hashes); // which algorithm matches, if any
+```
+
+- Algorithms: MD5, SHA-1, SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-384 and SHA3-512. `isWeakHash` marks the ones that are broken.
+- `hashBlob` reads files in pieces, so their size doesn't matter for the memory. It is busy for seconds with large files: call it in a worker.
+- The hash functions come from [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) (MIT, audited, no dependencies). Web Crypto can't hash in pieces and has neither MD5 nor, in most browsers, SHA-3.
+
+The tests use the examples of NIST, RFC 1321, RFC 2202 and RFC 4231, copied to `test/hash-vectors.ts`.
