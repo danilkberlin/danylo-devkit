@@ -6,6 +6,7 @@ import { ToolGrid } from "@/components/catalog/tool-card";
 import { CategoryLinks } from "@/components/home/category-links";
 import { HomeSearch } from "@/components/home/home-search";
 import { HomeSection } from "@/components/home/home-section";
+import { SavedTools } from "@/components/home/saved-tools";
 import { WhyDevKit } from "@/components/home/why-devkit";
 import { Button } from "@/components/ui/button";
 import { getFeatured, getTools } from "@/registry";
@@ -27,6 +28,7 @@ export default function HomePage() {
       }
       shortcuts={<CategoryLinks tools={tools} />}
     >
+      <SavedTools tools={tools} />
       <HomeSection id="featured" title={t("featured")}>
         <ToolGrid tools={getFeatured()} />
       </HomeSection>
