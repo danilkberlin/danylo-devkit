@@ -1,0 +1,125 @@
+---
+title: JSON Diff
+description: Compare two JSON documents by structure, go through the changes and ignore what doesn’t matter.
+---
+
+## Overview
+
+[JSON Diff](/tools/json-diff) compares the content of two JSON documents instead of their lines. It lists every change with its path and shows it in both documents.
+
+## What it does
+
+Formatting, whitespace and the order of keys make no difference. Numbers are compared by value, but never rounded: `49.90` equals `49.9`, and `9007199254740993` is not `9007199254740992`.
+
+There are five kinds of changes:
+
+| Change       | Meaning                                                        |
+| ------------ | -------------------------------------------------------------- |
+| Added        | Only the changed document has the value                        |
+| Removed      | Only the original has the value                                |
+| Changed      | Another value of the same type                                 |
+| Type changed | For example from a number to text, or from an object to `null` |
+| Moved        | The same item at another place in its array                    |
+
+## How to use
+
+1. Paste or type the original JSON on the left and the changed JSON on the right. You can also drop a `.json` file on each side, or press its **Upload** button.
+2. Press **Compare**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac).
+3. Select a change in the list, or press **Next** and **Previous**. Both documents scroll to it. In the list, the arrow keys work too.
+
+On small screens, the two documents are behind tabs. The list shows the old value above the new one.
+
+## Supported operations
+
+**Arrays** sets how the items of two arrays are matched:
+
+| Option      | What it does                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| In order    | Keeps as many items as possible in order, so an inserted item doesn’t change the ones after it     |
+| By key      | Matches objects with the same value of a key, such as `id`. The only option that finds moved items |
+| By position | Compares the first item with the first, the second with the second, and so on                      |
+
+Arrays in which no item has the key are compared in order.
+
+**Ignore array order** treats arrays with the same items in another order as equal.
+
+**Ignore** leaves out parts of both documents. Separate several with commas:
+
+| Example            | What is left out                        |
+| ------------------ | --------------------------------------- |
+| `updatedAt`        | This key, wherever it is                |
+| `*_at`             | All keys that end with `_at`            |
+| `meta.id`          | `id` in every `meta`                    |
+| `$.users[*].id`    | `id` of the items of `users` at the top |
+| `$.meta.**`        | Everything in `meta`                    |
+| `$.headers['a.b']` | A key with special characters           |
+
+The tool remembers the two array options for your next visit, but not the key and the ignored paths.
+
+## Input examples
+
+The original:
+
+```json
+{ "id": 1, "price": 49.90, "tags": ["new", "sale"], "stock": 3 }
+```
+
+The changed document:
+
+```json
+{ "id": "1", "tags": ["sale"], "price": 49.9, "color": "red", "stock": 2 }
+```
+
+## Output examples
+
+The changes between the two examples:
+
+| Change       | Path        | Before  | After   |
+| ------------ | ----------- | ------- | ------- |
+| Type changed | `$.id`      | `1`     | `"1"`   |
+| Removed      | `$.tags[0]` | `"new"` |         |
+| Added        | `$.color`   |         | `"red"` |
+| Changed      | `$.stock`   | `3`     | `2`     |
+
+## Error handling
+
+If one of the documents is not valid, the tool says which one, where the problem is and how to fix it. Press the line and column to go there. The messages are the same as in the [JSON Formatter](/docs/tools/json-formatter).
+
+| Problem                        | Message                                   |
+| ------------------------------ | ----------------------------------------- |
+| An ignored path such as `$.a[` | “$.a[” is not a path that can be ignored. |
+
+If an object has the same key twice, the tool warns you and compares the last one, as most parsers do.
+
+## Limitations
+
+- Each document can be at most 50 MB and have at most 500,000 values.
+- From 500,000 characters in both documents together, the comparison runs in the background and can be cancelled.
+- The list shows at most 200,000 changes. The numbers above it count all of them.
+- If two arrays have very many equal items, **In order** can list more changes than necessary.
+- A renamed key is listed as one removed and one added value.
+- Only standard JSON is accepted, without comments.
+
+## Privacy & security
+
+The tool runs in your browser and never sends your JSON anywhere. It saves the array options in the browser, but not the documents: they are gone when you close or reload the page.
+
+Turn on **Remember input** below the tool to keep both documents in this browser for your next visit, up to 1 million characters each. Turning it off deletes them. Leave it off for private data on a shared computer.
+
+## FAQ
+
+### Why is an item listed as removed and added instead of moved?
+
+Only **By key** finds moved items, because it knows which item is which. Choose it and enter the key that identifies the items.
+
+### Can I compare text that is not JSON?
+
+No. Use `git diff --no-index` or the comparison in your editor for that.
+
+### Is `null` the same as a missing key?
+
+No. A key with `null` that the other document doesn’t have is listed as added or removed.
+
+## Related tools
+
+- [JSON Formatter](/tools/json-formatter) formats JSON and finds syntax errors.
