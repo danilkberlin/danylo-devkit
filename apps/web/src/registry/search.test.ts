@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createToolSearch } from "@/registry/search";
+import { createSearch, createToolSearch } from "@/registry/search";
 import { makeTool } from "@/test/tool";
 
 const formatter = makeTool("json-formatter", {
@@ -50,5 +50,18 @@ describe("createToolSearch", () => {
 
     expect(german("lesbar")).toEqual([formatter]);
     expect(german("json formatter")).toEqual([formatter]);
+  });
+});
+
+describe("createSearch", () => {
+  it("puts the entry with the typed name first", () => {
+    const entry = (name: string, terms: string[] = []) => ({ item: name, name, terms });
+    const find = createSearch([
+      entry("JSON Formatter", ["minify json", "minify", "json"]),
+      entry("How to minify JSON"),
+      entry("Minify JSON"),
+    ]);
+
+    expect(find("minify json")).toEqual(["Minify JSON", "How to minify JSON", "JSON Formatter"]);
   });
 });
