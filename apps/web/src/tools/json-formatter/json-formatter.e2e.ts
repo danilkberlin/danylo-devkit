@@ -36,7 +36,7 @@ test("formats typed JSON with the keyboard", async ({ page }) => {
 
 test("explains an error, marks it and jumps to it", async ({ page }) => {
   await enter(page, '{\n  "a": 1,\n}');
-  await page.getByRole("button", { name: "Format" }).click();
+  await page.getByRole("button", { name: "Format", exact: true }).click();
 
   await expect(page.getByText("Trailing comma after the last item.")).toBeVisible();
   await expect(input(page).locator(".cm-lintRange-error")).toHaveText(",");
@@ -46,7 +46,7 @@ test("explains an error, marks it and jumps to it", async ({ page }) => {
   await page.getByRole("button", { name: "Line 2, column 9" }).click();
   await expect(input(page)).toBeFocused();
   await page.keyboard.press("Delete");
-  await page.getByRole("button", { name: "Format" }).click();
+  await page.getByRole("button", { name: "Format", exact: true }).click();
   await expect(output(page)).toContainText('"a": 1');
 });
 
@@ -102,7 +102,7 @@ test("lists shortcuts", async ({ page }) => {
 test("fits a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.getByRole("button", { name: "Load sample" }).click();
-  await page.getByRole("button", { name: "Format" }).click();
+  await page.getByRole("button", { name: "Format", exact: true }).click();
   await expect(output(page)).toBeVisible();
 
   const overflow = await page.evaluate(
