@@ -1,9 +1,6 @@
 import type { ToolManifest } from "@/registry/manifest";
 import { siteConfig } from "@/site.config";
 
-/** Set in `next.config.ts` from `package.json`. */
-const VERSION = process.env.NEXT_PUBLIC_VERSION ?? "dev";
-
 // The first match wins: Edge also calls itself Chrome, and every browser Safari.
 const BROWSERS = [
   ["Edge", /\bEdg(?:e|A|iOS)?\/(\d+)/],
@@ -54,7 +51,7 @@ function formUrl(base: string, tool: IssueTool | undefined, fields: Record<strin
  */
 export function bugReportUrl(tool: IssueTool | undefined, userAgent: string): string {
   return formUrl(siteConfig.reportBugUrl, tool, {
-    version: VERSION,
+    version: siteConfig.version,
     environment: describeBrowser(userAgent),
   });
 }
