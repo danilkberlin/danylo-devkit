@@ -9,6 +9,7 @@ import { Editor, type EditorHandle } from "@devkit/editor";
 import { decodeJwt, type Jwt } from "@devkit/tools-security";
 
 import { ResetButton, SampleButton } from "@/components/tool/actions/buttons";
+import { TimeZoneSelect } from "@/components/tool/time-zone-select";
 import { ToolLayout } from "@/components/tool/tool-layout";
 import {
   Select,
@@ -27,15 +28,11 @@ import { type Run, timed } from "@/lib/timed";
 import { DecodedToken } from "./decoded-token";
 import { markParts } from "./parts";
 import { SAMPLE_SECRET, SAMPLE_TOKEN } from "./sample";
-import { CLOCK_SKEWS, LOCAL_TIME, settingsStore } from "./settings";
+import { CLOCK_SKEWS, settingsStore } from "./settings";
 import { useVerification } from "./use-verification";
 import { VerifyPanel } from "./verify-panel";
 
 type View = "decode" | "verify";
-
-const TIME_ZONES = [LOCAL_TIME, "UTC", ...Intl.supportedValuesOf("timeZone")].filter(
-  (zone, index, all) => all.indexOf(zone) === index,
-);
 
 const EDITOR_CLASSES =
   "h-72 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-full";
@@ -101,23 +98,12 @@ export default function JwtDebugger() {
       id="jwt-debugger"
       toolbar={
         <>
-          <Select
+          <TimeZoneSelect
             value={settings.timeZone}
-            onValueChange={(timeZone) => {
+            onChange={(timeZone) => {
               settingsStore.set({ timeZone });
             }}
-          >
-            <SelectTrigger aria-label={t("timeZone")}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {TIME_ZONES.map((zone) => (
-                <SelectItem key={zone} value={zone}>
-                  {zone === LOCAL_TIME ? t("localTime") : zone}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          />
           <Select
             value={String(settings.clockSkew)}
             onValueChange={(value) => {

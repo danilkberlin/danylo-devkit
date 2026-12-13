@@ -1,0 +1,31 @@
+import { defineTool } from "@/registry/manifest";
+
+export const timestampConverter = defineTool({
+  id: "timestamp-converter",
+  slug: "timestamp-converter",
+  name: "Timestamp Converter",
+  description: "Convert Unix time, ISO 8601 and RFC 2822 dates into each other, in any time zone.",
+  category: "utilities",
+  tags: ["timestamp", "unix time", "date"],
+  keywords: [
+    "epoch",
+    "unixtime",
+    "milliseconds",
+    "microseconds",
+    "nanoseconds",
+    "iso 8601",
+    "rfc 3339",
+    "rfc 2822",
+    "time zone",
+    "utc",
+    "datetime",
+    "current time",
+    "daylight saving",
+  ],
+  icon: "clock",
+  status: "beta",
+  runsOn: "client",
+  addedAt: "2026-12-13",
+  featured: true,
+  related: ["jwt-debugger", "uuid-generator"],
+});

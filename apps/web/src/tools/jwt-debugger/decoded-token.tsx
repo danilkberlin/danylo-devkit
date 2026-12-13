@@ -8,10 +8,11 @@ import { formatTime, type Jwt, listClaims } from "@devkit/tools-security";
 
 import { CopyButton } from "@/components/tool/actions/buttons";
 import { Button } from "@/components/ui/button";
+import { resolveTimeZone } from "@/lib/time-zone";
 import { cn } from "@/lib/utils";
 
 import { PART_COLORS } from "./parts";
-import { resolveTimeZone, type Settings } from "./settings";
+import type { Settings } from "./settings";
 import { ValidityBadge } from "./validity-badge";
 
 /** The content of a token. It says clearly that nothing here is verified. */

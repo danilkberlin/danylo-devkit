@@ -129,6 +129,10 @@
     "close": "Close file",
     "unreadable": "“{filename}” can’t be read."
   },
+  "timeZone": {
+    "label": "Time zone",
+    "local": "Local time"
+  },
   "shortcuts": {
     "title": "Keyboard shortcuts",
     "description": "Available on this page.",
@@ -214,8 +218,6 @@
     "decode": "Decode",
     "verify": "Verify",
     "verifyCommand": "Verify JWT signature",
-    "timeZone": "Time zone",
-    "localTime": "Local time",
     "clockSkew": "Clock skew",
     "skewNone": "No clock skew",
     "skewSeconds": "{seconds, number} s clock skew",
@@ -425,5 +427,42 @@
     "paramValue": "Value of parameter {number, number}",
     "removeParam": "Remove parameter {number, number}",
     "addParam": "Add parameter"
+  },
+  "timestampConverter": {
+    "input": "Time",
+    "inputLabel": "Unix time or date",
+    "inputPlaceholder": "1700000000 or 2026-12-13T15:04:05Z",
+    "inputHint": "Unix time in any unit, ISO 8601 or RFC 2822",
+    "unit": "Unit of numbers",
+    "auto": "Find out by size",
+    "s": "Seconds",
+    "ms": "Milliseconds",
+    "us": "Microseconds",
+    "ns": "Nanoseconds",
+    "picker": "Or choose a date and time",
+    "pickerHint": "In the time zone {timeZone}",
+    "currentTime": "Current Unix time",
+    "copyNow": "Copy current Unix time",
+    "useNow": "Use current time",
+    "result": "Result",
+    "empty": "The time in other formats appears here.",
+    "idle": "Enter a time or choose a date",
+    "readAs": "Read as",
+    "formatS": "Unix time in seconds",
+    "formatMs": "Unix time in milliseconds",
+    "formatUs": "Unix time in microseconds",
+    "formatNs": "Unix time in nanoseconds",
+    "formatIso": "ISO 8601",
+    "formatRfc2822": "RFC 2822",
+    "relative": "From now",
+    "inZone": "In {timeZone}",
+    "isoZone": "ISO 8601, {timeZone}",
+    "isoUtc": "ISO 8601, UTC",
+    "rfc2822": "RFC 2822",
+    "unixS": "Unix time, seconds",
+    "unixMs": "Unix time, milliseconds",
+    "unixUs": "Unix time, microseconds",
+    "unixNs": "Unix time, nanoseconds",
+    "copyValue": "Copy {name}"
   }
 }

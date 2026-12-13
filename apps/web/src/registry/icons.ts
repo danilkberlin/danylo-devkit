@@ -1,6 +1,7 @@
 import {
   BinaryIcon,
   BracesIcon,
+  ClockIcon,
   DatabaseIcon,
   FingerprintIcon,
   GlobeIcon,
@@ -21,6 +22,7 @@ import {
 export const icons = {
   binary: BinaryIcon,
   braces: BracesIcon,
+  clock: ClockIcon,
   database: DatabaseIcon,
   fingerprint: FingerprintIcon,
   globe: GlobeIcon,
