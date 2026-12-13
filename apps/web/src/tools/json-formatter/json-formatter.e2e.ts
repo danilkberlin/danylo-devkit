@@ -98,6 +98,29 @@ test("uploads a file and downloads the result", async ({ page }) => {
   await expect(page.getByText("Saved as minified.json")).toBeVisible();
 });
 
+test("formats a large file in the worker", async ({ page }) => {
+  // Over a million characters, with an error at the end for the second run.
+  const items = Array.from({ length: 60_000 }, () => '{"id":1,"tag":"a"}').join(",");
+  const open = (text: string) =>
+    page.getByTestId("file-input").setInputFiles({
+      name: "large.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(text),
+    });
+
+  await open(`[${items}]`);
+  await expect(input(page)).toContainText('"id":1');
+  await page.getByRole("button", { name: "Format", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Done in");
+  await expect(output(page).locator(".cm-line").nth(2)).toHaveText('    "id": 1,');
+
+  await page.getByRole("button", { name: "Reset" }).click();
+  await open(`[\n${items},\n]`);
+  await expect(page.getByRole("button", { name: "Reset" })).toBeEnabled();
+  await page.getByRole("button", { name: "Minify" }).click();
+  await expect(page.getByText("Trailing comma after the last item.")).toBeVisible();
+});
+
 test("copies the result", async ({ page, context, browserName }) => {
   // Chromium without a window asks for permission; the others have none to grant.
   if (browserName === "chromium") await context.grantPermissions(["clipboard-write"]);
