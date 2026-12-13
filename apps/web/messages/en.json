@@ -175,6 +175,27 @@
     "placeholder": "Paste, type or drop JSON…",
     "output": "Output",
     "outputLabel": "JSON output",
-    "idle": "Add JSON, then press Format or Minify"
+    "idle": "Add JSON, then press Format or Minify",
+    "view": "Show output as",
+    "raw": "Raw",
+    "tree": "Tree",
+    "treeLabel": "JSON output as a tree",
+    "treeEmpty": "Format JSON to see it as a tree."
+  },
+  "jsonTree": {
+    "search": "Search keys and values",
+    "matches": "{count, plural, =0 {No matches} one {# match} other {# matches}}",
+    "position": "{position, number} of {count, number}",
+    "previous": "Previous match",
+    "next": "Next match",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "keys": "{count, plural, one {# key} other {# keys}}",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "selected": "Selected value",
+    "copyValue": "Copy value",
+    "copyJsonPath": "Copy JSONPath",
+    "copyJsPath": "Copy JS path",
+    "tooLarge": "This JSON has more than {limit, number} values, too many for the tree. Use the raw view."
   }
 }

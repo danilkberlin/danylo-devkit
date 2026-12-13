@@ -28,7 +28,15 @@ If there is an error, the input marks its position. Press the line and column be
 | Minify    | Removes all whitespace between values                                 |
 | Sort keys | Sorts the keys of all objects, for both operations. Arrays stay as is |
 
-The tool remembers the indentation and the sorting for your next visit.
+**Tree** shows the result as a tree. Select a value to copy it or its path:
+
+- **Copy value** copies text without quotes, and objects and arrays as JSON.
+- **Copy JSONPath** gives a path such as `$.items[0]['unit-price']`, as defined in RFC 9535.
+- **Copy JS path** gives JavaScript such as `data.items[0]["unit-price"]`.
+
+Search looks at keys and values. `Enter` goes to the next match, `Shift` + `Enter` to the previous one. In the tree, the arrow keys move, open and close; `Enter` opens or closes too.
+
+The tool remembers the indentation, the sorting and the view for your next visit.
 
 ## Input examples
 
@@ -87,6 +95,7 @@ Duplicate keys in an object are a warning, not an error. Both are kept, but most
 
 - The JSON can be at most 50 MB. From 1 million characters on, the tool works in the background, shows its progress and can be cancelled. A very large result can still block the page for a moment when it appears.
 - Text with more than 2 million characters is shown without colors.
+- The tree shows at most 500,000 values. Use the raw view for more.
 - JSON can be nested at most 1000 levels deep.
 - Only standard JSON is accepted. JSON5, JSON with comments and JSON Lines are not.
 

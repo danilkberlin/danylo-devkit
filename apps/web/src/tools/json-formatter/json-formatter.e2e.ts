@@ -98,6 +98,35 @@ test("uploads a file and downloads the result", async ({ page }) => {
   await expect(page.getByText("Saved as minified.json")).toBeVisible();
 });
 
+test("shows the output as a tree", async ({ page }) => {
+  await enter(page, '{"user":{"first-name":"Ann","tags":["a","b"]},"ok":true}');
+  await page.getByRole("button", { name: "Format", exact: true }).click();
+  await page.getByRole("tab", { name: "Tree" }).click();
+  const tree = page.getByRole("tree", { name: "JSON output as a tree" });
+  const selected = tree.getByRole("treeitem", { selected: true });
+  await expect(tree.getByRole("treeitem")).toHaveCount(7);
+
+  await tree.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(selected).toContainText("user:");
+  await page.keyboard.press("Enter");
+  await expect(tree.getByRole("treeitem")).toHaveCount(3);
+
+  // Searching opens what the match is in.
+  await page.getByRole("searchbox", { name: "Search keys and values" }).fill("ANN");
+  await expect(page.getByText("1 match")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(selected).toContainText("first-name:");
+  await expect(page.getByText("$.user['first-name']")).toBeVisible();
+
+  // The view is a setting.
+  await page.reload();
+  await expect(page.getByRole("tab", { name: "Tree", includeHidden: true })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+});
+
 test("formats a large file in the worker", async ({ page }) => {
   // Over a million characters, with an error at the end for the second run.
   const items = Array.from({ length: 60_000 }, () => '{"id":1,"tag":"a"}').join(",");

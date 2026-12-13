@@ -74,7 +74,12 @@ interface Compartments {
 const readOnlyExtension = (readOnly: boolean) => EditorState.readOnly.of(readOnly);
 
 const attributesExtension = (label: string, readOnly: boolean, placeholder: string) => [
-  EditorView.contentAttributes.of({ "aria-label": label, "aria-readonly": String(readOnly) }),
+  EditorView.contentAttributes.of({
+    "aria-label": label,
+    "aria-readonly": String(readOnly),
+    // Editable text takes the focus anyway, but accessibility checkers look for this.
+    tabindex: "0",
+  }),
   placeholder ? placeholderExtension(placeholder) : [],
 ];
 

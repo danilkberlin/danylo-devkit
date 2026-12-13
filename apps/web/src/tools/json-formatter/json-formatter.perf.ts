@@ -55,3 +55,37 @@ test("cancel stops the work on a large file", async ({ page }) => {
   await page.getByRole("button", { name: "Minify" }).click();
   await expect(page.getByRole("status")).toContainText("Done in", { timeout: 60_000 });
 });
+
+test("the tree scrolls smoothly with 100,000 nodes", async ({ page }) => {
+  const items = Array.from({ length: 25_000 }, (_, id) => ({ id, name: "Item", active: true }));
+  await page.goto("/tools/json-formatter");
+  await page.getByTestId("file-input").setInputFiles({
+    name: "nodes.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(items)),
+  });
+  await page.getByRole("button", { name: "Format", exact: true }).click();
+  await page.getByRole("tab", { name: "Tree" }).click();
+  const tree = page.getByRole("tree");
+  await expect(tree.getByRole("treeitem").first()).toContainText("25,000 items");
+
+  // Half a screen per frame, then a jump to the end.
+  const times = await tree.evaluate(async (element) => {
+    const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+    const result: number[] = [];
+    let previous = await frame();
+    for (let i = 0; i < 120; i++) {
+      element.scrollTop += 250;
+      const now = await frame();
+      result.push(now - previous);
+      previous = now;
+    }
+    element.scrollTop = element.scrollHeight;
+    return result.sort((a, b) => a - b);
+  });
+
+  await expect(tree.getByRole("treeitem").filter({ hasText: "24999:" })).toBeVisible();
+  const p95 = times[Math.floor(times.length * 0.95)] ?? Infinity;
+  test.info().annotations.push({ type: "95% of frames", description: `${p95.toFixed(1)} ms` });
+  expect(p95).toBeLessThan(1000 / 30);
+});

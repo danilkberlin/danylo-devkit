@@ -7,3 +7,17 @@ export {
   minifyJson,
   type MinifyOptions,
 } from "./format/format";
+export { jsonPath, jsPath } from "./tree/path";
+export {
+  buildTree,
+  collapsibleNodes,
+  copyableValue,
+  isContainer,
+  type JsonTree,
+  keyOf,
+  MAX_TREE_NODES,
+  type NodeType,
+  searchTree,
+  valueText,
+  visibleNodes,
+} from "./tree/tree";

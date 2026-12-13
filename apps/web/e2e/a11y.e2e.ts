@@ -34,6 +34,20 @@ for (const { name, path } of PAGES) {
   }
 }
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`JSON tree has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/json-formatter", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await page.getByRole("button", { name: "Format", exact: true }).click();
+    await page.getByRole("tab", { name: "Tree" }).click();
+    await page.getByRole("searchbox", { name: "Search keys and values" }).fill("k");
+    await expect(page.getByRole("treeitem", { selected: true })).toBeVisible();
+
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
 test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
   await page.goto("/");

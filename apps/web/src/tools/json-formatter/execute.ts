@@ -6,7 +6,7 @@ import type { Settings } from "./settings";
 
 export type Mode = "format" | "minify";
 
-export interface Request extends Settings {
+export interface Request extends Omit<Settings, "view"> {
   mode: Mode;
   text: string;
 }

@@ -32,12 +32,21 @@ function ActionButton({
 }
 
 /** Copies text and confirms with a toast. Disabled when there is nothing to copy. */
-export function CopyButton({ text, ...props }: ActionProps & { text: string }) {
+export function CopyButton({
+  text,
+  label,
+  ...props
+}: ActionProps & {
+  /** A function, if the text takes time to create. */
+  text: string | (() => string);
+  /** "Copy" by default. */
+  label?: string;
+}) {
   const t = useTranslations("actions");
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(typeof text === "string" ? text : text());
       toast.success(t("copied"));
     } catch {
       toast.error(t("copyFailed"), {
@@ -49,7 +58,7 @@ export function CopyButton({ text, ...props }: ActionProps & { text: string }) {
   return (
     <ActionButton
       Icon={CopyIcon}
-      label={t("copy")}
+      label={label ?? t("copy")}
       disabled={text === ""}
       onClick={() => void copy()}
       {...props}
