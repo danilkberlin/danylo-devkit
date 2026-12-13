@@ -215,6 +215,9 @@ importers:
       '@devkit/tools-json':
         specifier: workspace:*
         version: link:../../packages/tools-json
+      '@devkit/tools-security':
+        specifier: workspace:*
+        version: link:../../packages/tools-security
       '@devkit/worker':
         specifier: workspace:*
         version: link:../../packages/worker
