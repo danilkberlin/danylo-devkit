@@ -28,7 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = getTool((await params).slug);
   if (!tool) return {};
   const { name, description } = manifestText(await getMessages(), "tools", tool.id, tool);
-  return pageMetadata({ title: name, description, path: `/tools/${tool.slug}` });
+  return pageMetadata({
+    title: name,
+    description,
+    path: `/tools/${tool.slug}`,
+    image: `/og/tools/${tool.slug}.png`,
+  });
 }
 
 export default async function Page({ params }: Props) {
