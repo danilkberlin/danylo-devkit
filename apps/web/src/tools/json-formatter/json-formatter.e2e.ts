@@ -79,6 +79,21 @@ test("uploads a file and downloads the result", async ({ page }) => {
   await expect(page.getByText("Saved as minified.json")).toBeVisible();
 });
 
+test("copies the result", async ({ page, context, browserName }) => {
+  // Chromium without a window asks for permission; the others have none to grant.
+  if (browserName === "chromium") await context.grantPermissions(["clipboard-write"]);
+  await enter(page, '{ "a": [1, 2] }');
+  await page.getByRole("button", { name: "Minify" }).click();
+  await page.getByRole("button", { name: "Copy" }).click();
+  await expect(page.getByText("Copied to clipboard")).toBeVisible();
+
+  // Pasting works in every browser; reading the clipboard from a script doesn't.
+  await page.getByRole("button", { name: "Reset" }).click();
+  await input(page).click();
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(input(page)).toHaveText('{"a":[1,2]}');
+});
+
 test("explains why a dropped file is rejected", async ({ page }) => {
   await expect(input(page)).toBeVisible();
   const transfer = await page.evaluateHandle(() => {
