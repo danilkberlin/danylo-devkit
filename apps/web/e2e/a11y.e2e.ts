@@ -8,6 +8,7 @@ const PAGES = [
   { name: "empty catalog", path: "/tools?q=no-such-tool" },
   { name: "tool", path: "/tools/json-formatter" },
   { name: "docs", path: "/docs/guides/files" },
+  { name: "about", path: "/about" },
   { name: "UI kit", path: "/dev/ui" },
   { name: "editor", path: "/dev/editor" },
   { name: "worker", path: "/dev/worker" },

@@ -18,6 +18,7 @@ export interface SiteLink {
 export const siteConfig = {
   name: "Danylo DevKit",
   repositoryUrl: REPOSITORY_URL,
+  authorUrl: "https://github.com/danilkberlin",
   reportBugUrl: REPORT_BUG_URL,
   requestFeatureUrl: REQUEST_FEATURE_URL,
   requestToolUrl: REQUEST_TOOL_URL,
@@ -39,6 +40,7 @@ export const siteConfig = {
 } as const satisfies {
   name: string;
   repositoryUrl: string;
+  authorUrl: string;
   reportBugUrl: string;
   requestFeatureUrl: string;
   requestToolUrl: string;
