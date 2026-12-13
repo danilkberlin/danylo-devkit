@@ -15,17 +15,18 @@ pnpm build
 pnpm --filter @devkit/web e2e:install   # once: Playwright browsers for e2e tests
 ```
 
-| Script              | What it does                                  |
-| ------------------- | --------------------------------------------- |
-| `pnpm build`        | Build all workspaces                          |
-| `pnpm dev`          | Start dev servers                             |
-| `pnpm lint`         | Lint all workspaces                           |
-| `pnpm lint:fix`     | Lint and auto-fix (import order, unused code) |
-| `pnpm typecheck`    | Type-check all workspaces                     |
-| `pnpm test`         | Run unit tests (Vitest) with coverage         |
-| `pnpm e2e`          | Build, serve `out/` and run Playwright e2e    |
-| `pnpm format`       | Format the repo with Prettier                 |
-| `pnpm format:check` | Check formatting without writing              |
+| Script              | What it does                                   |
+| ------------------- | ---------------------------------------------- |
+| `pnpm build`        | Build all workspaces                           |
+| `pnpm dev`          | Start dev servers                              |
+| `pnpm lint`         | Lint all workspaces                            |
+| `pnpm lint:fix`     | Lint and auto-fix (import order, unused code)  |
+| `pnpm typecheck`    | Type-check all workspaces                      |
+| `pnpm test`         | Run unit tests (Vitest) with coverage          |
+| `pnpm bench`        | Run benchmarks, results in `packages/*/bench/` |
+| `pnpm e2e`          | Build, serve `out/` and run Playwright e2e     |
+| `pnpm format`       | Format the repo with Prettier                  |
+| `pnpm format:check` | Check formatting without writing               |
 
 `make` lists short names for these scripts and for the Docker commands below.
 

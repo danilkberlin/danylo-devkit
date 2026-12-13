@@ -14,7 +14,7 @@ export const base = defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.e2e.ts", "src/**/*.d.ts"],
+      exclude: ["src/**/*.{test,bench}.{ts,tsx}", "src/**/*.e2e.ts", "src/**/*.d.ts"],
       reporter: ["text", "html", "lcov"],
     },
   },

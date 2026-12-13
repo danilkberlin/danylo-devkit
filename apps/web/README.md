@@ -44,6 +44,7 @@ Tools:
 - `src/tools/json-formatter/` is the reference for new tools: manifest, UI, saved settings, unit and e2e tests. The logic is in `packages/tools-json`.
 - Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI), and write its documentation, see below.
 - On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
+- Heavy operations run in a worker: `worker.ts` next to the tool exposes them, `useTaskRunner` runs them with progress, cancel and timeout. See [`@devkit/worker`](../../packages/worker/README.md) and the example at `/dev/worker`.
 - Save settings, never the user's input. Storage keys start with `dk:`, so that "Clear local data" finds them.
 - Add the tool's main actions to the command palette with `useCommand`.
 - The catalog at `/tools` lists every registered tool. Its search (`src/registry/search.ts`) covers names, tags, descriptions and `keywords`, so put words people might search for there.
