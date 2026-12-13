@@ -29,6 +29,23 @@
   "common": {
     "close": "Close"
   },
+  "catalog": {
+    "title": "Tools",
+    "description": "Find a tool by name, task or category.",
+    "search": "Search tools",
+    "searchPlaceholder": "Search tools…",
+    "category": "Category",
+    "allCategories": "All categories",
+    "sort": "Sort by",
+    "popular": "Most popular",
+    "recent": "Recently added",
+    "count": "{count, plural, =0 {No tools} one {# tool} other {# tools}}",
+    "openTool": "Open tool",
+    "empty": "No tools found",
+    "emptyHint": "Try other words, or tell us which tool you need.",
+    "clearFilters": "Clear filters",
+    "requestTool": "Request a tool"
+  },
   "toolPage": {
     "beta": "Beta",
     "runsInBrowser": "Runs in your browser",

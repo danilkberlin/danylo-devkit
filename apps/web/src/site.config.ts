@@ -3,6 +3,7 @@ import type messages from "../messages/en.json";
 const REPOSITORY_URL = "https://github.com/danilkberlin/danylo-devkit";
 const REPORT_BUG_URL = `${REPOSITORY_URL}/issues/new?template=bug_report.yml`;
 const REQUEST_FEATURE_URL = `${REPOSITORY_URL}/issues/new?template=feature_request.yml`;
+const REQUEST_TOOL_URL = `${REPOSITORY_URL}/issues/new?template=new_tool.yml`;
 
 type NavKey = keyof (typeof messages)["nav"];
 
@@ -19,6 +20,7 @@ export const siteConfig = {
   repositoryUrl: REPOSITORY_URL,
   reportBugUrl: REPORT_BUG_URL,
   requestFeatureUrl: REQUEST_FEATURE_URL,
+  requestToolUrl: REQUEST_TOOL_URL,
   headerLinks: [
     { key: "tools", href: "/tools" },
     { key: "categories", href: "/categories" },
@@ -39,6 +41,7 @@ export const siteConfig = {
   repositoryUrl: string;
   reportBugUrl: string;
   requestFeatureUrl: string;
+  requestToolUrl: string;
   headerLinks: readonly SiteLink[];
   footerLinks: readonly SiteLink[];
 };
