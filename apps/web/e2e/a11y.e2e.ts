@@ -1,9 +1,11 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-/** Pages that stand for the rest. Add the catalog here once it exists. */
+/** Pages that stand for the rest. */
 const PAGES = [
   { name: "home", path: "/" },
+  { name: "catalog", path: "/tools" },
+  { name: "empty catalog", path: "/tools?q=no-such-tool" },
   { name: "tool", path: "/tools/json-formatter" },
   { name: "docs", path: "/docs/guides/files" },
   { name: "UI kit", path: "/dev/ui" },
