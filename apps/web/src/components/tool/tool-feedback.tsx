@@ -1,16 +1,11 @@
 import { useTranslations } from "next-intl";
 
+import { ReportBugLink } from "@/components/report-bug-link";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/site.config";
+import { featureRequestUrl } from "@/lib/issue-url";
+import type { ToolManifest } from "@/registry/manifest";
 
-/** Issue form link with the tool's name in the title. Never add user input here. */
-function issueUrl(base: string, toolName: string): string {
-  const url = new URL(base);
-  url.searchParams.set("title", `${toolName}: `);
-  return url.href;
-}
-
-export function ToolFeedback({ toolName }: { toolName: string }) {
+export function ToolFeedback({ tool }: { tool: ToolManifest }) {
   const t = useTranslations("toolPage");
 
   return (
@@ -20,11 +15,10 @@ export function ToolFeedback({ toolName }: { toolName: string }) {
       </h2>
       <p className="text-sm text-muted-foreground">{t("feedbackText")}</p>
       <div className="flex flex-wrap gap-2">
+        {/* Only what the link needs: props of client components end up in the page. */}
+        <ReportBugLink tool={{ id: tool.id, name: tool.name }}>{t("reportBug")}</ReportBugLink>
         <Button variant="outline" asChild>
-          <a href={issueUrl(siteConfig.reportBugUrl, toolName)}>{t("reportBug")}</a>
-        </Button>
-        <Button variant="outline" asChild>
-          <a href={issueUrl(siteConfig.requestFeatureUrl, toolName)}>{t("requestFeature")}</a>
+          <a href={featureRequestUrl(tool)}>{t("requestFeature")}</a>
         </Button>
       </div>
     </section>

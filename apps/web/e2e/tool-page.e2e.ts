@@ -32,6 +32,26 @@ test("short docs are collapsed and lead to the full page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "JSON Formatter" })).toBeVisible();
 });
 
+test("issue links name the tool and browser, but never contain the input", async ({ page }) => {
+  await page.goto(PATH);
+  const secret = "my-secret-value";
+  await page.getByRole("textbox", { name: "JSON input" }).fill(`{"${secret}": 1,}`);
+  await expect(page.getByRole("button", { name: "Reset" })).toBeEnabled();
+  await page.getByRole("button", { name: "Format", exact: true }).click();
+  await expect(page.getByText("Trailing comma after the last item.")).toBeVisible();
+
+  const links = page.getByRole("region", { name: "Feedback" }).getByRole("link");
+  const urls = await links.evaluateAll((all) =>
+    all.map((link) => (link as HTMLAnchorElement).href),
+  );
+  expect(urls).toHaveLength(2);
+  for (const url of urls) expect(decodeURIComponent(url)).not.toContain(secret);
+  const bug = new URL(urls[0] ?? "").searchParams;
+  expect(bug.get("tool")).toBe("JSON Formatter (json-formatter)");
+  expect(bug.get("version")).toMatch(/^\d+\.\d+\.\d+/);
+  expect(bug.get("environment")).toMatch(/^(Chrome|Firefox|Safari) \d+/);
+});
+
 test("unknown tools are 404", async ({ page }) => {
   expect((await page.goto("/tools/no-such-tool"))?.status()).toBe(404);
 });
