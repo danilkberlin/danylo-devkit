@@ -1,6 +1,7 @@
 import {
   BracesIcon,
   DatabaseIcon,
+  FingerprintIcon,
   GlobeIcon,
   KeyRoundIcon,
   type LucideIcon,
@@ -17,6 +18,7 @@ import {
 export const icons = {
   braces: BracesIcon,
   database: DatabaseIcon,
+  fingerprint: FingerprintIcon,
   globe: GlobeIcon,
   key: KeyRoundIcon,
   server: ServerIcon,
