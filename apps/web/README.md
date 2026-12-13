@@ -45,6 +45,7 @@ Tools:
 - Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI), and write its documentation, see below.
 - On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
 - Save settings, never the user's input.
+- The catalog at `/tools` lists every registered tool. Its search (`src/registry/search.ts`) covers names, tags, descriptions and `keywords`, so put words people might search for there.
 
 Documentation (`/docs`):
 
