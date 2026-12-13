@@ -91,7 +91,10 @@
     "info": "Info",
     "position": "Line {line, number}, column {column, number}",
     "done": "Done in {duration}",
-    "doneFast": "Done in less than 1 ms"
+    "doneFast": "Done in less than 1 ms",
+    "running": "Working…",
+    "progress": "Progress",
+    "cancel": "Cancel"
   },
   "actions": {
     "copy": "Copy",

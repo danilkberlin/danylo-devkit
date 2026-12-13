@@ -26,6 +26,16 @@ describe("StatusPanel", () => {
     expect(screen.getByText("Waiting for input")).toBeInTheDocument();
   });
 
+  it("shows progress instead of the last run, and cancels", async () => {
+    const onCancel = vi.fn();
+    render(<StatusPanel run={failed} running={{ progress: 0.25, onCancel }} />);
+
+    expect(screen.getByRole("progressbar", { name: "Progress" })).toHaveValue(0.25);
+    expect(screen.queryByText("Error:")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
   it("shows an error with its hint and jumps to its position", async () => {
     const user = userEvent.setup();
     const onSelectPosition = vi.fn();
