@@ -4,7 +4,7 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { bracketMatching, foldGutter, foldKeymap, indentOnInput } from "@codemirror/language";
 import { lintGutter, lintKeymap, setDiagnostics } from "@codemirror/lint";
 import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import {
   drawSelection,
   EditorView,
@@ -27,6 +27,13 @@ import { theme } from "./theme";
  * would take typing below 30 fps.
  */
 export const HIGHLIGHT_LIMIT = 2_000_000;
+
+/**
+ * While it is hidden, for example behind a tab, CodeMirror renders all of a text that
+ * replaces the old one. With longer texts the editor starts afresh instead, which renders
+ * only the first lines but forgets the undo history.
+ */
+const HIDDEN_UPDATE_LIMIT = 100_000;
 
 export interface EditorDiagnostic {
   /** Start and end as string offsets into the value. Equal offsets mark a point. */
@@ -97,18 +104,10 @@ export function Editor({
     onChange?.(next);
   });
 
-  const createView = useEffectEvent((parent: HTMLElement) => {
-    const compartments = {
-      language: new Compartment(),
-      readOnly: new Compartment(),
-      attributes: new Compartment(),
-    };
-    compartmentsRef.current = compartments;
-    syncedValueRef.current = value;
-    return new EditorView({
-      parent,
-      state: EditorState.create({
-        doc: value,
+  const createState = useEffectEvent(
+    (doc: string, compartments: Compartments, content: Record<keyof Compartments, Extension>) =>
+      EditorState.create({
+        doc,
         extensions: [
           lineNumbers(),
           foldGutter(),
@@ -129,15 +128,32 @@ export function Editor({
             ...lintKeymap,
           ]),
           theme,
-          compartments.language.of([]),
-          compartments.readOnly.of(readOnlyExtension(readOnly)),
-          compartments.attributes.of(attributesExtension(label, readOnly, placeholder)),
+          compartments.language.of(content.language),
+          compartments.readOnly.of(content.readOnly),
+          compartments.attributes.of(content.attributes),
           EditorView.updateListener.of((update) => {
             if (update.docChanged && !update.transactions.some((tr) => tr.isUserEvent("sync"))) {
               emitChange(update.state.doc.toString());
             }
           }),
         ],
+      }),
+  );
+
+  const createView = useEffectEvent((parent: HTMLElement) => {
+    const compartments = {
+      language: new Compartment(),
+      readOnly: new Compartment(),
+      attributes: new Compartment(),
+    };
+    compartmentsRef.current = compartments;
+    syncedValueRef.current = value;
+    return new EditorView({
+      parent,
+      state: createState(value, compartments, {
+        language: [],
+        readOnly: readOnlyExtension(readOnly),
+        attributes: attributesExtension(label, readOnly, placeholder),
       }),
     });
   });
@@ -154,8 +170,20 @@ export function Editor({
 
   useEffect(() => {
     const view = viewRef.current;
-    if (!view || value === syncedValueRef.current) return;
+    const compartments = compartmentsRef.current;
+    if (!view || !compartments || value === syncedValueRef.current) return;
     syncedValueRef.current = value;
+    if (!view.inView && value.length > HIDDEN_UPDATE_LIMIT) {
+      const content = (compartment: Compartment) => compartment.get(view.state) ?? [];
+      view.setState(
+        createState(value, compartments, {
+          language: content(compartments.language),
+          readOnly: content(compartments.readOnly),
+          attributes: content(compartments.attributes),
+        }),
+      );
+      return;
+    }
     view.dispatch({
       changes: { from: 0, to: view.state.doc.length, insert: value },
       userEvent: "sync",
