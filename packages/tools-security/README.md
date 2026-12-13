@@ -32,3 +32,16 @@ checked.ok && checked.value.verified; // true only when the signature matches
 - Short secrets, short RSA keys and private JWKs give warnings.
 
 The tests use the examples of RFC 7515, RFC 7520 and RFC 8037, copied to `test/vectors.ts`.
+
+## UUID
+
+```ts
+generateUuids(7, 10); // versions 1, 4 and 7
+await nameUuids(NAMESPACES.dns, "www.example.com"); // version 5, one name per line
+inspectUuid("{017F22E2-79B0-7CC3-98C4-DC0C0C07398F}"); // version, variant, time, node
+```
+
+- Random numbers come only from `crypto.getRandomValues`. At most 1000 UUIDs per call (`MAX_UUIDS`).
+- UUIDs of version 7 sort in the order they were made, also within one millisecond and when the clock goes back.
+- Version 1 uses a random node instead of the MAC address.
+- `formatUuid` writes upper case, no hyphens, braces or a URN. `parseUuid` reads all of them.
