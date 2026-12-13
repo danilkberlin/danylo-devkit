@@ -1,7 +1,6 @@
 {
   "site": {
-    "description": "Privacy-first developer tools that run in your browser.",
-    "viewOnGitHub": "View on GitHub"
+    "description": "Privacy-first developer tools that run in your browser."
   },
   "nav": {
     "main": "Main",
@@ -28,6 +27,24 @@
   },
   "common": {
     "close": "Close"
+  },
+  "home": {
+    "title": "Everything you need to build better backends.",
+    "subtitle": "Free developer tools that run in your browser. What you paste stays with you.",
+    "enterOpens": "Press Enter to open {name}.",
+    "results": "Search results",
+    "featured": "Featured tools",
+    "all": "All tools",
+    "browse": "Browse the catalog",
+    "why": "Why DevKit?",
+    "private": "Privacy first",
+    "privateText": "Tools run in your browser whenever possible. A badge on each tool tells you when they do.",
+    "noAccount": "No account",
+    "noAccountText": "Open a tool and use it. There is nothing to sign up for.",
+    "openSource": "Free and open source",
+    "openSourceText": "Read the code, report a problem or add a tool on GitHub.",
+    "fast": "Fast",
+    "fastText": "Static pages and no waiting for a server. Each page loads only the tool you opened."
   },
   "catalog": {
     "title": "Tools",

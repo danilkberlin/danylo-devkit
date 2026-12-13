@@ -46,7 +46,7 @@ test("the skip link moves focus past the navigation", async ({ page, browserName
   await expect(page.getByRole("main")).toBeFocused();
 
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "View on GitHub" })).toBeFocused();
+  await expect(page.getByRole("searchbox", { name: "Search tools" })).toBeFocused();
 });
 
 test("animations are off when the user prefers reduced motion", async ({ page }) => {
