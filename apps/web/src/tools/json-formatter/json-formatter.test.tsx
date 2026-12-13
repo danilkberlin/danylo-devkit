@@ -54,7 +54,7 @@ describe("JsonFormatter", () => {
     await userEvent.click(screen.getByRole("option", { name: "4 spaces" }));
     expect(lines("JSON output")).toEqual(["{", '    "a": 2,', '    "b": 1', "}"]);
 
-    expect(Object.values(localStorage)).toEqual(['{"indent":4,"sortKeys":true}']);
+    expect(Object.values(localStorage)).toEqual(['{"indent":4,"sortKeys":true,"view":"raw"}']);
   });
 
   it("doesn't save the input unless the user wants it", async () => {

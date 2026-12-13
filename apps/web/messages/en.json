@@ -175,7 +175,12 @@
     "placeholder": "Paste, type or drop JSON…",
     "output": "Output",
     "outputLabel": "JSON output",
-    "idle": "Add JSON, then press Format or Minify"
+    "idle": "Add JSON, then press Format or Minify",
+    "view": "Show output as",
+    "raw": "Raw",
+    "tree": "Tree",
+    "treeLabel": "JSON output as a tree",
+    "treeEmpty": "Format JSON to see it as a tree."
   },
   "jsonTree": {
     "search": "Search keys and values",

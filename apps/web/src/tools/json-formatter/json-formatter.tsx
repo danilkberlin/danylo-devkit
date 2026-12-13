@@ -7,6 +7,7 @@ import { flushSync } from "react-dom";
 import { offsetAt, type Position, problemsOf } from "@devkit/core";
 import { Editor, type EditorHandle } from "@devkit/editor";
 
+import { JsonTreeView } from "@/components/json-tree/json-tree-view";
 import {
   CopyButton,
   DownloadButton,
@@ -26,6 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { PaneName } from "@/components/workspace/split-pane";
 import { useCommand } from "@/hooks/use-command";
 import { useRunShortcut } from "@/hooks/use-shortcut";
@@ -34,9 +36,10 @@ import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolSettings } from "@/hooks/use-tool-settings";
 import { JSON_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
+import { cn } from "@/lib/utils";
 
 import { execute, type Mode, WORKER_THRESHOLD } from "./execute";
-import { INDENTS, type Settings, settingsStore } from "./settings";
+import { INDENTS, type Settings, settingsStore, VIEWS } from "./settings";
 import type { FormatterTasks } from "./worker";
 
 const SAMPLE =
@@ -80,7 +83,12 @@ export default function JsonFormatter() {
     const current = ++version.current;
     mode.current = nextMode;
     cancel();
-    const request = { mode: nextMode, text: input, ...options };
+    const request = {
+      mode: nextMode,
+      text: input,
+      indent: options.indent,
+      sortKeys: options.sortKeys,
+    };
     if (input.length <= WORKER_THRESHOLD) {
       const ok = show(
         nextMode,
@@ -239,13 +247,30 @@ export default function JsonFormatter() {
       result={{
         label: t("output"),
         content: (
-          <Editor
-            aria-label={t("outputLabel")}
-            language="json"
-            value={output}
-            readOnly
-            className={EDITOR_CLASSES}
-          />
+          <Tabs
+            value={settings.view}
+            onValueChange={(value) => {
+              settingsStore.set({ view: VIEWS.find((view) => view === value) });
+            }}
+            className="h-[28rem] md:h-full"
+          >
+            <TabsList aria-label={t("view")}>
+              <TabsTrigger value="raw">{t("raw")}</TabsTrigger>
+              <TabsTrigger value="tree">{t("tree")}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="raw" className="min-h-0">
+              <Editor
+                aria-label={t("outputLabel")}
+                language="json"
+                value={output}
+                readOnly
+                className={cn(EDITOR_CLASSES, "h-full")}
+              />
+            </TabsContent>
+            <TabsContent value="tree" className="min-h-0">
+              <JsonTreeView text={output} aria-label={t("treeLabel")} empty={t("treeEmpty")} />
+            </TabsContent>
+          </Tabs>
         ),
       }}
       activePane={pane}
