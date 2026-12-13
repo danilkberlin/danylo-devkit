@@ -53,5 +53,6 @@ export function isMac(): boolean {
 
 /** Key names to show, e.g. `["Ctrl", "Enter"]`. */
 export function shortcutKeys({ key, mod }: Shortcut, mac: boolean): string[] {
-  return mod ? [mac ? "⌘" : "Ctrl", key] : [key];
+  const name = key.length === 1 ? key.toUpperCase() : key;
+  return mod ? [mac ? "⌘" : "Ctrl", name] : [name];
 }

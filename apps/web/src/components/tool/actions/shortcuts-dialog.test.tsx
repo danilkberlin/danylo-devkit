@@ -65,5 +65,6 @@ describe("shortcuts", () => {
 
     expect(shortcutKeys(run, true)).toEqual(["⌘", "Enter"]);
     expect(shortcutKeys(run, false)).toEqual(["Ctrl", "Enter"]);
+    expect(shortcutKeys({ ...run, key: "k" }, false)).toEqual(["Ctrl", "K"]);
   });
 });

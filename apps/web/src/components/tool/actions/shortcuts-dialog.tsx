@@ -14,24 +14,18 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { useIsMac } from "@/hooks/use-is-mac";
 import { useShortcut } from "@/hooks/use-shortcut";
-import {
-  getShortcuts,
-  isMac,
-  type Shortcut,
-  shortcutKeys,
-  subscribeToShortcuts,
-} from "@/lib/shortcuts";
+import { getShortcuts, type Shortcut, shortcutKeys, subscribeToShortcuts } from "@/lib/shortcuts";
 
 const NONE: readonly Shortcut[] = [];
-const neverChanges = () => () => undefined;
 
 /** Button and `?` key that list every shortcut active on the page. */
 export function ShortcutsDialog() {
   const t = useTranslations("shortcuts");
   const [open, setOpen] = useState(false);
   const shortcuts = useSyncExternalStore(subscribeToShortcuts, getShortcuts, () => NONE);
-  const mac = useSyncExternalStore(neverChanges, isMac, () => false);
+  const mac = useIsMac();
 
   useShortcut({
     key: "?",

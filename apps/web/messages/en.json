@@ -120,6 +120,24 @@
     "show": "Show keyboard shortcuts",
     "run": "Run the tool"
   },
+  "palette": {
+    "title": "Command palette",
+    "description": "Search tools, documentation and actions.",
+    "search": "Search",
+    "placeholder": "Search tools, docs and actions…",
+    "results": "Suggestions",
+    "empty": "Nothing found",
+    "actions": "Actions",
+    "toggleTheme": "Switch between light and dark theme",
+    "toggleThemeKeywords": "toggle appearance mode",
+    "openDocs": "Open documentation",
+    "openGitHub": "Open GitHub",
+    "clearData": "Clear local data",
+    "clearDataKeywords": "delete reset favorites history settings privacy",
+    "cleared": "Local data cleared",
+    "clearedHint": "Favorites, recently used tools and settings.",
+    "undo": "Undo"
+  },
   "docs": {
     "sidebar": "Documentation",
     "allPages": "All documentation pages",
@@ -134,6 +152,8 @@
   "jsonFormatter": {
     "format": "Format",
     "minify": "Minify",
+    "formatCommand": "Format JSON",
+    "minifyCommand": "Minify JSON",
     "indent": "Indentation",
     "indent2": "2 spaces",
     "indent4": "4 spaces",
