@@ -17,6 +17,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const cancelled = { ok: false, error: { code: "cancelled", severity: "info" } };
 const error = (code: string) => ({ ok: false, error: { code, severity: "error" } });
 
 describe("TaskRunner", () => {
@@ -45,7 +46,7 @@ describe("TaskRunner", () => {
       },
     });
 
-    expect(await result).toMatchObject(error("cancelled"));
+    expect(await result).toMatchObject(cancelled);
     // The next task gets a new worker.
     expect(await runner.run("double", 1)).toMatchObject({ value: 2 });
     expect(createWorker).toHaveBeenCalledTimes(2);
@@ -53,7 +54,7 @@ describe("TaskRunner", () => {
 
   it("doesn't start when the signal is already aborted", async () => {
     const signal = AbortSignal.abort();
-    expect(await runner.run("double", 1, { signal })).toMatchObject(error("cancelled"));
+    expect(await runner.run("double", 1, { signal })).toMatchObject(cancelled);
     expect(createWorker).not.toHaveBeenCalled();
   });
 
@@ -66,14 +67,14 @@ describe("TaskRunner", () => {
   it("cancels the running task when a new one starts", async () => {
     const first = runner.run("block", 60_000);
     const second = runner.run("double", 2);
-    expect(await first).toMatchObject(error("cancelled"));
+    expect(await first).toMatchObject(cancelled);
     expect(await second).toMatchObject({ value: 4 });
   });
 
   it("cancels the running task when it is disposed", async () => {
     const result = runner.run("block", 60_000);
     runner.dispose();
-    expect(await result).toMatchObject(error("cancelled"));
+    expect(await result).toMatchObject(cancelled);
   });
 
   it.each([

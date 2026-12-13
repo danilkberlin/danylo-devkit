@@ -1,7 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
-import { formatJson, type FormatOptions, MAX_DEPTH, minifyJson } from "../index";
+import { formatJson, type FormatOptions, MAX_DEPTH, MAX_LENGTH, minifyJson } from "../index";
 
 function format(text: string, options?: FormatOptions): string {
   const result = formatJson(text, options);
@@ -288,5 +288,24 @@ describe("compared with JSON.parse", () => {
       }),
       { numRuns: 5000 },
     );
+  });
+});
+
+describe("large inputs", () => {
+  it("reports progress", () => {
+    const reports: number[] = [];
+    const text = `[${"1234567890,".repeat(50_000)}0]`;
+    format(text, { onProgress: (done) => reports.push(done) });
+
+    expect(reports).toHaveLength(5);
+    expect(reports).toEqual(reports.toSorted((a, b) => a - b));
+    expect(reports.every((done) => done > 0 && done < 1)).toBe(true);
+  });
+
+  it("rejects inputs over the limit", () => {
+    expect(errorOf(" ".repeat(MAX_LENGTH + 1))).toMatchObject({
+      code: "too-large",
+      message: "The JSON is larger than 50 MB.",
+    });
   });
 });

@@ -6,7 +6,6 @@ import { flushSync } from "react-dom";
 
 import { offsetAt, type Position, problemsOf } from "@devkit/core";
 import { Editor, type EditorHandle } from "@devkit/editor";
-import { formatJson, minifyJson } from "@devkit/tools-json";
 
 import {
   CopyButton,
@@ -30,12 +29,15 @@ import { Switch } from "@/components/ui/switch";
 import type { PaneName } from "@/components/workspace/split-pane";
 import { useCommand } from "@/hooks/use-command";
 import { useRunShortcut } from "@/hooks/use-shortcut";
+import { useTaskRunner } from "@/hooks/use-task-runner";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolSettings } from "@/hooks/use-tool-settings";
 import { JSON_FILES } from "@/lib/files";
 import { type Run, timed } from "@/lib/timed";
 
+import { execute, type Mode, WORKER_THRESHOLD } from "./execute";
 import { INDENTS, type Settings, settingsStore } from "./settings";
+import type { FormatterTasks } from "./worker";
 
 const SAMPLE =
   '{"order":{"id":9007199254740993,"total":49.90,"currency":"EUR"},"items":[{"sku":"KB-01","name":"Keyboard","qty":1},{"sku":"CB-07","name":"USB-C cable","qty":2}],"paid":true,"note":null}';
@@ -45,8 +47,6 @@ const INDENT_LABELS = { 2: "indent2", 4: "indent4", tab: "indentTab" } as const;
 const EDITOR_CLASSES =
   "h-72 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-full";
 
-type Mode = "format" | "minify";
-
 export default function JsonFormatter() {
   const t = useTranslations("jsonFormatter");
   const editor = useRef<EditorHandle>(null);
@@ -55,32 +55,63 @@ export default function JsonFormatter() {
   const [last, setLast] = useState<{ mode: Mode; run: Run<string> } | null>(null);
   const [pane, setPane] = useState<PaneName>("first");
 
-  const execute = (mode: Mode, { indent, sortKeys }: Settings) => {
-    const run = timed(() =>
-      mode === "format" ? formatJson(input, { indent, sortKeys }) : minifyJson(input, { sortKeys }),
-    );
-    setLast({ mode, run });
+  const { run, cancel, progress } = useTaskRunner<FormatterTasks>(
+    () => new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),
+  );
+  // Counts runs and changes of the input: results of earlier ones are out of date.
+  const version = useRef(0);
+  // The last or running operation on this input.
+  const mode = useRef<Mode | null>(null);
+
+  const show = (shownMode: Mode, finished: Run<string>) => {
+    setLast({ mode: shownMode, run: finished });
     editor.current?.setDiagnostics(
-      problemsOf(run.result).flatMap(({ line, column = 1, severity, message }) => {
+      problemsOf(finished.result).flatMap(({ line, column = 1, severity, message }) => {
         if (line === undefined) return [];
         const from = offsetAt(input, { line, column });
         return [{ from, to: from + 1, severity, message }];
       }),
     );
-    return run.result.ok;
+    return finished.result.ok;
   };
 
-  const start = (mode: Mode) => {
-    setPane(execute(mode, settings) ? "second" : "first");
+  /** Runs the tool. `onDone` gets whether it worked, unless something newer happened. */
+  const runTool = (nextMode: Mode, options: Settings, onDone?: (ok: boolean) => void) => {
+    const current = ++version.current;
+    mode.current = nextMode;
+    cancel();
+    const request = { mode: nextMode, text: input, ...options };
+    if (input.length <= WORKER_THRESHOLD) {
+      const ok = show(
+        nextMode,
+        timed(() => execute(request)),
+      );
+      onDone?.(ok);
+      return;
+    }
+    void run("execute", request).then((finished) => {
+      if (current !== version.current) return;
+      const ok = show(nextMode, finished);
+      onDone?.(ok);
+    });
+  };
+
+  const start = (nextMode: Mode) => {
+    runTool(nextMode, settings, (ok) => {
+      setPane(ok ? "second" : "first");
+    });
   };
 
   const changeSettings = (change: Partial<Settings>) => {
     settingsStore.set(change);
     // Keeps the output in line with the settings shown above it.
-    if (last) execute(last.mode, settingsStore.get());
+    if (mode.current) runTool(mode.current, settingsStore.get());
   };
 
   const changeInput = (text: string) => {
+    version.current++;
+    mode.current = null;
+    cancel();
     setInput(text);
     setLast(null);
     editor.current?.setDiagnostics([]);
@@ -220,7 +251,12 @@ export default function JsonFormatter() {
       activePane={pane}
       onActivePaneChange={setPane}
       rememberInput={{ remembered, setRemembered }}
-      status={{ run: last?.run ?? null, idle: t("idle"), onSelectPosition: goTo }}
+      status={{
+        run: last?.run ?? null,
+        idle: t("idle"),
+        running: progress === null ? null : { progress, onCancel: cancel },
+        onSelectPosition: goTo,
+      }}
     />
   );
 }

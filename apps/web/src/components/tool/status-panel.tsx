@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { type Position, problemsOf, type Severity, type ToolError } from "@devkit/core";
 
+import { Button } from "@/components/ui/button";
 import type { Run } from "@/lib/timed";
 
 const SEVERITIES: Record<Severity, { Icon: typeof InfoIcon; className: string }> = {
@@ -17,15 +18,32 @@ interface StatusPanelProps {
   run: Run<unknown> | null;
   /** Shown before the first run. */
   idle?: ReactNode;
+  /** Set while a run is going on, see `useTaskRunner`. `progress` is from 0 to 1. */
+  running?: { progress: number; onCancel: () => void } | null;
   /** Moves the editor to a problem. Without it, positions are plain text. */
   onSelectPosition?: (position: Position) => void;
 }
 
 /** Outcome of a tool run: problems with their positions, or success and the time it took. */
-export function StatusPanel({ run, idle, onSelectPosition }: StatusPanelProps) {
+export function StatusPanel({ run, idle, running, onSelectPosition }: StatusPanelProps) {
   const t = useTranslations("status");
   const format = useFormatter();
 
+  if (running) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <span>{t("running")}</span>
+        <progress
+          aria-label={t("progress")}
+          value={running.progress}
+          className="h-2 w-40 accent-primary"
+        />
+        <Button variant="outline" size="sm" onClick={running.onCancel}>
+          {t("cancel")}
+        </Button>
+      </div>
+    );
+  }
   if (!run) return <p className="text-muted-foreground">{idle}</p>;
 
   const ms = run.durationMs;

@@ -52,6 +52,26 @@ describe("Editor", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it("renders only the start of a long text that arrives while it is hidden", async () => {
+    const onChange = vi.fn();
+    const { view, textbox, update } = setup({ value: "abc", readOnly: true, onChange });
+    // Nothing has a size in jsdom, so the editor finds out that it can't be seen.
+    await waitFor(() => {
+      expect(view.inView).toBe(false);
+    });
+
+    const value = "line\n".repeat(50_000);
+    update({ value, readOnly: true, onChange });
+
+    expect(view.state.doc.toString()).toBe(value);
+    expect(textbox.querySelectorAll(".cm-line").length).toBeLessThan(500);
+    expect(view.state.readOnly).toBe(true);
+    expect(textbox.getAttribute("aria-label")).toBe("Source");
+    expect(onChange).not.toHaveBeenCalled();
+    view.dispatch({ changes: { from: 0, insert: "!" } });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(`!${value}`);
+  });
+
   it("restores the old value when the parent rejects an edit", () => {
     const { view, update } = setup({ value: "abc" });
 

@@ -123,7 +123,11 @@ export class TaskRunner<T extends Tasks> {
 }
 
 function cancelled(): Err {
-  return err({ code: WORKER_ERRORS.cancelled, message: "Cancelled." });
+  // Nothing is wrong: the user, or a newer run, wanted it.
+  return {
+    ok: false,
+    error: { code: WORKER_ERRORS.cancelled, message: "Cancelled.", severity: "info" },
+  };
 }
 
 function timedOut(timeoutMs: number): Err {

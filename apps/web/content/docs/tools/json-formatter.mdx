@@ -85,7 +85,7 @@ Duplicate keys in an object are a warning, not an error. Both are kept, but most
 
 ## Limitations
 
-- Files can be at most 50 MB. Very large ones can block the page for a moment.
+- The JSON can be at most 50 MB. From 1 million characters on, the tool works in the background, shows its progress and can be cancelled. A very large result can still block the page for a moment when it appears.
 - Text with more than 2 million characters is shown without colors.
 - JSON can be nested at most 1000 levels deep.
 - Only standard JSON is accepted. JSON5, JSON with comments and JSON Lines are not.
