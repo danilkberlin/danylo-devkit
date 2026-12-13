@@ -1,7 +1,6 @@
 "use client";
 
-import { FileIcon, XIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
 import { Editor } from "@devkit/editor";
@@ -21,6 +20,7 @@ import {
   SampleButton,
 } from "@/components/tool/actions/buttons";
 import { DropZone } from "@/components/tool/actions/file-drop-zone";
+import { FileCard } from "@/components/tool/file-card";
 import { ToolLayout } from "@/components/tool/tool-layout";
 import { Button } from "@/components/ui/button";
 import {
@@ -224,28 +224,5 @@ export default function HashGenerator() {
         running: progress === null ? null : { progress, onCancel: cancel },
       }}
     />
-  );
-}
-
-function FileCard({ file, onClose }: { file: File; onClose: () => void }) {
-  const t = useTranslations("hashGenerator");
-  const format = useFormatter();
-  const megabytes = file.size / 1024 / 1024;
-  const size =
-    megabytes < 0.1
-      ? t("bytes", { count: file.size })
-      : t("megabytes", { size: format.number(megabytes, { maximumFractionDigits: 1 }) });
-
-  return (
-    <div className="flex items-center gap-3 rounded-lg border px-3 py-2">
-      <FileIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <div className="min-w-0 flex-1">
-        <p className="wrap-anywhere">{file.name}</p>
-        <p className="text-sm text-muted-foreground">{size}</p>
-      </div>
-      <Button variant="ghost" size="icon" aria-label={t("closeFile")} onClick={onClose}>
-        <XIcon aria-hidden="true" />
-      </Button>
-    </div>
   );
 }

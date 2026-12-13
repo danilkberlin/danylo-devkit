@@ -6,6 +6,7 @@ import type { ComponentType } from "react";
  * only on its own page.
  */
 export const loaders: Readonly<Record<string, () => Promise<{ default: ComponentType }>>> = {
+  base64: () => import("@/tools/base64/base64"),
   "hash-generator": () => import("@/tools/hash-generator/hash-generator"),
   "json-formatter": () => import("@/tools/json-formatter/json-formatter"),
   "jwt-debugger": () => import("@/tools/jwt-debugger/jwt-debugger"),

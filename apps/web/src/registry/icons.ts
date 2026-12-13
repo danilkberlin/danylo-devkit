@@ -1,4 +1,5 @@
 import {
+  BinaryIcon,
   BracesIcon,
   DatabaseIcon,
   FingerprintIcon,
@@ -17,6 +18,7 @@ import {
  * keeps the rest of lucide out of the bundle.
  */
 export const icons = {
+  binary: BinaryIcon,
   braces: BracesIcon,
   database: DatabaseIcon,
   fingerprint: FingerprintIcon,

@@ -1,0 +1,104 @@
+---
+title: Base64 Encoder & Decoder
+description: Convert text and files to Base64, Base64URL or data URLs, and decode them back to text, images or files.
+---
+
+## Overview
+
+The [Base64 Encoder & Decoder](/tools/base64) converts text and files to Base64 and back. Base64 writes any data with 64 harmless characters, so that it fits into places made for text: JSON, e-mails, HTTP headers or CSS.
+
+## What it does
+
+**Encode** turns text or a file into Base64 while you type. **Decode** turns Base64 back into what it was: it shows text, previews images and saves everything else as a file.
+
+## How to use
+
+1. In **Encode**, type or paste text, or open a file.
+2. Choose the output format: standard, URL-safe or data URL. Then **Copy** or **Download** the result.
+3. To go back, open **Decode** and paste Base64 or a data URL. **Download** saves the decoded file.
+
+## Supported operations
+
+| Format   | Looks like                       | Use it for                                      |
+| -------- | -------------------------------- | ----------------------------------------------- |
+| Standard | `+` and `/`, with `=` at the end | JSON, e-mails, `Authorization: Basic` headers   |
+| URL-safe | `-` and `_`, without `=`         | URLs, file names, tokens. Also called Base64URL |
+| Data URL | `data:image/png;base64,…`        | Small images directly in HTML or CSS            |
+
+**Decode** recognizes all of them by itself, with or without `=` and line breaks. It previews PNG, JPEG, GIF, WebP, AVIF, ICO and SVG images.
+
+## Input examples
+
+Text in **Encode**. Emoji and every alphabet work:
+
+```text
+Привіт 👋
+```
+
+A data URL in **Decode**:
+
+```text
+data:text/plain;base64,SGVsbG8sIFdvcmxkIQ==
+```
+
+## Output examples
+
+The encoded text:
+
+```text
+0J/RgNC40LLRltGCIPCfkYs=
+```
+
+The decoded data URL:
+
+```text
+Hello, World!
+```
+
+## Error handling
+
+**Decode** marks the place of a problem:
+
+| Input         | Message                                                |
+| ------------- | ------------------------------------------------------ |
+| `SGVsbG8*`    | “\*” is not allowed in Base64.                         |
+| `SGVsb`       | The end is missing: one character is left over.        |
+| `SGVsbG8==`   | The number of “=” at the end is wrong: 2 instead of 1. |
+| `SGk=SGk=`    | “=” is only allowed at the end.                        |
+| `data:,Hello` | This data URL doesn't contain Base64.                  |
+
+## Limitations
+
+- Files to encode can have up to 10 MB. Base64 makes data a third larger, and browsers get slow with very long lines.
+- Text is encoded in UTF-8. Decoded text in another encoding is treated as a file.
+- Line breaks in the text box count as `LF`. To keep `CRLF`, open the file.
+- The output is one line, without the line breaks that e-mails and PEM files need.
+
+## Privacy & security
+
+Text and files stay in your browser and are never sent or saved. The tool saves only the output format.
+
+<Callout type="warning">
+  Base64 is not encryption. Anyone can decode it, so it doesn't protect passwords or keys.
+</Callout>
+
+Previews are safe: the browser doesn't run scripts inside a previewed SVG. Be careful with downloaded files from sources you don't trust, as with any other file.
+
+## FAQ
+
+### Why does `btoa` fail with my text?
+
+The browser function `btoa` takes only characters up to `ÿ`. This tool converts the text to UTF-8 first, as most programs do.
+
+### What is the difference to Base64URL?
+
+Only the characters: `-` and `_` replace `+` and `/`, which have a meaning in URLs, and the `=` at the end is left out. JSON Web Tokens use it.
+
+### Why is the result longer than my text?
+
+Three bytes become four characters. That makes a third more, plus up to two `=` at the end.
+
+## Related tools
+
+- [JWT Debugger](/docs/tools/jwt-debugger) decodes tokens, which consist of Base64URL parts.
+- [Hash Generator](/docs/tools/hash-generator) writes hashes as hex or Base64.
