@@ -48,6 +48,21 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`JWT Debugger has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/jwt-debugger", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await expect(page.getByText("Not expired")).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("tab", { name: "Verify" }).click();
+    await page.getByRole("button", { name: "Verify signature" }).click();
+    await expect(page.getByText("The signature matches")).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
 test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
   await page.goto("/");
