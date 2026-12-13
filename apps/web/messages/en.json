@@ -132,10 +132,12 @@
     "toggleThemeKeywords": "toggle appearance mode",
     "openDocs": "Open documentation",
     "openGitHub": "Open GitHub",
-    "clearData": "Clear local data",
-    "clearDataKeywords": "delete reset favorites history settings privacy",
+    "clearDataKeywords": "delete reset favorites history settings privacy"
+  },
+  "localData": {
+    "clear": "Clear local data",
     "cleared": "Local data cleared",
-    "clearedHint": "Favorites, recently used tools and settings.",
+    "clearedHint": "Favorites, recently used tools, settings and remembered input.",
     "undo": "Undo"
   },
   "docs": {

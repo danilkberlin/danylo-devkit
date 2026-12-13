@@ -2,17 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
+import { useClearLocalData } from "@/hooks/use-clear-local-data";
 import { useCommand } from "@/hooks/use-command";
-import { clearLocalData } from "@/lib/local-data";
 import { getTheme, resolveTheme, setTheme } from "@/lib/theme";
 import { siteConfig } from "@/site.config";
 
 /** Actions that are available on every page. */
 export function useSiteCommands(): void {
   const t = useTranslations("palette");
+  const tData = useTranslations("localData");
   const router = useRouter();
+  const clearLocalData = useClearLocalData();
 
   useCommand({
     id: "site.theme",
@@ -38,14 +39,8 @@ export function useSiteCommands(): void {
   });
   useCommand({
     id: "site.clear-data",
-    label: t("clearData"),
+    label: tData("clear"),
     keywords: [t("clearDataKeywords")],
-    run: () => {
-      const restore = clearLocalData();
-      toast.success(t("cleared"), {
-        description: t("clearedHint"),
-        action: { label: t("undo"), onClick: restore },
-      });
-    },
+    run: clearLocalData,
   });
 }

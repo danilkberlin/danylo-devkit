@@ -13,6 +13,10 @@ export function isActive(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Looks of everything in the navigation, links or not. */
+export const NAV_ITEM_CLASSES =
+  "rounded-md text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50";
+
 interface NavLinkProps extends Omit<ComponentProps<"a">, "href" | "children"> {
   link: SiteLink;
 }
@@ -22,7 +26,8 @@ export function NavLink({ link, className, ...props }: NavLinkProps) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const classes = cn(
-    "rounded-md text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current]:font-medium aria-[current]:text-foreground",
+    NAV_ITEM_CLASSES,
+    "aria-[current]:font-medium aria-[current]:text-foreground",
     className,
   );
 
