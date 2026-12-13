@@ -4,9 +4,16 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { bracketMatching, foldGutter, foldKeymap, indentOnInput } from "@codemirror/language";
 import { lintGutter, lintKeymap, setDiagnostics } from "@codemirror/lint";
 import { highlightSelectionMatches, searchKeymap } from "@codemirror/search";
-import { Compartment, EditorState, type Extension, StateField } from "@codemirror/state";
+import {
+  Compartment,
+  EditorState,
+  type Extension,
+  StateEffect,
+  StateField,
+} from "@codemirror/state";
 import {
   Decoration,
+  type DecorationSet,
   drawSelection,
   EditorView,
   highlightActiveLine,
@@ -56,6 +63,16 @@ export interface EditorHandle {
   focus: () => void;
   /** Replaces all markers; an empty list clears them. */
   setDiagnostics: (diagnostics: readonly EditorDiagnostic[]) => void;
+  /**
+   * Styles parts of the text, in any order, in place of the ones before. Unlike the `marks`
+   * prop, they are not found again after a change of the text: set them again then.
+   */
+  setMarks: (marks: readonly EditorMark[]) => void;
+  /**
+   * Scrolls to a part of the text and frames it, or its line when the part is empty, until
+   * the next call. `null` removes the frame. Doesn't move the cursor or the focus.
+   */
+  reveal: (part: { from: number; to: number } | null) => void;
   /** Moves the cursor to a position, scrolls it into view and focuses the editor. */
   goTo: (position: Position) => void;
 }
@@ -113,6 +130,21 @@ function marksExtension(marks: NonNullable<EditorProps["marks"]>): Extension {
   });
 }
 
+const setMarksEffect = StateEffect.define<DecorationSet>();
+const revealEffect = StateEffect.define<DecorationSet>();
+
+/** Shows the decorations of the last effect, which move along when the text changes. */
+const decorationsFrom = (effectType: typeof setMarksEffect): Extension =>
+  StateField.define<DecorationSet>({
+    create: () => Decoration.none,
+    update: (decorations, { changes, effects }) =>
+      effects.findLast((effect) => effect.is(effectType))?.value ?? decorations.map(changes),
+    provide: (field) => EditorView.decorations.from(field),
+  });
+
+const revealedPart = Decoration.mark({ class: "cm-revealed" });
+const revealedLine = Decoration.line({ class: "cm-revealed" });
+
 /**
  * Code editor. Fills its container, so give the container a height. Tab moves focus to
  * the next control, as everywhere else on the page.
@@ -167,6 +199,8 @@ export function Editor({
           theme,
           wrap ? EditorView.lineWrapping : [],
           marks ? marksExtension(marks) : [],
+          decorationsFrom(setMarksEffect),
+          decorationsFrom(revealEffect),
           compartments.language.of(content.language),
           compartments.readOnly.of(content.readOnly),
           compartments.attributes.of(content.attributes),
@@ -281,6 +315,34 @@ export function Editor({
             })),
           ),
         );
+      },
+      setMarks: (marks) => {
+        const view = viewRef.current;
+        if (!view) return;
+        const { length } = view.state.doc;
+        const ranges = marks
+          .filter(({ from, to }) => from < to && to <= length)
+          .map(({ from, to, className }) => Decoration.mark({ class: className }).range(from, to));
+        view.dispatch({ effects: setMarksEffect.of(Decoration.set(ranges, true)) });
+      },
+      reveal: (part) => {
+        const view = viewRef.current;
+        if (!view) return;
+        if (!part) {
+          view.dispatch({ effects: revealEffect.of(Decoration.none) });
+          return;
+        }
+        const { doc } = view.state;
+        const from = Math.min(Math.max(part.from, 0), doc.length);
+        const to = Math.min(Math.max(part.to, from), doc.length);
+        const frame =
+          from === to ? revealedLine.range(doc.lineAt(from).from) : revealedPart.range(from, to);
+        view.dispatch({
+          effects: [
+            revealEffect.of(Decoration.set(frame)),
+            EditorView.scrollIntoView(from, { y: "center" }),
+          ],
+        });
       },
       goTo: ({ line, column }) => {
         const view = viewRef.current;

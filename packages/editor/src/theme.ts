@@ -37,6 +37,7 @@ const chrome = EditorView.theme({
     backgroundColor: "var(--muted)",
     outline: "1px solid var(--ring)",
   },
+  ".cm-revealed": { outline: "2px solid var(--ring)", outlineOffset: "-1px" },
   ".cm-placeholder": { color: "var(--muted-foreground)" },
   ".cm-foldPlaceholder": {
     color: "var(--muted-foreground)",
