@@ -85,6 +85,12 @@
     "allTools": "All tools",
     "home": "Home page"
   },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "This page stopped working. Reload it to try again. If it happens again, please report it, without private data.",
+    "reload": "Reload page",
+    "reportBug": "Report bug"
+  },
   "toolLists": {
     "favorites": "Favorites",
     "recent": "Recently used",
