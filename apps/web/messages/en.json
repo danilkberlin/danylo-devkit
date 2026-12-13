@@ -115,6 +115,7 @@
   },
   "files": {
     "drop": "Drop a file here ({extensions})",
+    "dropAny": "Drop a file here",
     "oneAtATime": "Drop one file at a time",
     "type": "“{filename}” is not a supported file.",
     "typeHint": "Supported: {extensions}",
