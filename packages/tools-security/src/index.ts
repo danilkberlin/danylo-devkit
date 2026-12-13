@@ -1,4 +1,7 @@
 export { fromBase64Url, toBase64Url } from "./encoding/base64url";
+export { HASH_ALGORITHMS, type HashAlgorithm, isWeakHash } from "./hash/algorithms";
+export { type Hash, hashBlob, type HashOptions, hashText } from "./hash/hash";
+export { type HmacKey, KEY_ENCODINGS, type KeyEncoding } from "./hash/key";
 export { usesSecret } from "./jwt/algorithms";
 export { type Claim, listClaims } from "./jwt/claims";
 export { decodeJwt, type Jwt, type JwtPart } from "./jwt/decode";
