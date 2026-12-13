@@ -9,7 +9,7 @@ async function openSidebar(page: Page) {
 
 test("moves between pages with the sidebar and the pager", async ({ page }) => {
   await page.goto("/docs");
-  await expect(page).toHaveTitle("Introduction · Danylo DevKit");
+  await expect(page).toHaveTitle("Introduction · Docs · Danylo DevKit");
 
   await (await openSidebar(page)).getByRole("link", { name: "Working with files" }).click();
   await expect(page).toHaveURL(/\/docs\/guides\/files$/);

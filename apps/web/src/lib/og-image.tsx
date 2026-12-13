@@ -4,10 +4,8 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { BRAND_COLORS, LOGO_MARK } from "@/lib/brand";
+import { OG_SIZE } from "@/lib/og-size";
 import { siteConfig } from "@/site.config";
-
-/** The size that social networks and messengers expect. */
-export const OG_SIZE = { width: 1200, height: 630 } as const;
 
 interface OgImageText {
   title: string;

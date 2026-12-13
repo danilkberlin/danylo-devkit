@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 
 import { mdxComponents } from "@/components/docs/mdx-components";
 import { ToolDocs } from "@/components/tool/tool-docs";
@@ -10,8 +10,9 @@ import { manifestText } from "@/i18n/manifest-text";
 import { getDocPages } from "@/lib/docs";
 import { compileMdx } from "@/lib/docs/compile";
 import { findToolDoc, getSection } from "@/lib/docs/tool-docs";
+import { pageMetadata } from "@/lib/page-metadata";
+import { toolStructuredData, toScriptJson } from "@/lib/structured-data";
 import { getRelated, getTool, getTools } from "@/registry";
-import { siteConfig } from "@/site.config";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -28,7 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = getTool((await params).slug);
   if (!tool) return {};
   const { name, description } = manifestText(await getMessages(), "tools", tool.id, tool);
-  return { title: `${name} · ${siteConfig.name}`, description };
+  return pageMetadata({
+    title: name,
+    description,
+    path: `/tools/${tool.slug}`,
+    image: `/og/tools/${tool.slug}.png`,
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -38,17 +44,28 @@ export default async function Page({ params }: Props) {
   if (!doc) notFound();
   const { Content } = await compileMdx(getSection(doc, "How to use"), doc.file);
 
+  const structuredData = toolStructuredData(tool, {
+    ...manifestText(await getMessages(), "tools", tool.id, tool),
+    catalog: (await getTranslations("catalog"))("title"),
+  });
+
   return (
-    <ToolPage
-      tool={tool}
-      related={getRelated(tool)}
-      documentation={
-        <ToolDocs href={doc.href}>
-          <Content components={mdxComponents} />
-        </ToolDocs>
-      }
-    >
-      <ToolLoader id={tool.id} />
-    </ToolPage>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toScriptJson(structuredData) }}
+      />
+      <ToolPage
+        tool={tool}
+        related={getRelated(tool)}
+        documentation={
+          <ToolDocs href={doc.href}>
+            <Content components={mdxComponents} />
+          </ToolDocs>
+        }
+      >
+        <ToolLoader id={tool.id} />
+      </ToolPage>
+    </>
   );
 }

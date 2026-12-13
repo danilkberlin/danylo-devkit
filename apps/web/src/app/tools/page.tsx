@@ -4,12 +4,12 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Catalog, CatalogView } from "@/components/catalog/catalog";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getTools } from "@/registry";
-import { siteConfig } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("catalog");
-  return { title: `${t("title")} · ${siteConfig.name}`, description: t("description") };
+  return pageMetadata({ title: t("title"), description: t("description"), path: "/tools" });
 }
 
 export default function ToolsPage() {
