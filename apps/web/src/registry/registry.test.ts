@@ -24,6 +24,15 @@ describe("registry helpers", () => {
     expect(registry.getByCategory("devops")).toEqual([]);
   });
 
+  it("lists featured tools by popularity, up to the limit", () => {
+    const a = makeTool("a", { featured: true });
+    const b = makeTool("b", { featured: true, popularity: 2 });
+    const list = createRegistry([a, b, makeTool("c", { popularity: 9 })]);
+
+    expect(list.getFeatured()).toEqual([b, a]);
+    expect(list.getFeatured(1)).toEqual([b]);
+  });
+
   it("puts named related tools first, then the same category, without the tool itself", () => {
     expect(registry.getRelated(formatter)).toEqual([jwt, diff]);
     expect(registry.getRelated(diff)).toEqual([formatter]);
