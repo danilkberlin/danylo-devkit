@@ -21,7 +21,7 @@ interface StatusPanelProps {
   /** Set while a run is going on, see `useTaskRunner`. `progress` is from 0 to 1. */
   running?: { progress: number; onCancel: () => void } | null;
   /** Moves the editor to a problem. Without it, positions are plain text. */
-  onSelectPosition?: (position: Position) => void;
+  onSelectPosition?: (position: Position, problem: ToolError) => void;
 }
 
 /** Outcome of a tool run: problems with their positions, or success and the time it took. */
@@ -92,7 +92,7 @@ export function Problem({
               type="button"
               className="rounded-sm underline underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               onClick={() => {
-                onSelectPosition({ line, column });
+                onSelectPosition({ line, column }, problem);
               }}
             >
               {where}
