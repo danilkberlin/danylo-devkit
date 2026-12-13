@@ -4,13 +4,8 @@ import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 
 import { HASH_VECTORS } from "../../test/hash-vectors";
-import {
-  HASH_ALGORITHMS,
-  hashBlob,
-  hashText,
-  type HmacKey,
-  isWeakHash,
-} from "../index";
+import { toHex } from "../encoding/hex";
+import { HASH_ALGORITHMS, hashBlob, hashText, type HmacKey, isWeakHash } from "../index";
 import { CHUNK_BYTES } from "./hash";
 
 const all = { algorithms: HASH_ALGORITHMS };
