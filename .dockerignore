@@ -25,7 +25,8 @@
 .idea
 .vscode
 docs
-plan
+.local
+.claude
 **/*.log
 **/.DS_Store
 .dockerignore
