@@ -151,6 +151,18 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`JSON to Types has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/json-to-types", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await page.getByRole("button", { name: "Generate", exact: true }).click();
+    await expect(page.getByRole("textbox", { name: "Generated types" })).toContainText("Root");
+
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
   test(`SQL Formatter has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/tools/sql-formatter", { waitUntil: "networkidle" });
