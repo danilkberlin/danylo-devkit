@@ -1,0 +1,123 @@
+---
+title: SQL Formatter
+description: Format or minify SQL for PostgreSQL, MySQL, SQLite and other databases.
+---
+
+## Overview
+
+The [SQL Formatter](/tools/sql-formatter) makes SQL readable, or puts it on as few lines as possible. It knows 20 dialects and tells where something is not closed or not expected.
+
+## What it does
+
+It changes whitespace and, if you ask for it, the case of keywords. Strings, quoted names and comments stay as they are. It understands what is special in each dialect, such as `$$…$$` in PostgreSQL, `#` comments in MySQL and `GO` in SQL Server.
+
+## How to use
+
+1. Paste or type SQL into the input, drop a `.sql` file on it, or press **Upload**.
+2. Choose the dialect of your database, the indentation and the case of keywords.
+3. Press **Format**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac). **Minify** removes line breaks and spaces instead.
+4. **Copy** or **Download** the result.
+
+If there is an error, the input marks its position. Press the line and column below the tool to go there.
+
+## Supported operations
+
+| Operation               | What it does                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------- |
+| Format                  | Starts new lines for clauses, lists and conditions, and indents them              |
+| Minify                  | Removes line breaks and spaces that are not needed                                |
+| Keywords                | Keeps the case, or changes it to upper or lower case, also for data types         |
+| Minify without comments | Also removes comments, except for hints such as `/*+ … */` and MySQL’s `/*! … */` |
+
+Keywords and indentation only matter for **Format**. Names of functions, tables and columns always keep their case.
+
+The dialects are PostgreSQL, MySQL, SQLite, MariaDB, SQL Server (T-SQL), Oracle (PL/SQL), BigQuery, ClickHouse, Db2, Db2 for i, DuckDB, Hive, N1QL (Couchbase), Redshift, SingleStoreDB, Snowflake, Spark, Standard SQL, TiDB and Trino.
+
+The tool remembers the dialect and the other options for your next visit.
+
+## Input examples
+
+A query on one line, as it often appears in logs:
+
+```sql
+select id, name from users where active = true and age > 18 order by name;
+```
+
+A query with a comment, to minify without comments:
+
+```sql
+select id, -- the key
+  count(*)
+from orders
+group by id;
+```
+
+## Output examples
+
+The first example, formatted with 2 spaces and keywords in upper case:
+
+```sql
+SELECT
+  id,
+  name
+FROM
+  users
+WHERE
+  active = TRUE
+  AND age > 18
+ORDER BY
+  name;
+```
+
+The second one, minified without comments:
+
+```sql
+select id,count(*) from orders group by id;
+```
+
+## Error handling
+
+The tool gives the line and column of the error, an explanation and a way to fix it. Common ones for PostgreSQL:
+
+| Input             | Message                                   |
+| ----------------- | ----------------------------------------- |
+| `select (1`       | The bracket is not closed.                |
+| `select 1)`       | “)” closes a bracket that was not opened. |
+| `select 'a`       | The text after ' is not closed.           |
+| `select 1 /* a`   | The comment is not closed.                |
+| `select {{ id }}` | Unexpected “\{\{”.                        |
+
+An error can also mean that another dialect is selected. For example, names in backticks need MySQL or SQLite.
+
+## Limitations
+
+- The tool does not check whether your database accepts the SQL. A misspelled keyword is formatted like a name.
+- The SQL can be at most 1 MB. From 20,000 characters on, the tool works in the background and can be cancelled. 1 MB takes several seconds.
+- `DELIMITER` lines of the MySQL client are not supported. Remove them and end the statements with a semicolon.
+- Templates such as `{{ ref('x') }}` are not SQL and give an error.
+- PostgreSQL joins strings with a line break between them. **Format** puts them on one line, which PostgreSQL does not accept. **Minify** keeps the line break.
+- The colors in the editor are the same for all dialects.
+
+## Privacy & security
+
+The tool runs in your browser and never sends your SQL anywhere. It saves your options in the browser, but not the SQL: it is gone when you close or reload the page.
+
+Turn on **Remember input** below the tool to keep the SQL in this browser for your next visit, up to 1 million characters. Turning it off deletes the saved SQL. Leave it off for private data on a shared computer.
+
+## FAQ
+
+### Which dialect should I choose if mine is not listed?
+
+Take the one your database is based on, for example PostgreSQL for CockroachDB. Otherwise use Standard SQL.
+
+### Does formatting change what my query does?
+
+No, only whitespace and the case of keywords change. The exception is strings that are joined by a line break, see [Limitations](#limitations).
+
+### Can I keep a part as it is?
+
+Yes. Put it between the comments `/* sql-formatter-disable */` and `/* sql-formatter-enable */`.
+
+## Related tools
+
+- [JSON Formatter](/tools/json-formatter) formats, minifies and sorts JSON.
