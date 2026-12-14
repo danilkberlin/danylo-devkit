@@ -1,0 +1,115 @@
+---
+title: Cron Expression Parser
+description: Read, build and check cron expressions for Unix and Quartz, and see when they run next.
+---
+
+## Overview
+
+The [Cron Expression Parser](/tools/cron-parser) explains when a cron expression runs. Cron starts jobs on a schedule, and describes the schedule with a few fields such as `0 9 * * 1-5`. One wrong field is enough, and a job runs every minute or never.
+
+## What it does
+
+It says in English what an expression means, lists the next runs in a time zone of your choice and explains mistakes in each field. You can also build an expression from lists and buttons. The text and the builder always show the same expression.
+
+## How to use
+
+1. Choose the dialect: Unix cron for crontab and most other systems, Quartz for the scheduler for Java.
+2. Type an expression, choose a common schedule, or build one field after the other.
+3. Choose the time zone of the server and check the next runs.
+4. Copy the expression.
+
+Click into a field of the expression to open it in the builder.
+
+## Supported operations
+
+| Field            | Unix cron                | Quartz                                  |
+| ---------------- | ------------------------ | --------------------------------------- |
+| Second           | 0–59, may be left out    | 0–59                                    |
+| Minute           | 0–59                     | 0–59                                    |
+| Hour             | 0–23                     | 0–23                                    |
+| Day of the month | 1–31                     | 1–31, `?`, `L`, `W`                     |
+| Month            | 1–12 or JAN–DEC          | 1–12 or JAN–DEC                         |
+| Day of the week  | 0–7 or SUN–SAT, 0 is SUN | 1–7 or SUN–SAT, 1 is SUN, `?`, `L`, `#` |
+| Year             | –                        | 1970–2099, may be left out              |
+
+Every field can have `*` for all values, lists (`1,15`), ranges (`9-17`) and steps (`*/5`). Unix cron also knows `@hourly`, `@daily`, `@weekly`, `@monthly` and `@yearly`.
+
+Only Quartz has these:
+
+| Character | Example | Meaning                                           |
+| --------- | ------- | ------------------------------------------------- |
+| `?`       | `?`     | Any day, because the other day field decides      |
+| `L`       | `L`     | The last day of the month                         |
+| `L`       | `FRIL`  | The last Friday of the month                      |
+| `W`       | `15W`   | The day from Monday to Friday nearest to the 15th |
+| `#`       | `MON#1` | The first Monday of the month                     |
+
+## Input examples
+
+Unix cron:
+
+```text
+*/15 9-17 * * 1-5
+```
+
+Quartz:
+
+```text
+0 0 18 LW * ?
+```
+
+## Output examples
+
+The expression for Unix cron:
+
+```text
+Every 15 minutes, between 09:00 and 17:59, Monday to Friday
+```
+
+The expression for Quartz:
+
+```text
+At 18:00, on the last weekday (Monday to Friday) of the month
+```
+
+## Error handling
+
+| Input for Unix cron | Message                                 |
+| ------------------- | --------------------------------------- |
+| `61 5 * * *`        | 61 is not a minute.                     |
+| `0 9 * *`           | The expression has 4 fields.            |
+| `0 22-2 * * *`      | The range “22-2” ends before it starts. |
+| `0 0 L * *`         | “L” only works in Quartz.               |
+
+The builder marks every field with a mistake. Choose another option there to replace it.
+
+Some expressions work, but not as expected. The tool warns you when an expression never runs, when a step doesn't fit evenly, and when cron runs on either of two kinds of days.
+
+## Limitations
+
+- The dialect is never guessed, because `1` is Monday in Unix cron and Sunday in Quartz. Changing it keeps your text as it is. Only the common schedules are translated.
+- When the clocks change, the runs follow cronie and Quartz. Other schedulers can behave differently.
+- `@reboot`, the random values (`~`) of cronie and the variable `CRON_TZ` are not supported.
+- The description is in English.
+
+## Privacy & security
+
+Expressions stay in your browser and are never sent. The tool saves the dialect, the time zone and the number of runs. It saves the expression only if you turn on "Remember input".
+
+## FAQ
+
+### Why does my job run on more days than I want?
+
+If both the day of the month and the day of the week are set, Unix cron runs when one of them matches. `0 0 13 * 5` runs on every 13th and on every Friday, not only on Friday the 13th.
+
+### Why does my job run at the wrong hour?
+
+Cron uses the time zone of the server, which is often UTC. Choose that time zone here to see the real times.
+
+### Is `*/7` every 7 minutes?
+
+Not quite. It runs at minute 0, 7, 14 and so on until 56, and then again at 0, after only 4 minutes.
+
+## Related tools
+
+- [Timestamp Converter](/docs/tools/timestamp-converter) converts the time of a run into Unix time and other formats.
