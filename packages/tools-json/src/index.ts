@@ -50,3 +50,4 @@ export {
   TYPESCRIPT_RESERVED_NAMES,
   type TypeScriptOptions,
 } from "./types/typescript";
+export { emitZod, type ZodOptions } from "./types/zod";
