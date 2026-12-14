@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterAll, afterEach } from "vitest";
 
 // Vitest globals are off, so Testing Library can't register its own cleanup.
 afterEach(() => {
@@ -28,4 +28,21 @@ if (typeof window !== "undefined") {
   // CodeMirror measures text: everything is at 0,0.
   Range.prototype.getClientRects = () => document.createElement("div").getClientRects();
   Range.prototype.getBoundingClientRect = () => new DOMRect();
+
+  // Libraries leave timers behind that unmounting doesn't clear: sonner removes a closed toast
+  // 200 ms later. Once jsdom is gone, such a timer fails with "window is not defined", so stop
+  // what is left at the end of each test file.
+  const { setTimeout: startTimer, clearTimeout: stopTimer } = globalThis;
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const trackedSetTimeout = (...args: Parameters<typeof setTimeout>) => {
+    const timer = startTimer(...args);
+    timers.add(timer);
+    return timer;
+  };
+  globalThis.setTimeout = Object.assign(trackedSetTimeout, startTimer);
+  afterAll(() => {
+    timers.forEach((timer) => {
+      stopTimer(timer);
+    });
+  });
 }
