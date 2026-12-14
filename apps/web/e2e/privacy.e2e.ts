@@ -10,7 +10,8 @@ test.skip(({ browserName, isMobile }) => browserName !== "chromium" || isMobile)
 
 for (const tool of tools.filter(({ runsOn }) => runsOn === "client")) {
   test(`${tool.name} keeps the input in the browser`, async ({ page }) => {
-    test.slow();
+    // Every list is tried again behind every tab, which adds up for tools with many of both.
+    test.setTimeout(180_000);
     const findProblems = watchNetwork(page);
     await page.goto(`/tools/${tool.slug}`);
     await useWholeTool(page, page.getByRole("region", { name: tool.name, exact: true }));
