@@ -1,0 +1,317 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`formatSql > formats bigquery 1`] = `
+"SELECT
+  r'\\d',
+  """a "b" c""",
+  ARRAY<INT64>[1, 2],
+  @p
+FROM
+  \`project.data.table\` # note
+WHERE
+  a = 1
+QUALIFY
+  row_number() OVER (
+    PARTITION BY
+      a
+    ORDER BY
+      b
+  ) = 1;"
+`;
+
+exports[`formatSql > formats clickhouse 1`] = `
+"SELECT
+  toDate(a),
+  {id:UInt8}
+FROM
+  t FINAL
+PREWHERE
+  a = 1
+WHERE
+  b = 'x'
+LIMIT
+  1 BY a;"
+`;
+
+exports[`formatSql > formats db2 1`] = `
+"SELECT
+  a,
+  x'00'
+FROM
+  t
+WHERE
+  a = :id
+FETCH first 5 ROWS only
+WITH UR;"
+`;
+
+exports[`formatSql > formats db2i 1`] = `
+"SELECT
+  a
+FROM
+  lib.t /* a /* b */ */
+WHERE
+  a = 1
+FETCH FIRST
+  5 ROWS ONLY;"
+`;
+
+exports[`formatSql > formats duckdb 1`] = `
+"SELECT
+  [1, 2],
+  {'a': 1},
+  $$x$$
+FROM
+  'file.parquet'
+WHERE
+  a = $1;
+
+SELECT
+  * exclude (a)
+FROM
+  t;"
+`;
+
+exports[`formatSql > formats hive 1`] = `
+"SELECT
+  \`a\`,
+  "b",
+  \${hiveconf:x}
+FROM
+  t LATERAL VIEW explode(c) d AS e
+WHERE
+  a = 1
+DISTRIBUTE BY
+  a;"
+`;
+
+exports[`formatSql > formats mariadb 1`] = `
+"SELECT
+  \`a\`,
+  'it\\'s'
+FROM
+  t # note
+WHERE
+  a = 1;
+
+INSERT INTO
+  t (a)
+VALUES
+  (1)
+RETURNING
+  a;"
+`;
+
+exports[`formatSql > formats mysql 1`] = `
+"SELECT
+  \`a b\`,
+  "it\\"s",
+  @total := 1 # note
+FROM
+  t
+WHERE
+  a <=> NULL
+LIMIT
+  5, 10;
+
+INSERT INTO
+  t (a)
+VALUES
+  (b'01')
+ON DUPLICATE KEY UPDATE
+  a = a + 1;"
+`;
+
+exports[`formatSql > formats n1ql 1`] = `
+"SELECT
+  a.b[0],
+  {"c": 1}
+FROM
+  \`travel-sample\`
+USE KEYS ["x"]
+UNNEST
+  c
+WHERE
+  a = $1;"
+`;
+
+exports[`formatSql > formats plsql 1`] = `
+"SELECT
+  q'[it's]',
+  nvl(a, :b)
+FROM
+  dual
+WHERE
+  rownum < 5
+CONNECT BY PRIOR id = parent_id
+/
+
+BEGIN x := 1;
+
+END;
+/"
+`;
+
+exports[`formatSql > formats postgresql 1`] = `
+"SELECT DISTINCT
+  ON (u.id) u.id,
+  u.data ->> 'name' AS name,
+  $1::INT,
+  e'it\\'s',
+  $fn$ a -- b $fn$
+FROM
+  users u
+  LEFT JOIN orders o USING (id)
+WHERE
+  u.tags @> ARRAY['a'] /* outer /* inner */ */
+  AND u.id = ANY ($2) -- why
+ORDER BY
+  u.id;
+
+INSERT INTO
+  t (a, b)
+VALUES
+  (1, 'x;y')
+ON CONFLICT (a) DO UPDATE
+SET
+  b = excluded.b
+RETURNING
+  *;"
+`;
+
+exports[`formatSql > formats redshift 1`] = `
+"SELECT
+  a
+FROM
+  #temp
+WHERE
+  b = 'x'
+LIMIT
+  5;
+
+COPY t
+FROM
+  's3://bucket' IAM_ROLE 'x' CSV;"
+`;
+
+exports[`formatSql > formats singlestoredb 1`] = `
+"SELECT
+  \`a\`,
+  "b"
+FROM
+  t
+WHERE
+  a = 1 # note
+LIMIT
+  5;
+
+CREATE TABLE t (a INT, shard KEY (a));"
+`;
+
+exports[`formatSql > formats snowflake 1`] = `
+"SELECT
+  $1,
+  a:b.c::STRING,
+  $$x$$
+FROM
+  t // note
+WHERE
+  a = 'it\\'s'
+QUALIFY
+  row_number() over (
+    ORDER BY
+      a
+  ) = 1;"
+`;
+
+exports[`formatSql > formats spark 1`] = `
+"SELECT
+  \`a\`,
+  r'\\d',
+  "b"
+FROM
+  t
+LATERAL VIEW EXPLODE (c) d AS e
+WHERE
+  a <=> 1
+CLUSTER BY
+  a;"
+`;
+
+exports[`formatSql > formats sql 1`] = `
+"SELECT
+  a,
+  "b c",
+  count(*)
+FROM
+  t
+  INNER JOIN s ON t.id = s.id
+WHERE
+  a BETWEEN 1 AND 2
+GROUP BY
+  a
+HAVING
+  count(*) > 1;"
+`;
+
+exports[`formatSql > formats sqlite 1`] = `
+"SELECT
+  [first name],
+  "last",
+  \`x\`,
+  ?1,
+  :id
+FROM
+  users
+WHERE
+  name glob 'a*';
+
+INSERT OR REPLACE INTO
+  t (a)
+VALUES
+  (x'00');"
+`;
+
+exports[`formatSql > formats tidb 1`] = `
+"SELECT
+  \`a\`,
+  "b"
+FROM
+  t
+WHERE
+  a = 1 # note
+LIMIT
+  5;"
+`;
+
+exports[`formatSql > formats transactsql 1`] = `
+"SELECT
+  TOP 5 [first name],
+  N'x',
+  @id
+FROM
+  dbo.users
+WITH
+  (nolock)
+WHERE
+  a = 1
+GO
+
+MERGE INTO
+  t using s ON t.id = s.id
+WHEN MATCHED THEN
+UPDATE SET
+  a = 1;"
+`;
+
+exports[`formatSql > formats trino 1`] = `
+"SELECT
+  a,
+  u&'x',
+  cast(b AS ROW(x INT))
+FROM
+  t
+  CROSS JOIN UNNEST (c) AS d (e)
+WHERE
+  a = ?;"
+`;
