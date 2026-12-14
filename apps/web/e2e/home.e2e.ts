@@ -30,15 +30,15 @@ test("keeps what was typed before the page became interactive", async ({ page })
   await expect(search).toHaveValue("beautify");
 });
 
-test("categories lead to the filtered catalog", async ({ page }) => {
+test("categories lead to their pages", async ({ page }) => {
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Categories" })
     .getByRole("link", { name: "JSON" })
     .click();
 
-  await expect(page).toHaveURL("/tools?category=json");
-  await expect(page.getByRole("combobox", { name: "Category" })).toHaveText("JSON");
+  await expect(page).toHaveURL("/categories/json");
+  await expect(page.getByRole("heading", { name: "JSON tools" })).toBeVisible();
 });
 
 for (const width of [360, 768, 1280]) {

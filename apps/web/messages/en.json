@@ -64,6 +64,12 @@
     "clearFilters": "Clear filters",
     "requestTool": "Request a tool"
   },
+  "categories": {
+    "title": "Categories",
+    "description": "All tools of DevKit, grouped by what you work with.",
+    "empty": "No tools here yet",
+    "emptyHint": "Tell us which one you need."
+  },
   "about": {
     "title": "About DevKit",
     "description": "What Danylo DevKit is, how it treats your data and who makes it.",

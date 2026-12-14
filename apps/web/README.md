@@ -44,7 +44,7 @@ Search engines:
 
 - Set `NEXT_PUBLIC_SITE_URL` to the public address, e.g. `https://example.com`, when building for production. Canonical URLs, link previews, `sitemap.xml` and the structured data contain it. Builds without it tell crawlers in `robots.txt` to stay away, so previews are never indexed.
 - Return `pageMetadata()` (`src/lib/page-metadata.ts`) from `generateMetadata` of every public page: title, description, canonical URL and link preview.
-- Tools and docs get into `src/app/sitemap.ts` on their own; add other new pages there. Internal pages need `robots: { index: false }` instead.
+- Tools, categories and docs get into `src/app/sitemap.ts` on their own; add other new pages there. Internal pages need `robots: { index: false }` instead.
 - Tool pages have schema.org data for the application and its breadcrumb (`src/lib/structured-data.ts`). It has no rating, because there are no reviews: never make one up. Check changes with the [Rich Results Test](https://search.google.com/test/rich-results).
 
 Errors:
@@ -71,6 +71,11 @@ Tools:
 - `JsonTreeView` (`src/components/json-tree/`) shows any valid JSON as a tree with search, keyboard navigation and copying.
 - Add the tool's main actions to the command palette with `useCommand`.
 - The catalog at `/tools` lists every registered tool. Its search (`src/registry/search.ts`) covers names, tags, descriptions and `keywords`, so put words people might search for there.
+
+Categories:
+
+- `src/registry/categories.ts` has the name, icon and texts of each category. Every one gets a page at `/categories/<slug>`.
+- A category without tools is marked as empty in `/categories`, stays out of the sitemap and asks not to be indexed. This ends with its first tool.
 
 Documentation (`/docs`):
 

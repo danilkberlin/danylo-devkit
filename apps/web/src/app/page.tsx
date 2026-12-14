@@ -34,7 +34,7 @@ export default function HomePage() {
           <p className="text-lg text-balance text-muted-foreground">{t("subtitle")}</p>
         </div>
       }
-      shortcuts={<CategoryLinks tools={tools} />}
+      shortcuts={<CategoryLinks tools={tools} className="justify-center" />}
     >
       <SavedTools tools={tools} />
       <HomeSection id="featured" title={t("featured")}>

@@ -8,21 +8,23 @@ interface Text {
 }
 
 /**
- * Name and description of a tool or category in the current language. The English text
- * is in the manifest. Translations are optional, in the catalog of the other language:
+ * A tool or category with its texts in the current language. The English texts are in
+ * the manifest. Translations are optional, in the catalog of the other language:
  * `manifests.tools.<id>` or `manifests.categories.<slug>`; English is the fallback.
  */
-export function useManifestText(kind: Kind, id: string, english: Text): Text {
+export function useManifestText<T extends Text>(kind: Kind, id: string, english: T): T {
   return manifestText(useMessages(), kind, id, english);
 }
 
 /** For `generateMetadata`, with the result of `getMessages()`. */
-export function manifestText(messages: object, kind: Kind, id: string, english: Text): Text {
+export function manifestText<T extends Text>(
+  messages: object,
+  kind: Kind,
+  id: string,
+  english: T,
+): T {
   const { manifests } = messages as {
-    manifests?: Partial<Record<Kind, Record<string, Partial<Text>>>>;
+    manifests?: Partial<Record<Kind, Record<string, Partial<T>>>>;
   };
-  return {
-    name: manifests?.[kind]?.[id]?.name ?? english.name,
-    description: manifests?.[kind]?.[id]?.description ?? english.description,
-  };
+  return { ...english, ...manifests?.[kind]?.[id] };
 }
