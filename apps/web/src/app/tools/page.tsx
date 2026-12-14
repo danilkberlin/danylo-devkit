@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Catalog, CatalogView } from "@/components/catalog/catalog";
+import { CategoryLinks } from "@/components/home/category-links";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getTools } from "@/registry";
 
@@ -22,6 +23,7 @@ export default function ToolsPage() {
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-lg text-muted-foreground">{t("description")}</p>
       </header>
+      <CategoryLinks tools={tools} />
       {/* The query is only known in the browser, so the static page lists all tools. */}
       <Suspense fallback={<CatalogView tools={tools} />}>
         <Catalog tools={tools} />

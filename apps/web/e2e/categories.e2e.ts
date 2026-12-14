@@ -41,6 +41,17 @@ test("every category has a static page with its text and tools", async ({ browse
   await page.close();
 });
 
+test("the catalog leads to the categories", async ({ page }) => {
+  await page.goto("/tools");
+  await page
+    .getByRole("navigation", { name: "Categories" })
+    .getByRole("link", { name: "Security" })
+    .click();
+
+  await expect(page).toHaveURL("/categories/security");
+  await expect(page.getByRole("heading", { name: "Security tools" })).toBeVisible();
+});
+
 test("an unknown category is a 404", async ({ page }) => {
   expect((await page.goto("/categories/games"))?.status()).toBe(404);
 });
