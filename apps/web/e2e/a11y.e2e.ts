@@ -134,6 +134,19 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`JSON Diff has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/json-diff", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await page.getByRole("button", { name: "Compare", exact: true }).click();
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(page.getByRole("option", { selected: true })).toBeVisible();
+
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
 test("the skip link moves focus past the navigation", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari's Tab key skips links by default");
   await page.goto("/");
