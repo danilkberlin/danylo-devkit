@@ -48,7 +48,10 @@ export interface TypeModel {
   /** Name for the whole sample. The root object has it, or else no object does. */
   name: string;
   root: ValueType;
-  /** Every object type once, in order of appearance: a type comes before those it contains. */
+  /**
+   * Every object type once, in order of appearance. A type can come before or after one that
+   * it contains, if that one appears in several places.
+   */
   types: ObjectType[];
 }
 
