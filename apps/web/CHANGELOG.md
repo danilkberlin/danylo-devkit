@@ -1,0 +1,9 @@
+# @devkit/web
+
+## 0.1.0
+
+### Minor Changes
+
+- 9746cf0: The first tools: JSON Formatter, JWT Debugger, UUID Generator & Inspector, Hash Generator, Base64 Encoder & Decoder, URL Encoder, Decoder & Parser, and Timestamp Converter. They all run in your browser.
+- 74e2ce0: JSON Diff: compare two JSON documents by structure, go through the changes and ignore what doesn’t matter.
+- fb9d393: SQL Formatter: format or minify SQL for PostgreSQL, MySQL, SQLite and 17 other dialects.
