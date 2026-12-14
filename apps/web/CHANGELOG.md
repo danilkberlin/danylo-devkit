@@ -1,5 +1,11 @@
 # @devkit/web
 
+## 0.2.0
+
+### Minor Changes
+
+- 02717e6: Category pages: every category has its own page with an introduction and its tools, and the Categories link in the header works.
+
 ## 0.1.1
 
 ### Patch Changes
