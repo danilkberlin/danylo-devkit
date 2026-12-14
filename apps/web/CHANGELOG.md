@@ -1,5 +1,11 @@
 # @devkit/web
 
+## 0.1.1
+
+### Patch Changes
+
+- 3fd9599: Base64 and Timestamp Converter: unusual input, such as text with many comments or spaces, no longer freezes the page.
+
 ## 0.1.0
 
 ### Minor Changes
