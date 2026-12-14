@@ -41,7 +41,7 @@ describe("parseUrl", () => {
       const result = parseUrl(url);
       expect(result).toMatchObject({ warnings: [{ code: "no-scheme", severity: "info" }] });
       expect(parse(url)).toMatchObject({ scheme: undefined, params: [{ name: "b", value: "1" }] });
-      expect(parse(url).host).toMatch(/localhost|example\.com/);
+      expect(parse(url).host).toMatch(/^(?:localhost|(?:a\.)?example\.com)$/);
     },
   );
 

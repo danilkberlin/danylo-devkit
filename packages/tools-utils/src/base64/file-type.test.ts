@@ -25,11 +25,22 @@ describe("detectFileType", () => {
   it.each([
     '<svg xmlns="http://www.w3.org/2000/svg"/>',
     '<?xml version="1.0"?>\n<!-- logo -->\n<svg>',
+    "<!-- one --><!-- two -->\n<!DOCTYPE svg>\n<svg>",
   ])("recognizes SVG: %s", (text) => {
     expect(detectFileType(fromText(text))?.mimeType).toBe("image/svg+xml");
   });
 
-  it.each(["", "Hello", "<p><svg></svg></p>", "GIF", "\0\0\0\0"])("returns null for %j", (text) => {
-    expect(detectFileType(fromText(text))).toBeNull();
+  it.each(["", "Hello", "<p><svg></svg></p>", "GIF", "\0\0\0\0", "<!-- <svg>"])(
+    "returns null for %j",
+    (text) => {
+      expect(detectFileType(fromText(text))).toBeNull();
+    },
+  );
+
+  it("is fast on many comments without an SVG", () => {
+    const bytes = fromText("<!--" + "--><!--".repeat(280));
+    const start = performance.now();
+    expect(detectFileType(bytes)).toBeNull();
+    expect(performance.now() - start).toBeLessThan(500);
   });
 });
