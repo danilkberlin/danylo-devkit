@@ -10,6 +10,7 @@ export const loaders: Readonly<Record<string, () => Promise<{ default: Component
   "hash-generator": () => import("@/tools/hash-generator/hash-generator"),
   "json-diff": () => import("@/tools/json-diff/json-diff"),
   "json-formatter": () => import("@/tools/json-formatter/json-formatter"),
+  "json-to-types": () => import("@/tools/json-to-types/json-to-types"),
   "jwt-debugger": () => import("@/tools/jwt-debugger/jwt-debugger"),
   "sql-formatter": () => import("@/tools/sql-formatter/sql-formatter"),
   "timestamp-converter": () => import("@/tools/timestamp-converter/timestamp-converter"),

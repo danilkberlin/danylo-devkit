@@ -1,0 +1,128 @@
+---
+title: JSON to Types
+description: Turn sample JSON into TypeScript types or Zod schemas.
+---
+
+## Overview
+
+[JSON to Types](/tools/json-to-types) reads sample JSON, such as the answer of an API, and writes the types that describe it: as TypeScript, or as schemas for Zod 4.
+
+## What it does
+
+Every object in the JSON gets a type, named after its key: `customer` becomes `Customer`, and the items of `orders` become `Order`.
+
+- Items of an array are merged into one type. A property that some of them lack is optional.
+- `null` and missing are different things: a property with `null` in some places gets `| null`.
+- Objects with the same properties share one type.
+- Two different types that would have the same name get the name of their parent too, such as `BillingAddress` and `ShippingAddress`.
+
+The keys stay exactly as they are in the JSON, because that is how your program receives them.
+
+## How to use
+
+1. Paste or type JSON, drop a `.json` file on the input, or press **Upload**.
+2. Choose the language. **Name** is the name of the type for the whole JSON, `Root` if you leave it empty.
+3. Press **Generate**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac).
+4. **Copy** or **Download** the result.
+
+When you change an option afterwards, the types change at once.
+
+## Supported operations
+
+| Option             | What it does                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| Language           | TypeScript types, or Zod schemas together with their types                              |
+| Declarations       | `interface` or `type` for objects. Only for TypeScript                                  |
+| Export             | Writes `export` before every type and schema                                            |
+| Null means missing | Properties that are either optional or `null` can be both, for APIs that mix the two up |
+
+The tool remembers these options for your next visit, but not the name.
+
+## Input examples
+
+```json
+{
+  "id": 1042,
+  "note": null,
+  "items": [
+    { "sku": "KB-01", "qty": 1 },
+    { "sku": null, "qty": 2, "gift-wrap": true }
+  ]
+}
+```
+
+## Output examples
+
+As TypeScript, with the name `Order`:
+
+```ts
+export interface Order {
+  id: number;
+  note: null;
+  items: Item[];
+}
+
+export interface Item {
+  sku: string | null;
+  qty: number;
+  "gift-wrap"?: boolean;
+}
+```
+
+As Zod schemas:
+
+```ts
+import { z } from "zod";
+
+export const ItemSchema = z.object({
+  sku: z.string().nullable(),
+  qty: z.number(),
+  "gift-wrap": z.boolean().optional(),
+});
+export type Item = z.infer<typeof ItemSchema>;
+
+export const OrderSchema = z.object({
+  id: z.number(),
+  note: z.null(),
+  items: z.array(ItemSchema),
+});
+export type Order = z.infer<typeof OrderSchema>;
+```
+
+## Error handling
+
+If the JSON is not valid, the tool gives the line and column, an explanation and a way to fix it. Press the line and column to go there. The messages are the same as in the [JSON Formatter](/docs/tools/json-formatter).
+
+If an object has the same key twice, the tool warns you and uses the last one, as most parsers do.
+
+## Limitations
+
+- The types only know what the sample shows. If a value is always `null`, its type is `null`; the items of an empty array are `unknown`. Use a sample in which every property has a value somewhere.
+- Text is always a `string`, also when it looks like a date.
+- Objects used as dictionaries, with IDs as keys, get a property for every ID.
+- The JSON can be at most 50 MB and have at most 500,000 values. From 200,000 characters on, the tool works in the background and can be cancelled.
+- Only standard JSON is accepted, without comments.
+
+## Privacy & security
+
+The tool runs in your browser and never sends your JSON anywhere. It saves your options in the browser, but not the JSON: it is gone when you close or reload the page.
+
+Turn on **Remember input** below the tool to keep the JSON in this browser for your next visit, up to 1 million characters. Turning it off deletes the saved JSON. Leave it off for private data on a shared computer.
+
+## FAQ
+
+### Why are whole numbers not `z.int()`?
+
+`z.int()` rejects numbers that are too long to be exact in JavaScript, such as some IDs. And a price of `10` in the sample can be `9.99` the next time.
+
+### Does it work with Zod 3?
+
+The generated schemas are written for Zod 4, and only tested with it.
+
+### Can I use several samples?
+
+Put them in one array: `[sample1, sample2]`. The type of the items fits all of them.
+
+## Related tools
+
+- [JSON Formatter](/tools/json-formatter) formats JSON and finds syntax errors.

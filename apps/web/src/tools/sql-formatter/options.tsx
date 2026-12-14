@@ -4,14 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { dialectName, SQL_DIALECTS } from "@devkit/tools-sql";
 
+import { Choice } from "@/components/tool/choice";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 
 import { INDENTS, KEYWORD_CASES, type Settings } from "./settings";
@@ -67,42 +61,5 @@ export function SqlOptions({ settings, onChange }: SqlOptionsProps) {
         <Label htmlFor="strip-comments">{t("stripComments")}</Label>
       </div>
     </>
-  );
-}
-
-interface ChoiceProps<T extends string | number> {
-  label: string;
-  value: T;
-  options: readonly T[];
-  name: (option: T) => string;
-  onChange: (option: T) => void;
-}
-
-function Choice<T extends string | number>({
-  label,
-  value,
-  options,
-  name,
-  onChange,
-}: ChoiceProps<T>) {
-  return (
-    <Select
-      value={String(value)}
-      onValueChange={(next) => {
-        const option = options.find((candidate) => String(candidate) === next);
-        if (option !== undefined) onChange(option);
-      }}
-    >
-      <SelectTrigger aria-label={label}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {options.map((option) => (
-          <SelectItem key={option} value={String(option)}>
-            {name(option)}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }

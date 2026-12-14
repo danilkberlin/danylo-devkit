@@ -62,6 +62,8 @@ export interface InferOptions {
   propertyNaming?: NamingConvention;
   /** Type names that the target language doesn't allow or already uses. */
   reservedNames?: Iterable<string>;
+  /** Makes properties that are either optional or nullable both. Off by default. */
+  nullAsMissing?: boolean;
 }
 
 export interface SampleProblem extends ToolError {
@@ -76,7 +78,7 @@ export type InferTypesResult =
 /** Infers types that fit all JSON samples. */
 export function inferTypes(
   samples: readonly string[],
-  { rootName = "", propertyNaming, reservedNames = [] }: InferOptions = {},
+  { rootName = "", propertyNaming, reservedNames = [], nullAsMissing = false }: InferOptions = {},
 ): InferTypesResult {
   const root = emptyShape();
   const warnings: SampleProblem[] = [];
@@ -97,7 +99,7 @@ export function inferTypes(
   while (reserved.has(name)) name += "Type";
   return {
     ok: true,
-    value: new ModelBuilder(name, propertyNaming, reserved).build(root),
+    value: new ModelBuilder(name, propertyNaming, reserved, nullAsMissing).build(root),
     warnings,
   };
 }
@@ -126,8 +128,13 @@ interface Shape {
 interface ObjectShape {
   /** How many objects were merged. */
   count: number;
-  /** For each key, its values, and how many of the objects have it. */
-  properties: Map<string, { count: number; shape: Shape }>;
+  properties: Map<string, PropertyShape>;
+}
+
+interface PropertyShape {
+  /** How many of the objects have it. */
+  count: number;
+  shape: Shape;
 }
 
 function emptyShape(): Shape {
@@ -198,6 +205,7 @@ class ModelBuilder {
     private readonly name: string,
     private readonly propertyNaming: NamingConvention | undefined,
     private readonly reservedNames: ReadonlySet<string>,
+    private readonly nullAsMissing: boolean,
   ) {}
 
   build(shape: Shape): TypeModel {
@@ -224,9 +232,9 @@ class ModelBuilder {
   }
 
   private identify(object: ObjectShape): number {
-    const properties = [...object.properties].map(([key, { count, shape }]) => {
-      const optional = count < object.count ? "?" : "";
-      return `${JSON.stringify(key)}${optional}:${this.describe(shape)}`;
+    const properties = [...object.properties].map(([key, property]) => {
+      const { optional, shape } = this.property(object, property);
+      return `${JSON.stringify(key)}${optional ? "?" : ""}:${this.describe(shape)}`;
     });
     // Empty objects have nothing in common that would make them the same thing.
     const content = properties.length ? properties.sort().join() : `empty ${this.ids.size}`;
@@ -234,6 +242,14 @@ class ModelBuilder {
     this.known.set(content, id);
     this.ids.set(object, id);
     return id;
+  }
+
+  private property(object: ObjectShape, { count, shape }: PropertyShape) {
+    const optional = count < object.count;
+    if (this.nullAsMissing && optional !== shape.nullable) {
+      return { optional: true, shape: { ...shape, nullable: true } };
+    }
+    return { optional, shape };
   }
 
   /** `path` has the names from the root to the value; it is empty for the root. */
@@ -267,12 +283,15 @@ class ModelBuilder {
 
     const keys = [...object.properties.keys()];
     const names = this.propertyNaming ? propertyNames(keys, this.propertyNaming) : keys;
-    type.properties = [...object.properties].map(([key, { count, shape }], i) => ({
-      key,
-      name: names[i] ?? key,
-      optional: count < object.count,
-      type: this.value(shape, [...parents, convertCase(key, "pascal") || "Type"]),
-    }));
+    type.properties = [...object.properties].map(([key, property], i) => {
+      const { optional, shape } = this.property(object, property);
+      return {
+        key,
+        name: names[i] ?? key,
+        optional,
+        type: this.value(shape, [...parents, convertCase(key, "pascal") || "Type"]),
+      };
+    });
     return type;
   }
 }

@@ -91,6 +91,29 @@ describe("objects", () => {
     );
   });
 
+  it("makes optional and nullable properties both on request, but not others", () => {
+    const list = [
+      { a: 1, b: 1, c: null, d: [null] },
+      { a: null, c: 1, d: [1] },
+    ];
+    const sample = {
+      list,
+      same: [
+        { a: 1, b: null, c: 1, d: [1, null] },
+        { c: null, d: [] },
+      ],
+    };
+    expect(show(infer([sample], { nullAsMissing: true }))).toEqual([
+      "Root",
+      "Root { list: List[], same: Same[] }",
+      "List { a?: integer | null, b?: integer | null, c?: integer | null, d: (integer | null)[] }",
+      "Same { a?: integer | null, b?: null, c?: integer | null, d: (integer | null)[] }",
+    ]);
+    expect(
+      infer([{ a: { x: null }, b: [{ x: null }, {}] }], { nullAsMissing: true }).types,
+    ).toHaveLength(2);
+  });
+
   it("finds optional properties in nested objects", () => {
     expect(show(infer([{ list: [{ a: { x: 1 } }, { a: { x: 1, y: 1 } }, {}] }]))).toEqual([
       "Root",
