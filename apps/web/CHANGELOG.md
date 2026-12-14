@@ -1,5 +1,11 @@
 # @devkit/web
 
+## 0.3.0
+
+### Minor Changes
+
+- 6332b5d: JSON to Types: turn sample JSON into TypeScript types or Zod schemas.
+
 ## 0.2.0
 
 ### Minor Changes
