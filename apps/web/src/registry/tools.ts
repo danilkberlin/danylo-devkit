@@ -2,6 +2,7 @@ import { base64 } from "@/tools/base64/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonDiff } from "@/tools/json-diff/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
+import { jsonToTypes } from "@/tools/json-to-types/manifest";
 import { jwtDebugger } from "@/tools/jwt-debugger/manifest";
 import { sqlFormatter } from "@/tools/sql-formatter/manifest";
 import { timestampConverter } from "@/tools/timestamp-converter/manifest";
@@ -14,6 +15,7 @@ import type { ToolManifest } from "./manifest";
 export const tools: readonly ToolManifest[] = [
   jsonFormatter,
   jsonDiff,
+  jsonToTypes,
   sqlFormatter,
   jwtDebugger,
   uuidGenerator,
