@@ -93,6 +93,17 @@ describe("RFC 2822", () => {
     expect(read(text)).toEqual({ time, format: "rfc2822", notes: [] });
   });
 
+  it("reads a comment without a zone", () => {
+    expect(read("13 Dec 2026 15:04 (local)").format).toBe("rfc2822");
+  });
+
+  it("is fast on a long run of spaces", () => {
+    const text = `13 Dec 2026 10:00${" ".repeat(100_000)}!`;
+    const start = performance.now();
+    expect(parseTime(text, berlin).ok).toBe(false);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it("notices a wrong weekday and a missing zone", () => {
     expect(read("Mon, 13 Dec 2026 15:04:05 GMT").notes).toEqual(["wrong-weekday"]);
     expect(read("13 Dec 2026 15:04:05")).toMatchObject({
