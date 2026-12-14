@@ -1,4 +1,4 @@
-import { decode, isContainer, type JsonTree, keyOf, valueText } from "../tree/tree";
+import { childNodes, decode, isContainer, type JsonTree, keyOf, valueText } from "../tree/tree";
 import { ignoredNodes, type Step } from "./ignore";
 
 /** One side of a comparison. */
@@ -63,13 +63,13 @@ export class DocumentReader {
 
 /** The items of an array, without ignored ones. */
 export function items({ tree, ignored }: Document, node: number): number[] {
-  return children(tree, node).filter((child) => ignored[child] !== 1);
+  return childNodes(tree, node).filter((child) => ignored[child] !== 1);
 }
 
 /** The properties of an object, without ignored ones. The last of duplicate keys counts. */
 export function properties({ tree, ignored }: Document, node: number): Map<string, number> {
   const nodes = new Map<string, number>();
-  for (const child of children(tree, node))
+  for (const child of childNodes(tree, node))
     if (ignored[child] !== 1) nodes.set(keyOf(tree, child) ?? "", child);
   return nodes;
 }
@@ -77,15 +77,8 @@ export function properties({ tree, ignored }: Document, node: number): Map<strin
 /** The id of an item's property that tells it apart from other items; `null` without one. */
 export function identity({ tree, ids }: Document, node: number, key: string): number | null {
   if (tree.types[node] !== "object") return null;
-  const child = children(tree, node).findLast((child) => keyOf(tree, child) === key);
+  const child = childNodes(tree, node).findLast((child) => keyOf(tree, child) === key);
   return child === undefined || isContainer(tree, child) ? null : (ids[child] ?? null);
-}
-
-function children(tree: JsonTree, node: number): number[] {
-  const nodes: number[] = [];
-  const end = tree.nexts[node] ?? 0;
-  for (let child = node + 1; child < end; child = tree.nexts[child] ?? end) nodes.push(child);
-  return nodes;
 }
 
 /**

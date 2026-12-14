@@ -32,3 +32,16 @@ export {
   valueText,
   visibleNodes,
 } from "./tree/tree";
+export {
+  type InferOptions,
+  inferTypes,
+  type InferTypesResult,
+  type ObjectType,
+  type PrimitiveKind,
+  type Property,
+  type SampleProblem,
+  type TypeModel,
+  type TypeVariant,
+  type ValueType,
+} from "./types/infer";
+export { convertCase, type NamingConvention } from "./types/names";

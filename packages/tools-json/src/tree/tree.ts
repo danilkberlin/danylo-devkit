@@ -121,6 +121,14 @@ export function isContainer(tree: JsonTree, node: number): boolean {
   return tree.types[node] === "object" || tree.types[node] === "array";
 }
 
+/** The direct children of a node, in document order. */
+export function childNodes(tree: JsonTree, node: number): number[] {
+  const nodes: number[] = [];
+  const end = tree.nexts[node] ?? 0;
+  for (let child = node + 1; child < end; child = tree.nexts[child] ?? end) nodes.push(child);
+  return nodes;
+}
+
 /** The JSON text of a node, as it is in the document. */
 export function valueText(tree: JsonTree, node: number): string {
   return tree.text.slice(tree.starts[node], tree.ends[node]);
