@@ -2,6 +2,40 @@
 
 Privacy-first developer tools that run in your browser.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.svg" />
+  <img src="docs/screenshots/home-light.svg" alt="Home page of Danylo DevKit with the tool search and the featured tools" width="100%" />
+</picture>
+
+## Screenshots
+
+### JSON Formatter
+
+Format, minify and sort JSON, with clear explanations of syntax errors.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/json-formatter-dark.svg" />
+  <img src="docs/screenshots/json-formatter-light.svg" alt="JSON Formatter with minified JSON on the left and the formatted result on the right" width="100%" />
+</picture>
+
+### JSON Diff
+
+Compare two JSON documents by structure and go through the changes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/json-diff-dark.svg" />
+  <img src="docs/screenshots/json-diff-light.svg" alt="JSON Diff with two versions of an order and their differences highlighted" width="100%" />
+</picture>
+
+### JWT Debugger
+
+Decode JSON Web Tokens, understand their claims and verify their signature.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/jwt-debugger-dark.svg" />
+  <img src="docs/screenshots/jwt-debugger-light.svg" alt="JWT Debugger with a token on the left and its decoded header on the right" width="100%" />
+</picture>
+
 ## Development
 
 Requirements:
