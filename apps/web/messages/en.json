@@ -263,6 +263,28 @@
     "before": "Before:",
     "after": "After:"
   },
+  "sqlFormatter": {
+    "format": "Format",
+    "minify": "Minify",
+    "formatCommand": "Format SQL",
+    "minifyCommand": "Minify SQL",
+    "dialect": "Dialect",
+    "indent": "Indentation",
+    "indent2": "2 spaces",
+    "indent4": "4 spaces",
+    "indentTab": "Tabs",
+    "keywordCase": "Keywords",
+    "casePreserve": "Keywords as typed",
+    "caseUpper": "KEYWORDS in upper case",
+    "caseLower": "keywords in lower case",
+    "stripComments": "Minify without comments",
+    "input": "Input",
+    "inputLabel": "SQL input",
+    "placeholder": "Paste, type or drop SQL…",
+    "output": "Output",
+    "outputLabel": "SQL output",
+    "idle": "Add SQL, then press Format or Minify"
+  },
   "jsonTree": {
     "search": "Search keys and values",
     "matches": "{count, plural, =0 {No matches} one {# match} other {# matches}}",

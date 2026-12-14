@@ -15,6 +15,11 @@ export const JSON_FILES: AcceptedFiles = {
   mimeTypes: ["application/json"],
 };
 
+export const SQL_FILES: AcceptedFiles = {
+  extensions: [".sql"],
+  mimeTypes: ["application/sql", "application/x-sql", "text/x-sql"],
+};
+
 /** Largest file the tools open. */
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 

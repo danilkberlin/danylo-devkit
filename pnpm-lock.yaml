@@ -221,6 +221,9 @@ importers:
       '@devkit/tools-security':
         specifier: workspace:*
         version: link:../../packages/tools-security
+      '@devkit/tools-sql':
+        specifier: workspace:*
+        version: link:../../packages/tools-sql
       '@devkit/tools-utils':
         specifier: workspace:*
         version: link:../../packages/tools-utils
