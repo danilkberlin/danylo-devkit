@@ -14,6 +14,9 @@ export default mergeConfig(
     test: {
       environment: "jsdom",
       setupFiles: ["./vitest.setup.ts"],
+      // Tests that type into whole tools take seconds when the CPU is busy, e.g. when Turborepo
+      // tests all packages at once. The default of 5 seconds is too short for that.
+      testTimeout: 30_000,
     },
   }),
 );
