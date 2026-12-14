@@ -1,0 +1,4 @@
+{
+  "extends": "@devkit/config-typescript/library.json",
+  "include": ["src", "test", "vitest.config.ts"]
+}
