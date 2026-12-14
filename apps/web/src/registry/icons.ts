@@ -1,6 +1,7 @@
 import {
   BinaryIcon,
   BracesIcon,
+  CalendarClockIcon,
   ClockIcon,
   DatabaseIcon,
   FileCodeIcon,
@@ -24,6 +25,7 @@ import {
 export const icons = {
   binary: BinaryIcon,
   braces: BracesIcon,
+  calendar: CalendarClockIcon,
   clock: ClockIcon,
   code: FileCodeIcon,
   compare: GitCompareIcon,

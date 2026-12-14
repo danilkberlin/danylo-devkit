@@ -1,4 +1,5 @@
 import { base64 } from "@/tools/base64/manifest";
+import { cronParser } from "@/tools/cron-parser/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonDiff } from "@/tools/json-diff/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
@@ -23,4 +24,5 @@ export const tools: readonly ToolManifest[] = [
   base64,
   urlEncoder,
   timestampConverter,
+  cronParser,
 ];
