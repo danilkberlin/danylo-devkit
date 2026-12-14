@@ -37,7 +37,7 @@ minifyJson(text);
 Why this isn't a library: [ADR-012](../../docs/adr/012-own-type-inference.md).
 
 - `model.root` is the type of the whole sample, `model.types` has every object type once. A type is a list of `variants` (more than one is a union), and whether it is `nullable`. Without variants, nothing is known: the samples have only `null` or empty arrays there.
-- All samples, and all items of an array, are merged. A property that some of the objects lack is `optional`, which is independent of `nullable`.
+- All samples, and all items of an array, are merged. A property that some of the objects lack is `optional`, which is independent of `nullable`. With `nullAsMissing`, a property that is one of them is both, for APIs that don't tell them apart.
 - `1` is an `integer`, `1.0` and `1e3` are a `number`. Strings are always a `string`, also when they look like dates or numbers.
 - Objects with the same properties share one type, named after the first of them. Empty objects don't.
 - Types are named after their key, in the singular for items of arrays. Types that would share a name get their parent's name too: `BillingAddress` and `ShippingAddress`. `reservedNames` are never used.
