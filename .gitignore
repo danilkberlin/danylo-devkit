@@ -6,7 +6,12 @@ dist/
 out/
 .next/
 *.tsbuildinfo
+.eslintcache
 next-env.d.ts
+
+# Package manager
+.pnpm-store/
+*.tgz
 
 # Turborepo
 .turbo/
@@ -23,8 +28,18 @@ blob-report/
 .env.*
 !.env.example
 
+# Keys and certificates
+*.pem
+*.key
+*.p12
+
 # Logs
 *.log
+
+# Local notes and personal tool settings
+.local/
+.claude/
+CLAUDE.local.md
 
 # OS / editors
 .DS_Store
@@ -33,3 +48,4 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+*.swp
