@@ -53,4 +53,13 @@ describe("categories", () => {
     expect(categories.map((category) => category.slug)).toEqual(CATEGORY_SLUGS);
     expect(getCategory("json").name).toBe("JSON");
   });
+
+  it("has its own texts for every page", () => {
+    for (const key of ["title", "description", "intro"] as const) {
+      expect(new Set(categories.map((category) => category[key])).size).toBe(categories.length);
+    }
+    for (const { slug, description } of categories) {
+      expect(description.length, slug).toBeLessThanOrEqual(160);
+    }
+  });
 });
