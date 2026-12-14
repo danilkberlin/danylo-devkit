@@ -6,7 +6,7 @@
 
 ## Context
 
-`plan/02-Architecture.md` sketches an `app/[locale]/` folder. In a static export nothing can rewrite URLs, so English would live at `/en/tools/…` instead of `/tools/…`, and `/` would need a redirect. A second, unprefixed copy of the routes fails to build while English is the only locale, because a dynamic segment needs at least one page.
+The original design had an `app/[locale]/` folder. In a static export nothing can rewrite URLs, so English would live at `/en/tools/…` instead of `/tools/…`, and `/` would need a redirect. A second, unprefixed copy of the routes fails to build while English is the only locale, because a dynamic segment needs at least one page.
 
 ## Decision
 
