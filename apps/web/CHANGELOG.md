@@ -1,5 +1,11 @@
 # @devkit/web
 
+## 0.4.0
+
+### Minor Changes
+
+- d3decce: Cron Expression Parser: read, build and check cron expressions for Unix and Quartz, and see the next runs.
+
 ## 0.3.0
 
 ### Minor Changes
