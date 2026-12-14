@@ -1,3 +1,4 @@
+export { describeCron } from "./cron/describe";
 export {
   CRON_DIALECTS,
   CRON_FIELDS,
