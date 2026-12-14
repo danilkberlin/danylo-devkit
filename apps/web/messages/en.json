@@ -269,6 +269,26 @@
     "before": "Before:",
     "after": "After:"
   },
+  "jsonToTypes": {
+    "generate": "Generate",
+    "generateCommand": "Generate types from JSON",
+    "target": "Language",
+    "targetTypescript": "TypeScript",
+    "targetZod": "Zod",
+    "declaration": "Declarations",
+    "declarationInterface": "interface",
+    "declarationType": "type",
+    "exported": "Export",
+    "nullAsMissing": "Null means missing",
+    "rootName": "Name",
+    "rootNamePlaceholder": "Root",
+    "input": "JSON",
+    "inputLabel": "JSON input",
+    "placeholder": "Paste, type or drop JSON…",
+    "output": "Types",
+    "outputLabel": "Generated types",
+    "idle": "Add JSON, then press Generate"
+  },
   "sqlFormatter": {
     "format": "Format",
     "minify": "Minify",
