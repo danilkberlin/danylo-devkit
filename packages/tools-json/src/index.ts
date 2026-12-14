@@ -45,3 +45,9 @@ export {
   type ValueType,
 } from "./types/infer";
 export { convertCase, type NamingConvention } from "./types/names";
+export {
+  emitTypeScript,
+  TYPESCRIPT_RESERVED_NAMES,
+  type TypeScriptOptions,
+} from "./types/typescript";
+export { emitZod, type ZodOptions } from "./types/zod";

@@ -11,7 +11,7 @@ minifyJson(text);
 
 `diffJson(left, right, { arrays: "key", key: "id", ignore: ["updatedAt"] })` lists what was added, removed, changed, moved or got another type, each with its JSONPath and range in both texts. For a value that only one text has, `gap` is the offset where the other one lacks it.
 
-`inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written.
+`inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written. `emitTypeScript(model)` and `emitZod(model)` write it.
 
 - Numbers and strings are copied from the input, never converted: `9007199254740993`, `1.0` and `\u00e9` stay exactly as they were.
 - Errors have a stable `code`, the line and column, an explanation and a fix hint, e.g. `trailing-comma`, `single-quotes`, `unquoted-key`, `comment`, `not-finite`.
@@ -44,3 +44,19 @@ Why this isn't a library: [ADR-012](../../docs/adr/012-own-type-inference.md).
 - Property names are the keys, unless `propertyNaming` is `camel`, `snake` or `pascal`. Emitters have to handle reserved words.
 - Objects used as dictionaries, such as `{"id1": {…}, "id2": {…}}`, and types that contain themselves are not recognized.
 - All samples together can have up to 500,000 values (`MAX_TREE_NODES`).
+
+## Writing types
+
+```ts
+const result = inferTypes(samples, { reservedNames: TYPESCRIPT_RESERVED_NAMES });
+if (result.ok) emitTypeScript(result.value, { declaration: "type", exported: false });
+```
+
+- `emitTypeScript` writes an `interface` for every object, or a `type` with `declaration: "type"`.
+- `emitZod` writes schemas for Zod 4, such as `OrderSchema`, each with its type `Order`.
+- Both have a type for the whole sample, also when it is an array or a primitive, and `exported: false` leaves out `export`.
+- Properties always have the keys of the JSON, because that is what `JSON.parse` returns. `propertyNaming` has no effect here.
+- Optional properties are `a?:` and `.optional()`, nullable ones `| null` and `.nullable()`, and both together `.nullish()`.
+- An `integer` is a `number` in both. `z.int()` would reject long IDs, and whole numbers in a sample can be a coincidence.
+- Objects that were always empty allow any content. Values of which nothing is known are `unknown`.
+- The tests compile the code with the options of `tsc --strict` and parse the samples with the schemas.
