@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
  */
 export const loaders: Readonly<Record<string, () => Promise<{ default: ComponentType }>>> = {
   base64: () => import("@/tools/base64/base64"),
+  "cron-parser": () => import("@/tools/cron-parser/cron-parser"),
   "hash-generator": () => import("@/tools/hash-generator/hash-generator"),
   "json-diff": () => import("@/tools/json-diff/json-diff"),
   "json-formatter": () => import("@/tools/json-formatter/json-formatter"),

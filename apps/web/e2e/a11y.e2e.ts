@@ -138,6 +138,23 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`Cron Expression Parser has no serious axe violations (${colorScheme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/cron-parser", { waitUntil: "networkidle" });
+    const input = page.getByRole("textbox", { name: "Cron expression" });
+    await input.fill("0,30 9-17 * * 1-5");
+    await expect(page.getByRole("button", { name: "30", exact: true })).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+
+    await input.fill("61 9-17 * * 1-5");
+    await expect(page.getByRole("status")).toContainText("61 is not a minute.");
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
   test(`JSON Diff has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/tools/json-diff", { waitUntil: "networkidle" });
