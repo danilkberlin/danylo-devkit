@@ -37,7 +37,14 @@ const OUTPUTS = {
   zod: { filename: "schemas.ts", language: "typescript" },
   python: { filename: "models.py", language: "python" },
   php: { filename: "types.php", language: "php" },
+  java: { filename: "Root.java", language: "java" },
 } as const satisfies Record<Target, { filename: string; language: EditorLanguage }>;
+
+/** A Java file has to have the name of its public type. */
+function filenameFor(target: Target, output: string): string {
+  const name = /^public (?:record|(?:final )?class) ([^\s(]+)/m.exec(output)?.[1];
+  return target === "java" && name ? `${name}.java` : OUTPUTS[target].filename;
+}
 
 const EDITOR_CLASSES =
   "h-72 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-full";
@@ -133,7 +140,7 @@ export default function JsonToTypes() {
   useCommand({ id: "json-to-types.generate", label: t("generateCommand"), run: start });
 
   const output = last?.result.ok ? last.result.value : "";
-  const { filename, language } = OUTPUTS[settings.target];
+  const { language } = OUTPUTS[settings.target];
 
   return (
     <ToolLayout
@@ -154,7 +161,7 @@ export default function JsonToTypes() {
           />
           <UploadButton accept={JSON_FILES} onText={openText} />
           <CopyButton text={output} />
-          <DownloadButton text={output} filename={filename} />
+          <DownloadButton text={output} filename={filenameFor(settings.target, output)} />
           <ResetButton
             disabled={input === "" && !last}
             onReset={() => {

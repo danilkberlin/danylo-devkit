@@ -128,17 +128,33 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # The runner has Python and PHP already.
+      # The runner has Python, PHP and Java already.
       - name: Install Pydantic
         run: |
           python3 -m venv "$RUNNER_TEMP/python"
           "$RUNNER_TEMP/python/bin/pip" install pydantic==2.14.4
           echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
 
+      - name: Download Jackson
+        run: |
+          mkdir "$RUNNER_TEMP/jackson" && cd "$RUNNER_TEMP/jackson"
+          url=https://repo1.maven.org/maven2/com/fasterxml/jackson/core
+          curl -fsSL --retry 3 --remote-name-all \
+            "$url/jackson-annotations/2.21/jackson-annotations-2.21.jar" \
+            "$url/jackson-core/2.21.0/jackson-core-2.21.0.jar" \
+            "$url/jackson-databind/2.21.0/jackson-databind-2.21.0.jar"
+          sha256sum --check <<'EOF'
+          53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b  jackson-annotations-2.21.jar
+          e22604bcd9b24e462d5df102007cb06e1ed811e86f1ce6081ca62f385f2db87b  jackson-core-2.21.0.jar
+          0057817ee40bc71544072dc2a3ba575ef91dce53a2d87489bde91c05f3a22621  jackson-databind-2.21.0.jar
+          EOF
+          echo "JACKSON_CLASSPATH=$RUNNER_TEMP/jackson/*" >> "$GITHUB_ENV"
+
       - name: Compile the code of JSON to Types
         run: |
           python3 --version
           php --version
+          javac -version
           pnpm --filter @devkit/tools-json exec vitest run src/types
         env:
           REQUIRE_COMPILERS: "1"

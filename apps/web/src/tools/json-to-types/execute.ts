@@ -1,11 +1,13 @@
 import { ok, type Result } from "@devkit/core";
 import {
+  emitJava,
   emitPhp,
   emitPython,
   emitTypeScript,
   emitZod,
   type InferOptions,
   inferTypes,
+  JAVA_RESERVED_NAMES,
   PHP_RESERVED_NAMES,
   PYTHON_RESERVED_NAMES,
   type TypeModel,
@@ -39,11 +41,15 @@ function namesFor({ target, pythonNaming, phpNaming }: Settings): InferOptions {
       return { reservedNames: PYTHON_RESERVED_NAMES, propertyNaming: pythonNaming };
     case "php":
       return { reservedNames: PHP_RESERVED_NAMES, propertyNaming: phpNaming, ignoreCase: true };
+    case "java":
+      // On some systems, files of classes can't differ in upper and lower case only.
+      return { reservedNames: JAVA_RESERVED_NAMES, propertyNaming: "camel", ignoreCase: true };
   }
 }
 
-function emit(model: TypeModel, { target, declaration, exported }: Settings): string {
-  switch (target) {
+function emit(model: TypeModel, settings: Settings): string {
+  const { declaration, exported, javaStyle, jackson } = settings;
+  switch (settings.target) {
     case "typescript":
       return emitTypeScript(model, { declaration, exported });
     case "zod":
@@ -52,5 +58,7 @@ function emit(model: TypeModel, { target, declaration, exported }: Settings): st
       return emitPython(model);
     case "php":
       return emitPhp(model);
+    case "java":
+      return emitJava(model, { style: javaStyle, jackson });
   }
 }

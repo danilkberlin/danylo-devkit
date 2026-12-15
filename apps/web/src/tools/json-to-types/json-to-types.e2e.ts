@@ -57,6 +57,18 @@ test("writes Python and PHP", async ({ page }) => {
   expect((await download).suggestedFilename()).toBe("types.php");
 });
 
+test("writes Java in a file with the name of the type", async ({ page }) => {
+  await enter(page, '{"gift-wrap": true}');
+  await page.getByRole("textbox", { name: "Name" }).fill("order");
+  await generate(page);
+  await choose(page, "Language", "Java");
+  await expect(output(page)).toContainText("public record Order(");
+
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download" }).click();
+  expect((await download).suggestedFilename()).toBe("Order.java");
+});
+
 test("applies the options, and remembers them but not the JSON", async ({ page }) => {
   await enter(page, '{"secret": null}');
   await generate(page);
