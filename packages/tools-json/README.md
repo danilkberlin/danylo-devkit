@@ -11,7 +11,7 @@ minifyJson(text);
 
 `diffJson(left, right, { arrays: "key", key: "id", ignore: ["updatedAt"] })` lists what was added, removed, changed, moved or got another type, each with its JSONPath and range in both texts. For a value that only one text has, `gap` is the offset where the other one lacks it.
 
-`inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written. `emitTypeScript(model)`, `emitZod(model)`, `emitPython(model)` and `emitPhp(model)` write it.
+`inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written. `emitTypeScript(model)`, `emitZod(model)`, `emitPython(model)`, `emitPhp(model)` and `emitJava(model, options)` write it.
 
 `generateJsonSchema(samples, { title: "Order" })` writes a JSON Schema (Draft 2020-12) that accepts all samples.
 
@@ -65,7 +65,7 @@ if (result.ok) emitTypeScript(result.value, { declaration: "type", exported: fal
 - Objects that were always empty allow any content. Values of which nothing is known are `unknown`.
 - The tests compile the code with the options of `tsc --strict` and parse the samples with the schemas.
 
-### Python and PHP
+### Python, PHP and Java
 
 ```ts
 const python = { propertyNaming: "snake", reservedNames: PYTHON_RESERVED_NAMES } as const;
@@ -74,13 +74,19 @@ const php = {
   reservedNames: PHP_RESERVED_NAMES,
   ignoreCase: true,
 } as const;
+const java = {
+  propertyNaming: "camel",
+  reservedNames: JAVA_RESERVED_NAMES,
+  ignoreCase: true,
+} as const;
 ```
 
-- Both use the property names of the model, so infer it with one of these options. Names that the language doesn't allow get an underscore.
+- All use the property names of the model, so infer it with one of these options. Names that the language doesn't allow get an underscore.
 - `emitPython` writes models for Pydantic 2 and Python 3.10. A field with another name than the key has it as `alias`. A sample that isn't an object becomes a `RootModel`.
 - `emitPhp` writes `final readonly` classes for PHP 8.3 with constructor promotion. Comments have the types of arrays, and the key where the property has another name. Objects that were always empty are arrays. Class names ignore upper and lower case in PHP, therefore `ignoreCase`.
-- Optional properties have the default value `None` or `null`. In PHP they come last, because the order of parameters matters.
-- The tests run `python3 -m py_compile` and `php -l` on the code and read the samples with Pydantic. They skip what isn't installed. CI sets `REQUIRE_COMPILERS=1`, so that a missing program is an error there.
+- `emitJava` writes one file for Java 17 that has the name of the model, with the other types inside the first. `style` is `record` or `class`. With `jackson`, properties with another name than the key get `@JsonProperty`, otherwise a comment. Primitive types are only for values that are always there.
+- In Python and PHP, optional properties have the default value `None` or `null`. In PHP they come last, because the order of parameters matters.
+- The tests run `python3 -m py_compile`, `php -l` and `javac` on the code, and read the samples with Pydantic and Jackson. `JACKSON_CLASSPATH` says where the jars of Jackson are: annotations, core and databind. They skip what isn't installed. CI sets `REQUIRE_COMPILERS=1`, so that a missing program is an error there.
 
 ## Generating a JSON Schema
 
