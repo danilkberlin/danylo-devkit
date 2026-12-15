@@ -15,7 +15,7 @@ New here? Read the [architecture overview](docs/architecture.md), then [add a to
 - Before pushing, run what CI runs:
 
   ```sh
-  pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm e2e
+  pnpm format:check && pnpm readme --check && pnpm lint && pnpm typecheck && pnpm test && pnpm e2e
   ```
 
   `pnpm format` and `pnpm lint:fix` fix most formatting, import-order and unused-import problems.
@@ -24,7 +24,7 @@ New here? Read the [architecture overview](docs/architecture.md), then [add a to
 
 | Workflow                                             | Runs on                                          | Job (status check)                                     | What it does                                                                                                                              |
 | ---------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test`, `build`                                                    |
+| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `readme --check`, `lint`, `typecheck`, `test`, `build`                                  |
 |                                                      |                                                  | `E2E`                                                  | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)                                                          |
 |                                                      |                                                  | `Benchmarks`                                           | `pnpm bench`: Vitest benchmarks of the tool logic                                                                                         |
 |                                                      |                                                  | `New tool`                                             | Creates a tool with `pnpm new:tool`, once in an existing and once in a new package, then runs the checks and the build                    |
