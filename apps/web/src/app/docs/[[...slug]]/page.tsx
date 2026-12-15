@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { DocsPager, DocsSidebar, TableOfContents } from "@/components/docs/docs-nav";
+import { DocsSearch } from "@/components/docs/docs-search";
 import { mdxComponents } from "@/components/docs/mdx-components";
 import { getDocPages, getDocs } from "@/lib/docs";
 import { compileMdx } from "@/lib/docs/compile";
@@ -46,7 +47,10 @@ export default async function Page({ params }: Props) {
   return (
     <div className="mx-auto grid w-full max-w-7xl flex-1 content-start gap-8 px-4 py-8 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_minmax(0,1fr)_14rem]">
       <DocsSidebar key={page.href} docs={getDocs()} currentHref={page.href} />
-      <div className="flex min-w-0 flex-col gap-10">
+      <DocsSearch
+        key={`search:${page.href}`}
+        aside={headings.length > 0 && <TableOfContents headings={headings} />}
+      >
         {/* The docs are written in English only. */}
         <article lang="en" className="flex flex-col gap-6">
           <header className="flex flex-col gap-2">
@@ -58,8 +62,7 @@ export default async function Page({ params }: Props) {
           </div>
         </article>
         <DocsPager previous={pages[index - 1]} next={pages[index + 1]} />
-      </div>
-      {headings.length > 0 && <TableOfContents headings={headings} />}
+      </DocsSearch>
     </div>
   );
 }
