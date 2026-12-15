@@ -26,7 +26,7 @@ If the package doesn't exist yet, the command creates it, adds it to the site an
 | `apps/web/content/docs/tools/<id>.mdx`         | The documentation. `docs.test.ts` checks its examples |
 | `.changeset/<id>.md`                           | The entry for the changelog                           |
 
-It also adds the tool to `src/registry/tools.ts` and `src/registry/loaders.ts`, its texts to `messages/en.json` and a link to the list of the documentation, all in `apps/web`.
+It also adds the tool to `src/registry/tools.ts` and `src/registry/loaders.ts`, its texts to `messages/en.json` and a link to the list of the documentation, all in `apps/web`, and updates the table of tools in the README.
 
 ## Example: from the first command to a pull request
 
@@ -99,6 +99,7 @@ The second command must find nothing.
 
 ```sh
 pnpm format
+pnpm readme
 pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 pnpm --filter @devkit/web exec playwright test src/tools/text-reverser e2e/privacy --project=chromium
 ```
@@ -112,7 +113,7 @@ Commit the files, also the one in `.changeset/`, with a message like `feat(text-
 ## Checklist for a real tool
 
 1. Write the logic and its tests. Return a `Result` from `@devkit/core`: wrong input is an error with a message and, if possible, a position, never an exception.
-2. Add `keywords`, `related` tools and an icon from `src/registry/icons.ts` to the manifest.
+2. Add `keywords`, `related` tools and an icon from `src/registry/icons.ts` to the manifest. After changing the name, the description or the category, run `pnpm readme`.
 3. Build the UI. `apps/web/src/tools/json-formatter/` is the reference, and the [README of the site](../apps/web/README.md) describes the shared parts: settings, files, shortcuts and workers. Texts belong in `messages/en.json`.
 4. Write the documentation. Every section has to stay, in the same order.
 5. Search for `TODO` in the new files: none may be left. The description is also in the documentation and in the changeset.
