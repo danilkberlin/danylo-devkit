@@ -1,6 +1,6 @@
 import { evaluate } from "@mdx-js/mdx";
 import rehypeShiki, { type RehypeShikiOptions } from "@shikijs/rehype";
-import type { Element, ElementContent, Root } from "hast";
+import type { ElementContent, Root } from "hast";
 import type { MDXContent } from "mdx/types";
 import * as runtime from "react/jsx-runtime";
 import rehypeSlug from "rehype-slug";
@@ -11,6 +11,13 @@ export interface Heading {
   id: string;
   text: string;
   level: 2 | 3;
+}
+
+/** The text of a page from one heading to the next, for the search. */
+export interface DocSection {
+  /** Missing for the text before the first heading. */
+  heading?: Heading;
+  text: string;
 }
 
 const shikiOptions: RehypeShikiOptions = {
@@ -29,19 +36,19 @@ const shikiOptions: RehypeShikiOptions = {
   ],
 };
 
-/** Compiles MDX to a component and collects its headings. Runs only while building. */
+/** Compiles MDX to a component and collects its headings and text. Runs only while building. */
 export async function compileMdx(
   source: string,
   file: string,
-): Promise<{ Content: MDXContent; headings: Heading[] }> {
-  const headings: Heading[] = [];
+): Promise<{ Content: MDXContent; headings: Heading[]; sections: DocSection[] }> {
+  const sections: DocSection[] = [];
   try {
     const { default: Content } = await evaluate(source, {
       ...runtime,
       remarkPlugins: [remarkGfm],
-      rehypePlugins: [rehypeSlug, [collectHeadings, headings], [rehypeShiki, shikiOptions]],
+      rehypePlugins: [rehypeSlug, [collectSections, sections], [rehypeShiki, shikiOptions]],
     });
-    return { Content, headings };
+    return { Content, headings: sections.flatMap(({ heading }) => heading ?? []), sections };
   } catch (error) {
     throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`, {
       cause: error,
@@ -49,26 +56,34 @@ export async function compileMdx(
   }
 }
 
-/** Rehype plugin, after `rehypeSlug`: fills `headings` for the table of contents. */
-function collectHeadings(headings: Heading[]) {
+/** Rehype plugin, after `rehypeSlug`: fills `sections` for the table of contents and the search. */
+function collectSections(sections: DocSection[]) {
   return (tree: Root) => {
+    let section: DocSection = { text: "" };
+    sections.push(section);
     for (const node of tree.children) {
-      if (node.type !== "element") continue;
-      if (node.tagName === "h1") {
-        throw new Error("The page title comes from the frontmatter. Start sections with ##.");
+      if (node.type === "element") {
+        if (node.tagName === "h1") {
+          throw new Error("The page title comes from the frontmatter. Start sections with ##.");
+        }
+        if (node.tagName === "h2" || node.tagName === "h3") {
+          const heading: Heading = {
+            id: String(node.properties.id),
+            text: textOf(node),
+            level: node.tagName === "h2" ? 2 : 3,
+          };
+          section = { heading, text: "" };
+          sections.push(section);
+          continue;
+        }
       }
-      if (node.tagName === "h2" || node.tagName === "h3") {
-        headings.push({
-          id: String(node.properties.id),
-          text: textOf(node),
-          level: node.tagName === "h2" ? 2 : 3,
-        });
-      }
+      section.text += `${textOf(node)} `;
     }
+    for (const entry of sections) entry.text = entry.text.replace(/\s+/g, " ").trim();
   };
 }
 
-function textOf(node: Element | ElementContent): string {
+function textOf(node: Root["children"][number] | ElementContent): string {
   if (node.type === "text") return node.value;
-  return "children" in node ? node.children.map((child) => textOf(child as Element)).join("") : "";
+  return "children" in node ? node.children.map((child) => textOf(child)).join("") : "";
 }

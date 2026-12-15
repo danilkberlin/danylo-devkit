@@ -68,5 +68,6 @@ The input stays in memory. It is saved in `localStorage` only when the user turn
 | Documentation as MDX in the site          | It is next to the tool, and tests compare its examples with the real output |
 | One build per language                    | [ADR-011](adr/011-one-build-per-locale.md)                                  |
 | Own type inference for JSON to Types      | [ADR-012](adr/012-own-type-inference.md)                                    |
+| Search index of the docs in one file      | [ADR-013](adr/013-docs-search-in-one-file.md)                               |
 
 Write down a decision that is hard to reverse or that others will question: copy the structure of an existing file in [`docs/adr/`](adr) and use the next number.

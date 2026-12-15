@@ -42,6 +42,19 @@ test("finds tools, docs and the actions of the open tool", async ({ page }) => {
   await expect(page).toHaveURL("/docs/guides/keyboard-shortcuts");
 });
 
+test("finds sections of the docs", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(palette(page).getByRole("combobox")).toBeFocused();
+  await page.keyboard.type("iconv");
+  await palette(page)
+    .getByRole("group", { name: "In the documentation" })
+    .getByRole("option", { name: "Working with files › Change the encoding" })
+    .click();
+
+  await expect(page).toHaveURL(/\/docs\/guides\/files#change-the-encoding$/);
+});
+
 for (const colorScheme of ["light", "dark"] as const) {
   test(`has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });

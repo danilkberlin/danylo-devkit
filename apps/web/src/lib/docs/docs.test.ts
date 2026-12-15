@@ -90,6 +90,17 @@ describe("compileMdx", () => {
     ]);
   });
 
+  it("collects the text of each section", async () => {
+    const source =
+      'Intro with `code`.\n\n## List\n\n- one\n- two\n\n<Callout type="tip">\n  Note\n</Callout>\n\n```json\n{ "a": 1 }\n```';
+    const { sections } = await compileMdx(source, "a.mdx");
+
+    expect(sections.map(({ heading, text }) => [heading?.id, text])).toEqual([
+      [undefined, "Intro with code."],
+      ["list", 'one two Note { "a": 1 }'],
+    ]);
+  });
+
   it.each([
     ["a second page title", "# Title", /a\.mdx: The page title comes from the frontmatter/],
     ["broken MDX", "<Callout>", /a\.mdx: /],

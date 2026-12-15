@@ -14,6 +14,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { useDocsSearch } from "@/hooks/use-docs-search";
 import { useToolList } from "@/hooks/use-tool-list";
 import { manifestText } from "@/i18n/manifest-text";
 import { getCommands, subscribeToCommands } from "@/lib/commands";
@@ -26,6 +27,9 @@ export interface PalettePage {
   title: string;
   href: string;
 }
+
+/** Sections of the docs to show, so that they don't bury the rest. */
+const MAX_SECTIONS = 5;
 
 interface PaletteDialogProps {
   open: boolean;
@@ -91,6 +95,7 @@ function PaletteContent({ tools, docs, onDone }: PaletteContentProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const commands = useSyncExternalStore(subscribeToCommands, getCommands, getCommands);
+  const searchDocs = useDocsSearch();
   const favoriteIds = useToolList(favorites);
   const recentIds = useToolList(recent);
 
@@ -143,7 +148,24 @@ function PaletteContent({ tools, docs, onDone }: PaletteContentProps) {
       ...pageItems,
       ...commandItems,
     ];
-    items = createSearch(all.map((item) => ({ ...item, item })))(query);
+    const found = createSearch(all.map((item) => ({ ...item, item })))(query);
+    const sections = typeof searchDocs === "function" ? searchDocs(query) : [];
+    items = [
+      ...found,
+      // Last: names are what people look for here most of the time.
+      ...sections
+        .filter(({ href }) => !found.some(({ id }) => id === `page:${href}`))
+        .slice(0, MAX_SECTIONS)
+        .map(({ href, page, heading }): PaletteItem => ({
+          id: `section:${href}`,
+          group: t("palette.inDocs"),
+          name: heading ? `${page} › ${heading}` : page,
+          Icon: FileTextIcon,
+          onSelect: () => {
+            router.push(href);
+          },
+        })),
+    ];
   }
   // Keeps the order of the items: the group with the best match comes first.
   const headings = [...new Set(items.map((item) => item.group))];

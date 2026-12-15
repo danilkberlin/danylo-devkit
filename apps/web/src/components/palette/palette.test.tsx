@@ -36,6 +36,23 @@ beforeEach(() => {
       disconnect = vi.fn();
     },
   );
+  // The index of the docs.
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(() =>
+      Promise.resolve(
+        Response.json([
+          { href: "/docs/guides/files", page: "Working with files", text: "Open files." },
+          {
+            href: "/docs/guides/files#save",
+            page: "Working with files",
+            heading: "Save a result",
+            text: "Download it.",
+          },
+        ]),
+      ),
+    ),
+  );
   mockSystemTheme("light");
   window.localStorage.clear();
   push.mockClear();
@@ -95,6 +112,21 @@ describe("CommandPalette", () => {
     await open();
     await userEvent.keyboard("files{Enter}");
     expect(push).toHaveBeenLastCalledWith("/docs/guides/files");
+  });
+
+  it("finds sections of the docs, and lists pages only once", async () => {
+    render(<CommandPalette tools={tools} docs={docs} />);
+    const palette = await open();
+
+    await userEvent.keyboard("working files");
+    const sections = await palette.findByRole("group", { name: "In the documentation" });
+    expect(palette.getAllByRole("option").map((option) => option.textContent)).toEqual([
+      "Working with files",
+      "Working with files › Save a result",
+    ]);
+
+    await userEvent.click(within(sections).getByRole("option"));
+    expect(push).toHaveBeenLastCalledWith("/docs/guides/files#save");
   });
 
   it("runs actions that tools add, and only while they are there", async () => {

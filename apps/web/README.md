@@ -84,6 +84,7 @@ Documentation (`/docs`):
 - Frontmatter: `title`, `description` (one sentence, at most 160 characters) and optionally `order`, the position among the siblings. Invalid frontmatter, unknown code languages and broken MDX fail the build; `pnpm test` also finds broken links between our pages.
 - Start sections with `##`; the page title comes from the frontmatter. `<Callout type="note | tip | warning">` needs no import.
 - Every tool needs `content/docs/tools/<slug>.mdx` with the 11 sections listed in `src/lib/docs/tool-docs.ts`, in that order. Missing, empty or extra sections fail the build and the tests. "How to use" is also shown on the tool's page, so it has to make sense on its own.
+- The search needs no extra work: the build writes every section to `/docs/search-index.json` (`src/lib/docs/entries.ts`). Why it is one file: [ADR-013](../../docs/adr/013-docs-search-in-one-file.md).
 - MDX is compiled while building (`src/lib/docs/`), so the browser gets plain HTML. Styles are in `src/styles/prose.css`.
 
 Static export rules: no API routes, server actions, middleware or `next/image` optimization. Dynamic routes need `generateStaticParams`.
