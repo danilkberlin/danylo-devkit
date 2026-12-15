@@ -4,7 +4,7 @@ import { createNodeWorker } from "../test/node-worker.ts";
 import type { TestTasks } from "../test/worker.ts";
 import { TaskRunner } from "./runner";
 
-const createWorker = vi.fn(createNodeWorker);
+const createWorker = vi.fn(() => createNodeWorker(new URL("../test/worker.ts", import.meta.url)));
 let runner: TaskRunner<TestTasks>;
 
 beforeEach(() => {

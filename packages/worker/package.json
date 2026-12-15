@@ -6,7 +6,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./expose": "./src/expose.ts"
+    "./expose": "./src/expose.ts",
+    "./test": "./test/node-worker.ts"
   },
   "scripts": {
     "lint": "eslint .",

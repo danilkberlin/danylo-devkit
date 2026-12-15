@@ -19,6 +19,8 @@
     "@devkit/config-eslint": "workspace:*",
     "@devkit/config-typescript": "workspace:*",
     "@devkit/config-vitest": "workspace:*",
+    "@devkit/worker": "workspace:*",
+    "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "5.1.1",
     "eslint": "9.39.5",
     "fast-check": "^4.11.0",
