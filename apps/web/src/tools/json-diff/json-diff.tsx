@@ -304,7 +304,7 @@ interface DocumentPaneProps {
 function DocumentPane({ side, ref, value, onChange, onOpen }: DocumentPaneProps) {
   const t = useTranslations("jsonDiff");
   const label = t(`${side}Label`);
-  const upload = t(`${side}Upload`);
+  const openFile = t(`${side}OpenFile`);
   const open = (text: string) => {
     onOpen(side, text);
   };
@@ -314,7 +314,7 @@ function DocumentPane({ side, ref, value, onChange, onOpen }: DocumentPaneProps)
       <div className="flex items-center justify-between gap-2">
         {/* On small screens, the tab above has the name already. */}
         <h2 className="text-sm font-medium max-md:invisible">{t(side)}</h2>
-        <UploadButton size="sm" aria-label={upload} accept={JSON_FILES} onText={open} />
+        <UploadButton size="sm" aria-label={openFile} accept={JSON_FILES} onText={open} />
       </div>
       <FileDropZone accept={JSON_FILES} onText={open} className="min-h-0 flex-1">
         <Editor

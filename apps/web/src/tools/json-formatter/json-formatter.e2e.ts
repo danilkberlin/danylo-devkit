@@ -82,9 +82,9 @@ test("remembers the JSON only on request, until local data is cleared", async ({
   await expect(input(page)).toHaveText("Paste, type or drop JSON…");
 });
 
-test("uploads a file and downloads the result", async ({ page }) => {
+test("opens a file and downloads the result", async ({ page }) => {
   const chooser = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "Upload" }).click();
+  await page.getByRole("button", { name: "Open file" }).click();
   await (
     await chooser
   ).setFiles({ name: "a.json", mimeType: "application/json", buffer: Buffer.from("[1, 2]") });

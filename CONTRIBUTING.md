@@ -2,6 +2,8 @@
 
 Setup and scripts are in the [README](README.md). By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
+New here? Read the [architecture overview](docs/architecture.md), then [add a tool](docs/adding-a-tool.md). The [coding standards](docs/coding-standards.md) and the [testing guide](docs/testing.md) say what a review looks at. All pages: [docs](docs/README.md).
+
 ## Workflow
 
 - Branch from `main`: `feat/DK-123-short-name`, `fix/DK-123-short-name`, `chore/…`.
@@ -9,27 +11,27 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): subject`, e.g. `feat(json-formatter): add key sorting (DK-100)`. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. A `commit-msg` hook (husky + commitlint, installed by `pnpm install`) rejects other messages.
 - One ticket per pull request. PRs are squash-merged, so the **PR title becomes the commit on `main`** and must follow the same format.
 - Issues use the forms under **New issue** (bug, feature, new tool). Security problems go through [private reporting](SECURITY.md), never public issues.
-- A change that users notice needs a changeset, see [Releases](#releases).
+- A change that users notice needs a changeset, see [Releasing](docs/releasing.md).
 - Before pushing, run what CI runs:
 
   ```sh
-  pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm e2e
+  pnpm format:check && pnpm readme --check && pnpm lint && pnpm typecheck && pnpm test && pnpm e2e
   ```
 
   `pnpm format` and `pnpm lint:fix` fix most formatting, import-order and unused-import problems.
 
 ## Continuous integration
 
-| Workflow                                             | Runs on                                          | Job (status check)                                     | What it does                                                                                                                     |
-| ---------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test`, `build`                                           |
-|                                                      |                                                  | `E2E`                                                  | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)                                                 |
-|                                                      |                                                  | `Benchmarks`                                           | `pnpm bench`: Vitest benchmarks of the tool logic                                                                                |
-|                                                      |                                                  | `New tool`                                             | Creates a tool with `pnpm new:tool`, once in an existing and once in a new package, then runs the checks and the build           |
-| [`commitlint.yml`](.github/workflows/commitlint.yml) | PRs (also when the title is edited)              | `Conventional commits`                                 | commitlint on every commit in the PR and on the PR title                                                                         |
-| [`codeql.yml`](.github/workflows/codeql.yml)         | PRs, push to `main`, weekly                      | `Analyze (javascript-typescript)`, `Analyze (actions)` | CodeQL `security-extended` queries for the code and the workflows. Skipped while the repository is private                       |
-| [`release.yml`](.github/workflows/release.yml)       | Push to `main`                                   | `Release PR or GitHub Release`                         | Keeps the release PR up to date; after it is merged, tags the version and publishes the release notes, see [Releases](#releases) |
-| [`labels.yml`](.github/workflows/labels.yml)         | Push to `main` when `labels.yml` changes, manual | `Sync labels`                                          | Syncs [`.github/labels.yml`](.github/labels.yml) to the repository; dry run on PRs                                               |
+| Workflow                                             | Runs on                                          | Job (status check)                                     | What it does                                                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `readme --check`, `lint`, `typecheck`, `test`, `build`                                  |
+|                                                      |                                                  | `E2E`                                                  | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)                                                          |
+|                                                      |                                                  | `Benchmarks`                                           | `pnpm bench`: Vitest benchmarks of the tool logic                                                                                         |
+|                                                      |                                                  | `New tool`                                             | Creates a tool with `pnpm new:tool`, once in an existing and once in a new package, then runs the checks and the build                    |
+| [`commitlint.yml`](.github/workflows/commitlint.yml) | PRs (also when the title is edited)              | `Conventional commits`                                 | commitlint on every commit in the PR and on the PR title                                                                                  |
+| [`codeql.yml`](.github/workflows/codeql.yml)         | PRs, push to `main`, weekly                      | `Analyze (javascript-typescript)`, `Analyze (actions)` | CodeQL `security-extended` queries for the code and the workflows. Skipped while the repository is private                                |
+| [`release.yml`](.github/workflows/release.yml)       | Push to `main`                                   | `Release PR or GitHub Release`                         | Keeps the release PR up to date; after it is merged, tags the version and publishes the release notes, see [Releasing](docs/releasing.md) |
+| [`labels.yml`](.github/workflows/labels.yml)         | Push to `main` when `labels.yml` changes, manual | `Sync labels`                                          | Syncs [`.github/labels.yml`](.github/labels.yml) to the repository; dry run on PRs                                                        |
 
 - `Benchmarks` uploads its results as the `benchmarks` artifact (kept 90 days). It has no limits to fail on: shared runners are too noisy. Write benchmarks as `*.bench.ts` next to the code and give the package a `bench` script like the one in `packages/tools-json`.
 - The pnpm store is cached by `actions/setup-node`, keyed on `pnpm-lock.yaml`.
@@ -40,16 +42,7 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 
 ## Releases
 
-The site has one version, in `apps/web/package.json`. It is shown in the footer. The packages in `packages/*` are internal and have none.
-
-1. Run `pnpm changeset` in a PR that users will notice. Choose `@devkit/web` and the kind of change, and describe it for users, not for developers. Commit the file it creates in `.changeset/`. Refactorings, tests and CI changes don't need one.
-   - `minor`: a new tool or feature.
-   - `patch`: a fix or a small improvement.
-   - `major`: something people rely on is gone or works differently.
-2. On `main`, [Changesets](https://changesets.dev) collects these files in a PR named "chore: release a new version", with the new version and [`CHANGELOG.md`](apps/web/CHANGELOG.md).
-3. Merging that PR is the release: it creates the tag `@devkit/web@<version>` and a GitHub Release with the changelog.
-
-Maintainers have to turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** once. GitHub doesn't start workflows for PRs that a workflow opened: close and reopen the release PR to run its checks.
+A change that users notice needs a file from `pnpm changeset`. Versions are published by merging a pull request that CI keeps up to date, see [Releasing](docs/releasing.md).
 
 ## Labels
 

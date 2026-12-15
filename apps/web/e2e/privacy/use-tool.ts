@@ -21,7 +21,7 @@ const FIELDS = [
   .join(", ");
 
 /** They would replace the input, or open a dialog of the browser. */
-const OTHER_BUTTONS = /^(Load sample|Reset|Upload|Open file|Use current time)/;
+const OTHER_BUTTONS = /^(Load sample|Reset|Open file|Use current time)/;
 
 /** Longer lists, such as time zones, are only more of the same. */
 const MAX_OPTIONS = 12;

@@ -26,6 +26,5 @@ export const timestampConverter = defineTool({
   status: "beta",
   runsOn: "client",
   addedAt: "2026-12-13",
-  featured: true,
   related: ["jwt-debugger", "uuid-generator"],
 });

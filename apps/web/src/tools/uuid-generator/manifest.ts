@@ -25,5 +25,4 @@ export const uuidGenerator = defineTool({
   status: "beta",
   runsOn: "client",
   addedAt: "2026-12-13",
-  featured: true,
 });

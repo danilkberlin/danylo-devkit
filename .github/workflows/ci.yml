@@ -50,6 +50,9 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      - name: Table of tools in the README
+        run: pnpm readme --check
+
       - name: Lint
         run: pnpm lint
 
@@ -132,7 +135,7 @@ jobs:
           pnpm new:tool "Example & Package" --category utilities --package example
 
       - name: Check them
-        run: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+        run: pnpm format:check && pnpm readme --check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
       - name: Find them in the catalog
         run: |

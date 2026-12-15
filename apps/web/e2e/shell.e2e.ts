@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const VIEWPORTS = [
+  // A laptop screen at 400% zoom.
+  { width: 320, height: 256 },
   { width: 360, height: 800 },
   { width: 768, height: 1024 },
   { width: 1280, height: 800 },

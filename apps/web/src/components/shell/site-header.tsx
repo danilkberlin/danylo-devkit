@@ -20,7 +20,7 @@ export function SiteHeader({ search, localeSwitcher }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 md:gap-6">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 max-[22rem]:gap-1 max-[22rem]:px-3 md:gap-6">
         <Link
           href="/"
           className="flex items-center gap-2 rounded-md font-semibold tracking-tight whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
