@@ -11,6 +11,9 @@ export const TOOLS_COVERAGE_THRESHOLD = 80;
 export const base = defineConfig({
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
+    // Tests with a lot of input take seconds when the CPU is busy, e.g. when Turborepo tests all
+    // packages at once. The default of 5 seconds is too short for that.
+    testTimeout: 30_000,
     // Calls between our modules are a little slower here than in the built site. That is the
     // same in every run, so results stay comparable.
     benchmark: { suppressExportGetterWarnings: true },
