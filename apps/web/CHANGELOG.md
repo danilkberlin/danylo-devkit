@@ -1,5 +1,14 @@
 # @devkit/web
 
+## 0.5.1
+
+### Patch Changes
+
+- aa6c1f7: The documentation's list of tools now also has JSON Diff, JSON to Types and SQL Formatter.
+- fcb6b5e: The home page features a selection of six tools instead of the first ones of the alphabet.
+- c6915ef: The button "Upload" is now called "Open file" in every tool, because the file never leaves your browser.
+- 73100bd: Easier to use with a keyboard and a large zoom: the panes of the tools show when they have the focus, and the header fits a width of 320 pixels.
+
 ## 0.5.0
 
 ### Minor Changes
