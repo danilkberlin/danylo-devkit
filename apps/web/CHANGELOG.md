@@ -1,5 +1,13 @@
 # @devkit/web
 
+## 0.7.0
+
+### Minor Changes
+
+- 1b34f07: JSON to Types: Write Java records or classes, with Jackson annotations if you like.
+- dbb1eba: JSON Schema: Generate a JSON Schema from JSON, or check JSON against one.
+- 971fce1: JSON to Types: Write Pydantic models for Python and readonly classes for PHP.
+
 ## 0.6.0
 
 ### Minor Changes
