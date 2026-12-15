@@ -146,6 +146,15 @@ describe("checkToolDocs", () => {
 });
 
 describe("content/docs", () => {
+  it("lists every tool on the page of the tools", () => {
+    const index = getDocPages().find(({ href }) => href === "/docs/tools")?.body ?? "";
+    const missing = tools.filter(({ name, slug }) => {
+      return !index.includes(`- [${name}](/docs/tools/${slug})`);
+    });
+
+    expect(missing.map(({ name }) => name)).toEqual([]);
+  });
+
   it("has no broken links between our pages", () => {
     const pages = getDocPages();
     const known = new Set([
