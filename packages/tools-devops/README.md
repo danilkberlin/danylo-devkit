@@ -38,3 +38,23 @@ Parsers for cron return one error for the whole expression. The tool needs a pos
 
 - Random values (`~` in cronie) and the time zone variable `CRON_TZ` aren't supported.
 - The search ends 41 years after the last run. That is enough for every date that exists, e.g. February 29 on a Sunday.
+
+## Environment files
+
+```ts
+const left = parseEnv(text); // entries with name, value, quotes, references and line
+const right = parseEnv(otherText);
+if (left.ok && right.ok) {
+  left.value.duplicates; // [{ name: "PORT", lines: [2, 7] }]
+  compareEnv(left.value, right.value); // missing, extra, different or same for every name
+}
+looksSecret("DB_PASSWORD", "x"); // true
+```
+
+- `parseEnv` returns the same values as [dotenv](https://github.com/motdotla/dotenv). The tests compare both on fixtures and on random text.
+- dotenv ignores what it can't read. Here, that is a warning with a position: `ignored-line`, `open-quote`, `cut-by-comment` (`A=pass#word` is only `pass`) and `duplicate`. Messages never contain values.
+- `${NAME}` is not replaced, as in dotenv. The names are in `references`, except for values in single quotes.
+- When a name is set more than once, the last one counts, also in `compareEnv`.
+- `looksSecret` goes by the name and by values such as a URL with a password. It is a guess, so the UI must not show a value only because it returns false.
+
+dotenv itself returns only names and values: no lines, no duplicates and no problems. That is why this package has its own parser and uses dotenv only in tests.
