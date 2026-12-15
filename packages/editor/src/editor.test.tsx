@@ -60,6 +60,27 @@ describe("Editor", () => {
     expect(marked()).toEqual(["7"]);
   });
 
+  it("keeps hidden parts out of the page, but in the value", () => {
+    const hide = (text: string) =>
+      [...text.matchAll(/(?<==).*/g)].map(({ 0: part, index }) => ({
+        from: index,
+        to: index + part.length,
+      }));
+    const onChange = vi.fn();
+    const { view, textbox, update } = setup({ value: "A=secret\nB=", hide, onChange });
+    const lines = () => [...textbox.querySelectorAll(".cm-line")].map((line) => line.textContent);
+
+    expect(lines()).toEqual(["A=••••••", "B="]);
+    view.dispatch({ changes: { from: 11, insert: "new" } });
+    expect(lines()).toEqual(["A=••••••", "B=••••••"]);
+    expect(onChange).toHaveBeenLastCalledWith("A=secret\nB=new");
+
+    update({ value: "A=secret\nB=new", hide: undefined });
+    expect(lines()).toEqual(["A=secret", "B=new"]);
+    update({ value: "C=other", hide });
+    expect(lines()).toEqual(["C=••••••"]);
+  });
+
   it("takes a new value without reporting it as an edit", () => {
     const onChange = vi.fn();
     const { view, update } = setup({ value: "abc", onChange });
