@@ -23,6 +23,7 @@ export {
   splitRegex,
 } from "./regex/run";
 export type { Span } from "./regex/scan";
+export { explainTimeout, REGEX_TIMEOUT_MS } from "./regex/timeout";
 export { type TimeUnit, toIso, toLocalIso, toRfc2822, toUnix } from "./time/format";
 export { detectUnit, type ParsedTime, parseTime, type ParseTimeOptions } from "./time/parse";
 export { fromWallTime, offsetAt, type WallTime, type ZonedMoment } from "./time/zone";
