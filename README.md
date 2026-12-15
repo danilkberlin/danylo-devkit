@@ -7,6 +7,27 @@ Privacy-first developer tools that run in your browser.
   <img src="docs/screenshots/home-light.svg" alt="Home page of Danylo DevKit with the tool search and the featured tools" width="100%" />
 </picture>
 
+## Tools
+
+<!-- tools:start, written by `pnpm readme` -->
+
+| Tool                                                                         | Category  | What it does                                                                               |
+| ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------ |
+| [JSON Diff](apps/web/content/docs/tools/json-diff.mdx)                       | JSON      | Compare two JSON documents by structure and go through the changes.                        |
+| [JSON Formatter](apps/web/content/docs/tools/json-formatter.mdx)             | JSON      | Format, minify and sort JSON, with clear explanations of syntax errors.                    |
+| [JSON to Types](apps/web/content/docs/tools/json-to-types.mdx)               | JSON      | Turn sample JSON into TypeScript types or Zod schemas.                                     |
+| [Hash Generator](apps/web/content/docs/tools/hash-generator.mdx)             | Security  | Calculate MD5, SHA-1, SHA-2, SHA-3 and HMAC of text or files, and compare with a checksum. |
+| [JWT Debugger](apps/web/content/docs/tools/jwt-debugger.mdx)                 | Security  | Decode JSON Web Tokens, understand their claims and verify their signature.                |
+| [UUID Generator & Inspector](apps/web/content/docs/tools/uuid-generator.mdx) | Security  | Generate UUIDs of version 4, 7, 1 and 5, and see what a UUID says about itself.            |
+| [SQL Formatter](apps/web/content/docs/tools/sql-formatter.mdx)               | Database  | Format or minify SQL for PostgreSQL, MySQL, SQLite and 17 other dialects.                  |
+| [Cron Expression Parser](apps/web/content/docs/tools/cron-parser.mdx)        | DevOps    | Read, build and check cron expressions for Unix and Quartz, and see the next runs.         |
+| [Environment Diff](apps/web/content/docs/tools/env-diff.mdx)                 | DevOps    | Compare two .env files and find missing variables, without showing their values.           |
+| [Base64 Encoder & Decoder](apps/web/content/docs/tools/base64.mdx)           | Utilities | Convert text and files to Base64, Base64URL or data URLs and back, with a preview.         |
+| [Timestamp Converter](apps/web/content/docs/tools/timestamp-converter.mdx)   | Utilities | Convert Unix time, ISO 8601 and RFC 2822 dates into each other, in any time zone.          |
+| [URL Encoder, Decoder & Parser](apps/web/content/docs/tools/url-encoder.mdx) | Utilities | Encode and decode URLs, split them into parts and edit their query parameters.             |
+
+<!-- tools:end -->
+
 ## Screenshots
 
 ### JSON Formatter
@@ -62,6 +83,7 @@ pnpm --filter @devkit/web e2e:install   # once: Playwright browsers for e2e test
 | `pnpm new:tool`     | Create a tool, see [Adding a tool](docs/adding-a-tool.md) |
 | `pnpm format`       | Format the repo with Prettier                             |
 | `pnpm format:check` | Check formatting without writing                          |
+| `pnpm readme`       | Update the table of tools above                           |
 
 `make` lists short names for these scripts and for the Docker commands below.
 
