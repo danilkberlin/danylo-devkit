@@ -24,6 +24,5 @@ export const base64 = defineTool({
   status: "beta",
   runsOn: "client",
   addedAt: "2026-12-13",
-  featured: true,
   related: ["jwt-debugger", "hash-generator", "url-encoder"],
 });
