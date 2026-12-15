@@ -225,7 +225,7 @@ function FilePane({ side, ref, input, onChange, onShownChange, onOpen }: FilePan
   const { text, name, shown } = input;
   const Icon = shown ? EyeOffIcon : EyeIcon;
   const label = t(`${side}Label`);
-  const upload = t(`${side}Upload`);
+  const openFile = t(`${side}OpenFile`);
   const toggle = shown ? t("hideValues") : t("showValues");
   const toggleLabel = shown ? t(`${side}Hide`) : t(`${side}Show`);
 
@@ -245,7 +245,7 @@ function FilePane({ side, ref, input, onChange, onShownChange, onOpen }: FilePan
           <Icon data-icon="inline-start" aria-hidden="true" />
           {toggle}
         </Button>
-        <UploadButton size="sm" aria-label={upload} accept={ENV_FILES} onText={onOpen} />
+        <UploadButton size="sm" aria-label={openFile} accept={ENV_FILES} onText={onOpen} />
       </div>
       <FileDropZone accept={ENV_FILES} onText={onOpen} className="min-h-0 flex-1">
         <Editor

@@ -4,9 +4,9 @@ import {
   CopyIcon,
   DownloadIcon,
   FlaskConicalIcon,
+  FolderOpenIcon,
   type LucideIcon,
   RotateCcwIcon,
-  UploadIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ComponentProps, useRef } from "react";
@@ -107,7 +107,7 @@ export function OpenFileButton({
   /** Like the attribute of `<input type="file">`; every file by default. */
   accept?: string;
   onFile: (file: File) => void;
-  /** "Upload" by default. */
+  /** "Open file" by default. */
   label?: string;
 }) {
   const t = useTranslations("actions");
@@ -116,8 +116,8 @@ export function OpenFileButton({
   return (
     <>
       <ActionButton
-        Icon={UploadIcon}
-        label={label ?? t("upload")}
+        Icon={FolderOpenIcon}
+        label={label ?? t("openFile")}
         onClick={() => {
           inputRef.current?.click();
         }}
