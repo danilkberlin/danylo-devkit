@@ -60,6 +60,7 @@ export {
   type ValueType,
 } from "./types/infer";
 export { convertCase, type NamingConvention } from "./types/names";
+export { emitPython, PYTHON_RESERVED_NAMES } from "./types/python";
 export {
   emitTypeScript,
   TYPESCRIPT_RESERVED_NAMES,
