@@ -18,6 +18,12 @@ export interface EnvEntry {
   /** Where the name is, 1-based. */
   line: number;
   column: number;
+  /**
+   * Where the value is, with its quotes and the comment after it: string indexes of the text, in
+   * which every line break counts as one character.
+   */
+  start: number;
+  end: number;
 }
 
 export interface EnvDuplicate {
@@ -179,7 +185,8 @@ export function parseEnv(input: string): Result<EnvFile> {
       continue;
     }
 
-    const { value, quote, end, problem } = readValue(text, index + match[0].length);
+    const valueStart = index + match[0].length;
+    const { value, quote, end, problem } = readValue(text, valueStart);
     entries.push({
       name,
       value,
@@ -187,6 +194,8 @@ export function parseEnv(input: string): Result<EnvFile> {
       exported: match[1] !== undefined,
       references: findReferences(value, quote),
       ...at,
+      start: valueStart,
+      end,
     });
     if (problem) warnings.push({ ...problem, severity: "warning", ...at });
 

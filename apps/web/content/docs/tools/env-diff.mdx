@@ -1,0 +1,122 @@
+---
+title: Environment Diff
+description: Compare two .env files and find missing, extra and different variables without showing their values.
+---
+
+## Overview
+
+[Environment Diff](/tools/env-diff) compares two `.env` files, such as `.env.example` and your own `.env`. It finds the variable that is missing on a server, or that a colleague added last week. The values stay hidden, so you can use it while you share your screen.
+
+## What it does
+
+It reads both files as [dotenv](https://github.com/motdotla/dotenv) does and lists every variable with its state in each file. The first file is the reference:
+
+| Status    | Meaning                                   |
+| --------- | ----------------------------------------- |
+| Missing   | Only the first file sets the variable     |
+| Extra     | Only the second file sets the variable    |
+| Different | Both files set it, but to another value   |
+| Same      | Both files set it to the same value       |
+| In both   | Both files set it, shown for "Names only" |
+
+It also finds variables that are set more than once, lines that dotenv ignores and values that end earlier than you may think. Variables that look like a secret get a label.
+
+## How to use
+
+1. Drop the reference file on the left and the other one on the right, press **Upload**, or paste the text.
+2. Check the table below. Every change of the files updates it.
+3. Press the eye next to a value to show only that one.
+4. Press **Copy report** or **Download** to pass on the differences without any values.
+
+On small screens, the two files are behind tabs.
+
+## Supported operations
+
+| Option           | What it does                                                          |
+| ---------------- | --------------------------------------------------------------------- |
+| Names only       | Compares which variables are set and ignores their values             |
+| Only differences | Leaves out the variables that are the same in both files              |
+| Show values      | Shows the text of one file with its values, until you open a new file |
+| Swap sides       | Makes the second file the reference                                   |
+
+The tool reads quotes (`'`, `"` and `` ` ``), `export`, comments and quoted values with several lines. How a value is written doesn't matter: `PORT=80` and `export PORT="80"` are the same.
+
+## Input examples
+
+The first file:
+
+```dotenv
+APP_ENV=production
+PORT=3000
+API_KEY=
+MAIL_FROM="Shop <hello@example.com>"
+```
+
+The second file:
+
+```dotenv
+APP_ENV=development
+export PORT='3000'
+PORT=3000
+API_KEY=abc123
+DEBUG=true
+```
+
+## Output examples
+
+The table for the two examples:
+
+| Variable    | Status    |
+| ----------- | --------- |
+| `APP_ENV`   | Different |
+| `PORT`      | Same      |
+| `API_KEY`   | Different |
+| `MAIL_FROM` | Missing   |
+| `DEBUG`     | Extra     |
+
+## Error handling
+
+dotenv ignores mistakes without a word. This tool warns you and names the line:
+
+| Line            | Message                                               |
+| --------------- | ----------------------------------------------------- |
+| `DB PASSWORD=x` | This line doesn't set a variable, so it is ignored.   |
+| `NAME="open`    | The quotes around this value don't close at its end.  |
+| `PASS=abc#123`  | The value ends before the “#”: the rest is a comment. |
+
+If a variable is set twice, the last one counts. The table shows the lines of both.
+
+## Limitations
+
+- Each file can be at most 1 million characters long.
+- The table shows at most 1,000 variables. The report has all of them.
+- References such as `${HOST}` are compared as text and not replaced.
+- Docker Compose, shells and other programs read some lines differently from dotenv. For example, many of them start a comment only after a space.
+- The label for secrets is a guess by the name and the value. All values are hidden, with or without it.
+
+## Privacy & security
+
+Both files stay in your browser and are never sent. The tool saves the two switches, but never the files: there is no "Remember input" here, because `.env` files are full of secrets.
+
+Values are not only covered, they are not in the page until you show them. The text that you edit is hidden too, with commented-out variables and lines that can't be read. Names and other comments stay visible. Copying text from the editor copies the real values.
+
+The report has the names of the variables and the files, but no values.
+
+## FAQ
+
+### Why is my file not accepted when I upload it?
+
+Its name has to look like one for environment files: `.env`, `.env.local`, `staging.env` or `env.example`. Files ending in `.env` are often hidden in file dialogs. Drop the file on the tool, or paste its text.
+
+### Why are two values different that look the same?
+
+Show both values. Often it is a space inside quotes, or `\n` in single quotes, which is not a line break there.
+
+### Can I compare more than two files?
+
+Not at once. Keep the reference on the left and replace the second file.
+
+## Related tools
+
+- [JSON Diff](/docs/tools/json-diff) compares configuration in JSON.
+- [Cron Expression Parser](/docs/tools/cron-parser) checks the schedules of your jobs.

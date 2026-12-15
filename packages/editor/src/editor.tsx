@@ -22,6 +22,7 @@ import {
   keymap,
   lineNumbers,
   placeholder as placeholderExtension,
+  WidgetType,
 } from "@codemirror/view";
 import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef } from "react";
 
@@ -49,6 +50,12 @@ export interface EditorDiagnostic {
   to: number;
   severity: Severity;
   message: string;
+}
+
+/** A part of the text as string offsets into the value. */
+export interface EditorRange {
+  from: number;
+  to: number;
 }
 
 /** A part of the text with its own style. */
@@ -90,6 +97,12 @@ export interface EditorProps {
    * be fast. Only the first function counts.
    */
   marks?: (text: string) => readonly EditorMark[];
+  /**
+   * Finds the parts of the text to show as dots, in order and each within one line. They are not
+   * in the page at all, also not for screen readers. It runs after every change, so it must be
+   * fast. Pass the same function each time, and `undefined` to show everything.
+   */
+  hide?: (text: string) => readonly EditorRange[];
   /** Names the editor for screen readers. */
   "aria-label": string;
   className?: string;
@@ -101,6 +114,7 @@ interface Compartments {
   language: Compartment;
   readOnly: Compartment;
   attributes: Compartment;
+  hide: Compartment;
 }
 
 // Read-only editors stay focusable, so their text can be selected, searched and copied.
@@ -127,6 +141,40 @@ function marksExtension(marks: NonNullable<EditorProps["marks"]>): Extension {
     create: find,
     update: (found, { docChanged, state }) => (docChanged ? find(state) : found),
     provide: (field) => EditorView.decorations.from(field),
+  });
+}
+
+/** Always the same number of dots, so that they don't tell how long the text is. */
+class DotsWidget extends WidgetType {
+  override eq() {
+    return true;
+  }
+  override toDOM() {
+    const dots = document.createElement("span");
+    dots.className = "cm-hidden-text";
+    dots.textContent = "••••••";
+    return dots;
+  }
+}
+
+const dots = Decoration.replace({ widget: new DotsWidget() });
+
+function hideExtension(hide: EditorProps["hide"]): Extension {
+  if (!hide) return [];
+  const find = (state: EditorState) =>
+    Decoration.set(
+      hide(state.doc.toString())
+        .filter(({ from, to }) => from < to)
+        .map(({ from, to }) => dots.range(from, to)),
+    );
+  return StateField.define({
+    create: find,
+    update: (found, { docChanged, state }) => (docChanged ? find(state) : found),
+    provide: (field) => [
+      EditorView.decorations.from(field),
+      // The cursor jumps over hidden text, and Backspace deletes it as a whole.
+      EditorView.atomicRanges.of((view) => view.state.field(field)),
+    ],
   });
 }
 
@@ -157,6 +205,7 @@ export function Editor({
   placeholder = "",
   wrap = false,
   marks,
+  hide,
   "aria-label": label,
   className,
   ref,
@@ -204,6 +253,7 @@ export function Editor({
           compartments.language.of(content.language),
           compartments.readOnly.of(content.readOnly),
           compartments.attributes.of(content.attributes),
+          compartments.hide.of(content.hide),
           EditorView.updateListener.of((update) => {
             if (update.docChanged && !update.transactions.some((tr) => tr.isUserEvent("sync"))) {
               emitChange(update.state.doc.toString());
@@ -218,6 +268,7 @@ export function Editor({
       language: new Compartment(),
       readOnly: new Compartment(),
       attributes: new Compartment(),
+      hide: new Compartment(),
     };
     compartmentsRef.current = compartments;
     syncedValueRef.current = value;
@@ -227,6 +278,7 @@ export function Editor({
         language: [],
         readOnly: readOnlyExtension(readOnly),
         attributes: attributesExtension(label, readOnly, placeholder),
+        hide: hideExtension(hide),
       }),
     });
   });
@@ -241,6 +293,13 @@ export function Editor({
     };
   }, []);
 
+  // Before the effect for the value: a new text must never show up without its dots.
+  useEffect(() => {
+    const compartment = compartmentsRef.current?.hide;
+    if (!compartment) return;
+    viewRef.current?.dispatch({ effects: compartment.reconfigure(hideExtension(hide)) });
+  }, [hide]);
+
   useEffect(() => {
     const view = viewRef.current;
     const compartments = compartmentsRef.current;
@@ -253,6 +312,7 @@ export function Editor({
           language: content(compartments.language),
           readOnly: content(compartments.readOnly),
           attributes: content(compartments.attributes),
+          hide: content(compartments.hide),
         }),
       );
       return;

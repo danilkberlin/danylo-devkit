@@ -113,12 +113,18 @@ describe("values", () => {
 
 describe("entries", () => {
   it("know how they were written and where", () => {
-    expect(read("# first\r\n\r\nexport  A='x'\r\n  B=\"1\r\n2\"\r\nC=3").entries).toEqual([
+    expect(read("# first\r\n\r\nexport  A='x'\r\n  B=\"1\r\n2\"\r\nC=3").entries).toMatchObject([
       { name: "A", value: "x", quote: "'", exported: true, references: [], line: 3, column: 9 },
       { name: "B", value: "1\n2", quote: '"', exported: false, references: [], line: 4, column: 3 },
       { name: "C", value: "3", quote: null, exported: false, references: [], line: 6, column: 1 },
     ]);
     expect(read("export\n\n  A=1").entries).toMatchObject([{ line: 3, column: 3 }]);
+  });
+
+  it("know where the value is", () => {
+    const text = "export A = 'x' # one\nB=\"1\n2\"\nC=\nD=4";
+    const values = read(text).entries.map(({ start, end }) => text.slice(start, end));
+    expect(values).toEqual([" 'x' # one", '"1\n2"', "", "4"]);
   });
 
   it.each([
