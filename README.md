@@ -89,7 +89,7 @@ packages/*   Shared packages and tool logic (@devkit/*)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, CI and branch protection.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and CI, and the [documentation for contributors](docs/README.md) for the architecture, testing and releases.
 
 ## License
 
