@@ -64,7 +64,8 @@ Accessibility:
 Tools:
 
 - `src/tools/json-formatter/` is the reference for new tools: manifest, UI, saved settings, unit and e2e tests. The logic is in `packages/tools-json`.
-- Register a tool in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI), and write its documentation, see below.
+- `pnpm new:tool` creates a tool with all its files, see [Adding a tool](../../docs/adding-a-tool.md).
+- Tools are registered in `src/registry/tools.ts` (manifest) and `src/registry/loaders.ts` (UI), and need documentation, see below.
 - On small screens the panes are tabs. Pass `activePane` to `ToolLayout` to open the result after a run and the input on an error.
 - Heavy operations run in a worker: `worker.ts` next to the tool exposes them, `useTaskRunner` runs them with progress, cancel and timeout. See [`@devkit/worker`](../../packages/worker/README.md) and the example at `/dev/worker`.
 - Save settings with `createToolSettings` and `useToolSettings`. Keep the input in `useToolInput`: it is saved only when the user turns on "Remember input", which `ToolLayout` shows. Storage keys start with `dk:`, so that "Clear local data" finds them.
