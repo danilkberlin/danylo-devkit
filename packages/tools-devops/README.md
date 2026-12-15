@@ -57,4 +57,6 @@ looksSecret("DB_PASSWORD", "x"); // true
 - When a name is set more than once, the last one counts, also in `compareEnv`.
 - `looksSecret` goes by the name and by values such as a URL with a password. It is a guess, so the UI must not show a value only because it returns false.
 
+`findHiddenParts` finds what must not be shown while values are masked, as ranges for the editor. Only names and comments stay readable: lines that can't be read and commented-out variables can contain secrets too.
+
 dotenv itself returns only names and values: no lines, no duplicates and no problems. That is why this package has its own parser and uses dotenv only in tests.
