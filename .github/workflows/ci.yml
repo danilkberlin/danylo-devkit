@@ -107,6 +107,38 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  new-tool:
+    name: New tool
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # What the generator creates must pass every check without changes.
+      - name: Create tools
+        run: |
+          pnpm new:tool "Example Tool" --category json
+          pnpm new:tool "Example & Package" --category utilities --package example
+
+      - name: Check them
+        run: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+
+      - name: Find them in the catalog
+        run: |
+          grep --quiet 'href="/tools/example-tool"' apps/web/out/tools.html
+          grep --quiet 'href="/tools/example-package"' apps/web/out/tools.html
+
   bench:
     name: Benchmarks
     runs-on: ubuntu-latest
