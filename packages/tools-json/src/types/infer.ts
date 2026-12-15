@@ -1,17 +1,15 @@
-import type { ToolError } from "@devkit/core";
-
-import { minifyJson } from "../format/format";
-import {
-  buildTree,
-  childNodes,
-  type JsonTree,
-  keyOf,
-  MAX_TREE_NODES,
-  valueText,
-} from "../tree/tree";
 import { convertCase, type NamingConvention, propertyNames, singular, uniqueNames } from "./names";
+import {
+  mergeSamples,
+  type ObjectShape,
+  type PrimitiveKind,
+  primitivesOf,
+  type PropertyShape,
+  type SampleProblem,
+  type Shape,
+} from "./shape";
 
-export type PrimitiveKind = "string" | "integer" | "number" | "boolean";
+export type { PrimitiveKind, SampleProblem };
 
 export type TypeVariant =
   | { kind: PrimitiveKind }
@@ -66,11 +64,6 @@ export interface InferOptions {
   nullAsMissing?: boolean;
 }
 
-export interface SampleProblem extends ToolError {
-  /** Index of the sample with the problem. */
-  sample: number;
-}
-
 /** A `Result` that also tells which sample has a problem. */
 export type InferTypesResult =
   { ok: true; value: TypeModel; warnings: SampleProblem[] } | { ok: false; error: SampleProblem };
@@ -80,115 +73,16 @@ export function inferTypes(
   samples: readonly string[],
   { rootName = "", propertyNaming, reservedNames = [], nullAsMissing = false }: InferOptions = {},
 ): InferTypesResult {
-  const root = emptyShape();
-  const warnings: SampleProblem[] = [];
-  let values = 0;
-  for (const [sample, text] of samples.entries()) {
-    const checked = minifyJson(text);
-    if (!checked.ok) return { ok: false, error: { ...checked.error, sample } };
-    const tree = buildTree(text, MAX_TREE_NODES - values);
-    if (!tree) return tooManyValues(sample);
-    values += tree.types.length;
-    for (const warning of checked.warnings) {
-      warnings.push({ ...warning, hint: "Only the last one is used.", sample });
-    }
-    addNode(root, tree, 0);
-  }
+  const merged = mergeSamples(samples);
+  if (!merged.ok) return merged;
   const reserved = new Set(reservedNames);
   let name = convertCase(rootName, "pascal") || "Root";
   while (reserved.has(name)) name += "Type";
   return {
     ok: true,
-    value: new ModelBuilder(name, propertyNaming, reserved, nullAsMissing).build(root),
-    warnings,
+    value: new ModelBuilder(name, propertyNaming, reserved, nullAsMissing).build(merged.value),
+    warnings: merged.warnings,
   };
-}
-
-function tooManyValues(sample: number): InferTypesResult {
-  return {
-    ok: false,
-    error: {
-      code: "too-many-values",
-      message: `The JSON has more than ${MAX_TREE_NODES.toLocaleString("en")} values.`,
-      hint: "Use a smaller part of it. A few items of each kind are enough.",
-      severity: "error",
-      sample,
-    },
-  };
-}
-
-/** Everything that was seen in one place of the samples. */
-interface Shape {
-  nullable: boolean;
-  primitives: Set<PrimitiveKind>;
-  items: Shape | null;
-  object: ObjectShape | null;
-}
-
-interface ObjectShape {
-  /** How many objects were merged. */
-  count: number;
-  properties: Map<string, PropertyShape>;
-}
-
-interface PropertyShape {
-  /** How many of the objects have it. */
-  count: number;
-  shape: Shape;
-}
-
-function emptyShape(): Shape {
-  return { nullable: false, primitives: new Set(), items: null, object: null };
-}
-
-/** Merges a value into a shape. */
-function addNode(shape: Shape, tree: JsonTree, node: number): void {
-  const type = tree.types[node];
-  switch (type) {
-    case "null":
-      shape.nullable = true;
-      return;
-    case "array":
-      shape.items ??= emptyShape();
-      for (const child of childNodes(tree, node)) addNode(shape.items, tree, child);
-      return;
-    case "object":
-      shape.object ??= { count: 0, properties: new Map() };
-      addObject(shape.object, tree, node);
-      return;
-    case "number":
-      // As it is written: 1.0 is the value of a field with fractions.
-      shape.primitives.add(/^-?\d+$/.test(valueText(tree, node)) ? "integer" : "number");
-      return;
-    case "string":
-    case "boolean":
-      shape.primitives.add(type);
-  }
-}
-
-function addObject(object: ObjectShape, tree: JsonTree, node: number): void {
-  object.count++;
-  const children = new Map<string, number>();
-  // The last of duplicate keys counts.
-  for (const child of childNodes(tree, node)) children.set(keyOf(tree, child) ?? "", child);
-  for (const [key, child] of children) {
-    let property = object.properties.get(key);
-    if (!property) {
-      property = { count: 0, shape: emptyShape() };
-      object.properties.set(key, property);
-    }
-    property.count++;
-    addNode(property.shape, tree, child);
-  }
-}
-
-const PRIMITIVES: readonly PrimitiveKind[] = ["string", "integer", "number", "boolean"];
-
-/** In a fixed order, so that it doesn't depend on the order of the samples. */
-function primitivesOf({ primitives }: Shape): PrimitiveKind[] {
-  return PRIMITIVES.filter(
-    (kind) => primitives.has(kind) && !(kind === "integer" && primitives.has("number")),
-  );
 }
 
 /** Turns shapes into types, with one type for all objects that have the same properties. */

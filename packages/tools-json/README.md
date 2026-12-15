@@ -13,6 +13,8 @@ minifyJson(text);
 
 `inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written. `emitTypeScript(model)` and `emitZod(model)` write it.
 
+`generateJsonSchema(samples, { title: "Order" })` writes a JSON Schema (Draft 2020-12) that accepts all samples.
+
 - Numbers and strings are copied from the input, never converted: `9007199254740993`, `1.0` and `\u00e9` stay exactly as they were.
 - Errors have a stable `code`, the line and column, an explanation and a fix hint, e.g. `trailing-comma`, `single-quotes`, `unquoted-key`, `comment`, `not-finite`.
 - Duplicate keys are kept and reported as warnings (at most 20).
@@ -60,3 +62,14 @@ if (result.ok) emitTypeScript(result.value, { declaration: "type", exported: fal
 - An `integer` is a `number` in both. `z.int()` would reject long IDs, and whole numbers in a sample can be a coincidence.
 - Objects that were always empty allow any content. Values of which nothing is known are `unknown`.
 - The tests compile the code with the options of `tsc --strict` and parse the samples with the schemas.
+
+## Generating a JSON Schema
+
+- The result is an object, so `JSON.stringify(schema, null, 2)` gives the text. Samples are merged as for types, but nested objects stay where they are instead of getting a name.
+- `required` has the properties that every object has. Other properties are allowed, unless `additionalProperties` is `false`. Objects that were always empty allow them in any case.
+- A place with several types gets a list, e.g. `"type": ["string", "null"]`. No `anyOf` is needed, because `properties`, `items` and `format` only apply to their own type.
+- `enums`: strings become an `enum` if there are at least `minSamples` (default 5) of them and at most `maxDistinct` (default 5) different ones, with two or more values that each appear twice on average. Not next to other types, except `null`.
+- `formats`: `date-time`, `email`, `uuid` and `uri`, if every string in a place has it. The checks are stricter than the standards: a `date-time` needs a time zone, and a `uri` needs a host. A format is preferred to an enum.
+- `tuples`: two or more arrays with the same length of 2 to 10 and different types at different positions become `prefixItems`, and can't be longer or shorter. Other arrays have `items`.
+- The tests check the samples against their schema with Ajv. Ajv ignores the key `__proto__` in `properties`, so with `additionalProperties: false` it rejects objects that have it.
+- 100,000 values take about 0.1 s on a developer machine.
