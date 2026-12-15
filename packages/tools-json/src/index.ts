@@ -18,6 +18,13 @@ export {
   minifyJson,
   type MinifyOptions,
 } from "./format/format";
+export {
+  type EnumOptions,
+  generateJsonSchema,
+  type GenerateSchemaResult,
+  type JsonSchema,
+  type JsonSchemaOptions,
+} from "./schema/generate";
 export { jsonPath, jsPath } from "./tree/path";
 export {
   buildTree,
