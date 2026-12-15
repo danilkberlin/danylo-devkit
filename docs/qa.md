@@ -30,13 +30,13 @@ Every tool, with its sample, with wrong input and behind each of its tabs:
 
 ## Findings
 
-| Priority | Finding                                                                                                                                                 | Status                                                                                                 |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| P2       | All tools: the input and result panes can have the keyboard focus, but didn't show it (WCAG 2.4.7)                                                      | Fixed                                                                                                  |
-| P2       | All pages: the header was 4px too wide at 320px, so the page scrolled sideways (WCAG 1.4.10)                                                            | Fixed                                                                                                  |
-| P3       | URL Parser: the heading "Query parameters" skipped a level                                                                                              | Fixed                                                                                                  |
-| P3       | Cron Expression Parser: the highlights seemed to stay behind in WebKit                                                                                  | No bug. The e2e test expected scrolling that WebKit only does when the cursor moves; the test is fixed |
-| P3       | The same button is called "Open file" in Base64 and Hash Generator, but "Upload" in JSON, SQL and Environment Diff, where it sounds like sending a file | Open, see [Launch](launch.md#review-of-the-texts)                                                      |
+| Priority | Finding                                                                                                                                                                          | Status                                                                                                 |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| P2       | All tools: the input and result panes can have the keyboard focus, but didn't show it (WCAG 2.4.7)                                                                               | Fixed                                                                                                  |
+| P2       | All pages: the header was 4px too wide at 320px, so the page scrolled sideways (WCAG 1.4.10)                                                                                     | Fixed                                                                                                  |
+| P3       | URL Parser: the heading "Query parameters" skipped a level                                                                                                                       | Fixed                                                                                                  |
+| P3       | Cron Expression Parser: the highlights seemed to stay behind in WebKit                                                                                                           | No bug. The e2e test expected scrolling that WebKit only does when the cursor moves; the test is fixed |
+| P3       | The same button was called "Open file" in Base64 and Hash Generator, but was "Upload" in the JSON tools, SQL Formatter and Environment Diff, where it sounds like sending a file | Fixed: "Open file" everywhere                                                                          |
 
 No P1 or P2 is open from the automatic checks.
 

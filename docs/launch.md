@@ -114,7 +114,7 @@ First comment: use the points for Hacker News, and say what you plan next.
 | "Everything you need to build better backends." | Open. It promises more than 12 tools can keep, and critical readers will say so. Alternative: "Developer tools that keep your data on your device." |
 | "What you paste stays with you."                | Good: short, and the privacy test proves it                                                                                                         |
 | "Tools run in your browser whenever possible."  | Fine. It stays true when tools with a server arrive, and the badge shows the difference                                                             |
-| Button "Upload"                                 | Open. It suggests that the file is sent, and the documentation has to explain that it isn't. Alternative: "Open file"                               |
+| Button "Open file"                              | Good. It was called "Upload", which sounded like sending the file                                                                                   |
 | "Beta" on every tool                            | Open. Decide which tools are stable for 1.0, after DK-063                                                                                           |
 
 ## Results
