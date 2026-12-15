@@ -19,3 +19,4 @@ export {
   MAX_ENV_LENGTH,
   parseEnv,
 } from "./env/parse";
+export { looksSecret } from "./env/secrets";
