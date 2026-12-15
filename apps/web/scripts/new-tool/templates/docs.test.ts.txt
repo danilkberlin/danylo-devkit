@@ -1,0 +1,21 @@
+import { join } from "node:path";
+
+import { expect, it } from "vitest";
+
+import { convert__Component__ } from "__packageName__";
+
+import { flattenDocs, readDocs } from "@/lib/docs/source";
+import { findToolDoc, getSection } from "@/lib/docs/tool-docs";
+
+const pages = flattenDocs(readDocs(join(process.cwd(), "content/docs")));
+const page = findToolDoc(pages, __idString__);
+if (!page) throw new Error("The tool has no documentation");
+
+const codeBlock = (section: "Input examples" | "Output examples") =>
+  /```\w+\n(.*?)\n```/s.exec(getSection(page, section))?.[1] ?? "";
+
+it("shows the real output for its example", () => {
+  expect(convert__Component__(codeBlock("Input examples"))).toMatchObject({
+    value: codeBlock("Output examples"),
+  });
+});

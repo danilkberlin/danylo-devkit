@@ -1,0 +1,56 @@
+---
+__frontmatter__
+---
+
+## Overview
+
+TODO: say in two or three sentences what [__name__](/tools/__id__) is for.
+
+## What it does
+
+TODO: describe what happens with the input. This example changes text to upper case.
+
+## How to use
+
+1. Type or paste text. The result appears while you type.
+2. Press **Copy**.
+
+## Supported operations
+
+- TODO: list the operations and their options.
+
+## Input examples
+
+```text
+Hello
+```
+
+## Output examples
+
+```text
+HELLO
+```
+
+## Error handling
+
+| Problem                            | Message                                       |
+| ---------------------------------- | --------------------------------------------- |
+| More than 1,000,000 characters     | The text is longer than 1,000,000 characters. |
+
+## Limitations
+
+- The text can have up to 1,000,000 characters.
+
+## Privacy & security
+
+The text stays in your browser and is never sent. It is saved there only when you turn on **Remember input**.
+
+## FAQ
+
+### TODO: what do people ask about it?
+
+TODO: the answer.
+
+## Related tools
+
+- [All tools](/docs/tools)
