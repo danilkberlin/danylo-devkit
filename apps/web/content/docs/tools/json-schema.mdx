@@ -1,0 +1,127 @@
+---
+title: JSON Schema
+description: Generate a JSON Schema from JSON, or check JSON against one.
+---
+
+## Overview
+
+[JSON Schema](/tools/json-schema) describes what JSON has to look like: which properties it has, and which values they allow. The tool writes such a schema from sample JSON, and checks JSON against a schema. It uses Draft 2020-12.
+
+## What it does
+
+- **Generate** reads sample JSON and writes a schema that accepts it. It finds types, required properties, formats such as `email`, texts that repeat, and arrays in which every position has its own type.
+- **Validate** checks JSON against a schema. It lists every rule that the JSON breaks, with the path and the line, and marks the places in the JSON.
+
+## How to use
+
+To generate a schema:
+
+1. Paste or type JSON, drop a `.json` file on the input, or press **Open file**.
+2. Press **Generate**, or `Ctrl` + `Enter` (`Cmd` + `Enter` on a Mac).
+3. **Copy** or **Download** the schema, or press **Use to validate** to check other JSON with it.
+
+To check JSON:
+
+1. Choose **Validate** at the top.
+2. Add the JSON and the schema.
+3. Press **Validate**. Press a problem in the list to go to its place.
+
+Both modes share the JSON, and nothing is lost when you change the mode. **Use to validate** replaces the schema in **Validate**.
+
+## Supported operations
+
+| Option                 | What it does                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| Title                  | The `title` of the schema                                                                        |
+| Formats                | Adds `format` to texts that are all a date with time, an email address, a UUID or a URL          |
+| Fixed-length arrays    | Arrays such as `["Berlin", 1]` get a type for each position, if there are at least two like that |
+| Allow other properties | When it is off, the schema rejects properties that the sample doesn't have                       |
+| Enums                  | Texts that repeat become a list of allowed values                                                |
+| From … texts           | How many texts a place needs before they can become an enum                                      |
+| Up to … values         | How many different values an enum can have                                                       |
+
+The options are for **Generate**. When you change one afterwards, the schema changes at once. The tool remembers them for your next visit, but not the title.
+
+## Input examples
+
+```json
+{ "id": 1042, "email": "ada@example.com", "tags": ["new"] }
+```
+
+## Output examples
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["id", "email", "tags"]
+}
+```
+
+With this schema, **Validate** finds two problems in `{ "id": "1042", "email": "ada@example.com" }`:
+
+| Path   | Problem                                      |
+| ------ | -------------------------------------------- |
+| `$`    | The property “tags” is missing.              |
+| `$.id` | Expected a whole number, but found a string. |
+
+## Error handling
+
+If one of the texts is not valid JSON, the tool gives the line and column, an explanation and a way to fix it. The messages are the same as in the [JSON Formatter](/docs/tools/json-formatter).
+
+A mistake in the schema is not a problem of your JSON, so it is reported separately and starts with “Schema:”. The JSON is checked after you correct it.
+
+| Problem with the schema                                           | What to do                                                         |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Only schemas of Draft 2020-12 are supported.                      | Change `$schema`, and the keywords that are different in it        |
+| The schema “…” was not found.                                     | Check the spelling of the `$ref`, or copy that schema into `$defs` |
+| This is not a valid regular expression.                           | Patterns use the syntax of JavaScript with the flag `u`            |
+| The schema refers to itself without end, or is nested too deeply. | Check each `$ref` that leads back to the schema it is in           |
+
+## Limitations
+
+- A generated schema only knows what the sample shows. Check it before you use it, above all the required properties and the enums.
+- Only Draft 2020-12 is supported. Schemas at other addresses are never loaded.
+- The list shows the first 1,000 problems.
+- Numbers are read as JavaScript does it, so very long ones are rounded before they are checked.
+- Each text can be at most 50 MB and have at most 500,000 values. A check stops after 20 seconds, for example when a `pattern` takes too long.
+
+## Privacy & security
+
+The tool runs in your browser and never sends your JSON or your schema anywhere. It saves your options in the browser, but not the texts: they are gone when you close or reload the page.
+
+Turn on **Remember input** below the tool to keep the JSON and the schema in this browser for your next visit, up to 1 million characters each. Turning it off deletes them. Leave it off for private data on a shared computer.
+
+## FAQ
+
+### Why does the list have several problems for one value?
+
+If a value matches none of the schemas in an `anyOf` or `oneOf`, the tool lists the reason for each of them.
+
+### Can I use several samples?
+
+Put them in one array, `[sample1, sample2]`, and take the schema in `items`. It accepts all of them.
+
+### Why is a format not checked?
+
+The tool warns you about formats that it doesn't know, such as `idn-email`. The rest of the schema is still checked.
+
+## Related tools
+
+- [JSON to Types](/tools/json-to-types) turns JSON into TypeScript types or Zod schemas.
+- [JSON Formatter](/tools/json-formatter) formats JSON and finds syntax errors.

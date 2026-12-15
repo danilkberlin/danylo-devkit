@@ -27,6 +27,7 @@
 | ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------ |
 | [JSON Diff](apps/web/content/docs/tools/json-diff.mdx)                       | JSON      | Compare two JSON documents by structure and go through the changes.                        |
 | [JSON Formatter](apps/web/content/docs/tools/json-formatter.mdx)             | JSON      | Format, minify and sort JSON, with clear explanations of syntax errors.                    |
+| [JSON Schema](apps/web/content/docs/tools/json-schema.mdx)                   | JSON      | Generate a JSON Schema from JSON, or check JSON against one.                               |
 | [JSON to Types](apps/web/content/docs/tools/json-to-types.mdx)               | JSON      | Turn sample JSON into TypeScript types or Zod schemas.                                     |
 | [Hash Generator](apps/web/content/docs/tools/hash-generator.mdx)             | Security  | Calculate MD5, SHA-1, SHA-2, SHA-3 and HMAC of text or files, and compare with a checksum. |
 | [JWT Debugger](apps/web/content/docs/tools/jwt-debugger.mdx)                 | Security  | Decode JSON Web Tokens, understand their claims and verify their signature.                |
