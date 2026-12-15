@@ -1,0 +1,81 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+import { Editor } from "@devkit/editor";
+import { convert__Component__ } from "__packageName__";
+
+import { CopyButton, ResetButton, SampleButton } from "@/components/tool/actions/buttons";
+import { ToolLayout } from "@/components/tool/tool-layout";
+import type { PaneName } from "@/components/workspace/split-pane";
+import { useToolInput } from "@/hooks/use-tool-input";
+import { timed } from "@/lib/timed";
+
+const SAMPLE = "Hello";
+
+const EDITOR_CLASSES =
+  "h-72 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-full";
+
+/** Converts while you type. */
+export default function __Component__() {
+  const t = useTranslations("__camel__");
+  const { input, setInput, remembered, setRemembered } = useToolInput(__idString__);
+  const [pane, setPane] = useState<PaneName>("first");
+
+  const run = input === "" ? null : timed(() => convert__Component__(input));
+  const output = run?.result.ok ? run.result.value : "";
+
+  return (
+    <ToolLayout
+      id=__idString__
+      toolbar={
+        <>
+          <SampleButton
+            onLoad={() => {
+              setInput(SAMPLE);
+              setPane("second");
+            }}
+          />
+          <CopyButton text={output} />
+          <ResetButton
+            disabled={input === ""}
+            onReset={() => {
+              setInput("");
+              setPane("first");
+            }}
+          />
+        </>
+      }
+      input={{
+        label: t("input"),
+        content: (
+          <Editor
+            aria-label={t("inputLabel")}
+            placeholder={t("placeholder")}
+            value={input}
+            onChange={setInput}
+            wrap
+            className={EDITOR_CLASSES}
+          />
+        ),
+      }}
+      result={{
+        label: t("output"),
+        content: (
+          <Editor
+            aria-label={t("outputLabel")}
+            value={output}
+            readOnly
+            wrap
+            className={EDITOR_CLASSES}
+          />
+        ),
+      }}
+      activePane={pane}
+      onActivePaneChange={setPane}
+      rememberInput={{ remembered, setRemembered }}
+      status={{ run, idle: t("idle") }}
+    />
+  );
+}

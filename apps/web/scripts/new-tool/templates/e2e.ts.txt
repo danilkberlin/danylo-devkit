@@ -1,0 +1,24 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/tools/__id__");
+});
+
+test("converts text", async ({ page }) => {
+  await expect(page).toHaveTitle(__titleString__);
+  await page.getByRole("textbox", { name: "Text to convert" }).fill("abc");
+  // On small screens, the input and the result are behind tabs.
+  const tab = page.getByRole("tab", { name: "Output", exact: true });
+  if (await tab.isVisible()) await tab.click();
+  await expect(page.getByRole("textbox", { name: "Converted text" })).toHaveText("ABC");
+});
+
+test("fits a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.getByRole("button", { name: "Load sample" }).click();
+  await expect(page.getByRole("textbox", { name: "Converted text" })).toHaveText("HELLO");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});

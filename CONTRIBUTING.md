@@ -5,6 +5,7 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 ## Workflow
 
 - Branch from `main`: `feat/DK-123-short-name`, `fix/DK-123-short-name`, `chore/…`.
+- To add a tool, start with `pnpm new:tool`, see [Adding a tool](docs/adding-a-tool.md).
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): subject`, e.g. `feat(json-formatter): add key sorting (DK-100)`. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. A `commit-msg` hook (husky + commitlint, installed by `pnpm install`) rejects other messages.
 - One ticket per pull request. PRs are squash-merged, so the **PR title becomes the commit on `main`** and must follow the same format.
 - Issues use the forms under **New issue** (bug, feature, new tool). Security problems go through [private reporting](SECURITY.md), never public issues.
@@ -24,6 +25,7 @@ Setup and scripts are in the [README](README.md). By participating you agree to 
 | [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `lint`, `typecheck`, `test`, `build`                                           |
 |                                                      |                                                  | `E2E`                                                  | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)                                                 |
 |                                                      |                                                  | `Benchmarks`                                           | `pnpm bench`: Vitest benchmarks of the tool logic                                                                                |
+|                                                      |                                                  | `New tool`                                             | Creates a tool with `pnpm new:tool`, once in an existing and once in a new package, then runs the checks and the build           |
 | [`commitlint.yml`](.github/workflows/commitlint.yml) | PRs (also when the title is edited)              | `Conventional commits`                                 | commitlint on every commit in the PR and on the PR title                                                                         |
 | [`codeql.yml`](.github/workflows/codeql.yml)         | PRs, push to `main`, weekly                      | `Analyze (javascript-typescript)`, `Analyze (actions)` | CodeQL `security-extended` queries for the code and the workflows. Skipped while the repository is private                       |
 | [`release.yml`](.github/workflows/release.yml)       | Push to `main`                                   | `Release PR or GitHub Release`                         | Keeps the release PR up to date; after it is merged, tags the version and publishes the release notes, see [Releases](#releases) |

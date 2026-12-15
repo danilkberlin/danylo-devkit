@@ -1,0 +1,28 @@
+import { fireEvent, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, expect, it } from "vitest";
+
+import { render } from "@/test/render";
+
+import __Component__ from "./__id__";
+
+// Both panes are mounted; on small screens one of them is hidden.
+const editor = (name: string) => screen.getByRole("textbox", { name, hidden: true });
+const press = (name: string) => userEvent.click(screen.getByRole("button", { name }));
+
+beforeEach(() => {
+  render(<__Component__ />);
+});
+
+it("converts text while you type", () => {
+  fireEvent.paste(editor("Text to convert"), { clipboardData: { getData: () => "abc" } });
+  expect(editor("Converted text")).toHaveTextContent("ABC");
+});
+
+it("loads a sample and starts again", async () => {
+  await press("Load sample");
+  expect(editor("Converted text")).toHaveTextContent("HELLO");
+  await press("Reset");
+  expect(editor("Converted text")).toHaveTextContent("");
+  expect(screen.getByText("Add text to convert it")).toBeInTheDocument();
+});

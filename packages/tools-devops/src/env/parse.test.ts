@@ -191,6 +191,8 @@ it.each(["A=1\n", "A='\n", "x \n", 'A="\\"', "\n", "export ", "a", "'\n"])(
     const text = part.repeat(Math.floor(MAX_ENV_LENGTH / part.length));
     const start = performance.now();
     expect(parseEnv(text).ok).toBe(true);
-    expect(performance.now() - start).toBeLessThan(5000);
+    // Takes less than a second, but several on a busy CI runner. If the time grew with the square
+    // of the length, it would be minutes.
+    expect(performance.now() - start).toBeLessThan(20_000);
   },
 );

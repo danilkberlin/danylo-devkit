@@ -1,0 +1,14 @@
+import { defineTool } from "@/registry/manifest";
+
+export const __camel__ = defineTool({
+  id: __idString__,
+  slug: __idString__,
+  name: __nameString__,
+  description: __descriptionString__,
+  category: "__category__",
+  tags: ["__category__"],
+  icon: "__icon__",
+  status: "beta",
+  runsOn: "client",
+  addedAt: "__today__",
+});

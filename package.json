@@ -23,6 +23,7 @@
     "test": "turbo run test",
     "bench": "turbo run bench --concurrency=1",
     "e2e": "turbo run e2e",
+    "new:tool": "node apps/web/scripts/new-tool/index.ts",
     "changeset": "changeset",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
