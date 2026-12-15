@@ -9,7 +9,7 @@ import {
 } from "../types/shape";
 import { detectFormat } from "./formats";
 
-const DRAFT = "https://json-schema.org/draft/2020-12/schema";
+export const DRAFT = "https://json-schema.org/draft/2020-12/schema";
 
 type SchemaType = "string" | "integer" | "number" | "boolean" | "array" | "object" | "null";
 
