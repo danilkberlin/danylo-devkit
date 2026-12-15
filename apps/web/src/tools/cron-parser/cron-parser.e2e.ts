@@ -64,6 +64,8 @@ test("the cursor opens its field and highlights it", async ({ page }) => {
 test("the highlights stay behind the text of a long expression", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await input(page).fill("0,5,10,15,20,25,30,35,40,45,50,55 0,2,4,6,8,10,12,14 * * 1-5");
+  // The cursor is at the end already. WebKit scrolls only when it moves there.
+  await input(page).press("Home");
   await input(page).press("End");
   const scrolled = () =>
     input(page).evaluate((element) => [

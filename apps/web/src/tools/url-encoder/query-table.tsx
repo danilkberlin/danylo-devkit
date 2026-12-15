@@ -36,7 +36,7 @@ export function QueryTable({
 
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-medium">{t("params")}</h3>
+      <h2 className="text-sm font-medium">{t("params")}</h2>
       {rows.length === 0 && <p className="text-muted-foreground">{t("noParams")}</p>}
       <ul ref={list} aria-label={t("params")} className="flex flex-col gap-2">
         {rows.map((row, index) => (
