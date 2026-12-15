@@ -30,6 +30,18 @@ test.describe("desktop", () => {
   });
 });
 
+test("a pane shows when it has the focus", async ({ page }) => {
+  await page.goto("/dev/ui");
+  const pane = page.getByRole("tabpanel").filter({ hasText: "First pane" });
+  const ring = () => pane.evaluate((element) => getComputedStyle(element).boxShadow);
+  const before = await ring();
+  await pane.focus();
+  // Browsers show the focus only after a key was used.
+  await page.keyboard.press("Shift");
+  await expect(pane).toBeFocused();
+  await expect.poll(ring).not.toBe(before);
+});
+
 test.describe("mobile", () => {
   test.use({ viewport: { width: 360, height: 800 } });
 
