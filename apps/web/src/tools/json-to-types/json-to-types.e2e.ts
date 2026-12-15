@@ -44,6 +44,19 @@ test("generates types with the keyboard, and schemas as soon as they are chosen"
   await expect(output(page)).toContainText("export const RootSchema = z.array(RootItemSchema);");
 });
 
+test("writes Python and PHP", async ({ page }) => {
+  await enter(page, '{"gift-wrap": true}');
+  await generate(page);
+  await choose(page, "Language", "Python (Pydantic)");
+  await expect(output(page)).toContainText('gift_wrap: bool = Field(alias="gift-wrap")');
+
+  await choose(page, "Language", "PHP");
+  await expect(output(page)).toContainText("public bool $giftWrap,");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download" }).click();
+  expect((await download).suggestedFilename()).toBe("types.php");
+});
+
 test("applies the options, and remembers them but not the JSON", async ({ page }) => {
   await enter(page, '{"secret": null}');
   await generate(page);
