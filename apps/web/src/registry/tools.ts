@@ -4,6 +4,7 @@ import { envDiff } from "@/tools/env-diff/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonDiff } from "@/tools/json-diff/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
+import { jsonSchema } from "@/tools/json-schema/manifest";
 import { jsonToTypes } from "@/tools/json-to-types/manifest";
 import { jwtDebugger } from "@/tools/jwt-debugger/manifest";
 import { sqlFormatter } from "@/tools/sql-formatter/manifest";
@@ -27,4 +28,5 @@ export const tools: readonly ToolManifest[] = [
   timestampConverter,
   cronParser,
   envDiff,
+  jsonSchema,
 ];
