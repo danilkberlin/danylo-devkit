@@ -1,11 +1,23 @@
 # Danylo DevKit
 
-Privacy-first developer tools that run in your browser.
+[![CI](https://github.com/danilkberlin/danylo-devkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/danilkberlin/danylo-devkit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/danilkberlin/danylo-devkit?label=release)](https://github.com/danilkberlin/danylo-devkit/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Privacy-first developer tools that run in your browser.** Format JSON, look into a token or compare two `.env` files without pasting them into somebody else's server.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.svg" />
   <img src="docs/screenshots/home-light.svg" alt="Home page of Danylo DevKit with the tool search and the featured tools" width="100%" />
 </picture>
+
+## Why
+
+- **Your data stays with you.** The tools work on your own device. There is no account and no upload.
+- **Errors you can act on.** Messages say what is wrong, where it is and how to fix it.
+- **Made for real files.** Tools with heavy work do it in the background, so the page stays responsive.
+- **Comfortable.** Light and dark theme, keyboard shortcuts, a command palette, and it works on phones.
+- **Open source.** Every tool has documentation with its limits, and you can read the code.
 
 ## Tools
 
@@ -27,6 +39,28 @@ Privacy-first developer tools that run in your browser.
 | [URL Encoder, Decoder & Parser](apps/web/content/docs/tools/url-encoder.mdx) | Utilities | Encode and decode URLs, split them into parts and edit their query parameters.             |
 
 <!-- tools:end -->
+
+## Privacy
+
+Tokens, logs and configuration files are often confidential. That is why tools marked **Runs in your browser** never send your input anywhere. Today, that is every tool above.
+
+- What you type stays in the memory of the page. It is saved, in your browser only, when you turn on **Remember input** for a tool.
+- Settings, favorites and recently used tools are saved in your browser. **Clear local data** at the bottom of every page deletes everything.
+- You don't have to trust us: open the network tab of your browser while you use a tool. An [automated test](apps/web/e2e/privacy.e2e.ts) does the same for every tool and fails when the input appears in a request.
+
+Found a way to leak input? Please [report it privately](SECURITY.md).
+
+## Quick start
+
+With [Docker](https://www.docker.com), you need neither Node.js nor pnpm:
+
+```sh
+git clone https://github.com/danilkberlin/danylo-devkit.git
+cd danylo-devkit
+docker compose up --build preview   # http://localhost:8080
+```
+
+With Node.js and pnpm, see [Development](#development).
 
 ## Screenshots
 
@@ -66,7 +100,7 @@ Requirements:
 
 ```sh
 pnpm install
-pnpm build
+pnpm dev                                # http://localhost:3000
 pnpm --filter @devkit/web e2e:install   # once: Playwright browsers for e2e tests
 ```
 
