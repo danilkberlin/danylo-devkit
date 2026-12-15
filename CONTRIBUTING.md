@@ -2,6 +2,8 @@
 
 Setup and scripts are in the [README](README.md). By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
+New here? Read the [architecture overview](docs/architecture.md), then [add a tool](docs/adding-a-tool.md). The [coding standards](docs/coding-standards.md) and the [testing guide](docs/testing.md) say what a review looks at. All pages: [docs](docs/README.md).
+
 ## Workflow
 
 - Branch from `main`: `feat/DK-123-short-name`, `fix/DK-123-short-name`, `chore/…`.
