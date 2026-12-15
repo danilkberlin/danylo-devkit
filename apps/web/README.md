@@ -37,7 +37,7 @@ Texts:
 Brand:
 
 - The logo is `LogoMark` (`src/components/shell/logo-mark.tsx`); `public/brand/` has it with the name, as SVG for light and dark backgrounds. The shape is defined in `src/lib/brand.ts`.
-- `pnpm icons` draws the favicon, the Apple touch icon and the icons of the web manifest from it. Run it after changing the logo, and update the SVG files.
+- `pnpm icons` draws the favicon, the Apple touch icon and the icons of the web manifest from it. It also draws `docs/social-preview.png`, the picture for links to the repository. Run it after changing the logo, and update the SVG files.
 - `createOgImage` (`src/lib/og-image.tsx`) draws preview images for social networks, 1200 × 630, while building. `/og/default.png` is the one for pages without their own. Every tool gets `/og/tools/<slug>.png`.
 
 Search engines:
