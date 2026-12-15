@@ -182,6 +182,7 @@
     "results": "Suggestions",
     "empty": "Nothing found",
     "actions": "Actions",
+    "inDocs": "In the documentation",
     "toggleTheme": "Switch between light and dark theme",
     "toggleThemeKeywords": "toggle appearance mode",
     "openDocs": "Open documentation",
