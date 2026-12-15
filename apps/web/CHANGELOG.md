@@ -1,5 +1,11 @@
 # @devkit/web
 
+## 0.5.0
+
+### Minor Changes
+
+- 4500165: Environment Diff: compare two .env files and find missing, extra and different variables without showing their values.
+
 ## 0.4.0
 
 ### Minor Changes
