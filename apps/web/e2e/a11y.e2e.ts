@@ -155,6 +155,20 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`Environment Diff has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/env-diff", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await page.getByRole("button", { name: "Show PORT in .env", exact: true }).click();
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("switch", { name: "Names only" }).click();
+    await expect(page.getByText("In both", { exact: true }).first()).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
   test(`JSON Diff has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/tools/json-diff", { waitUntil: "networkidle" });
