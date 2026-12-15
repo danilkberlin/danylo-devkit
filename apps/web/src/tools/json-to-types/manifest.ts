@@ -12,6 +12,5 @@ export const jsonToTypes = defineTool({
   status: "beta",
   runsOn: "client",
   addedAt: "2026-12-14",
-  featured: true,
   related: ["json-formatter"],
 });

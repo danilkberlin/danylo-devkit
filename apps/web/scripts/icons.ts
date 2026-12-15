@@ -1,8 +1,8 @@
 /**
- * Draws the icons that can't be SVG files from the logo mark. Run `pnpm icons` after
- * changing the logo, and commit the results. Needs Chromium: `pnpm e2e:install`.
+ * Draws the icons that can't be SVG files from the logo mark, and the picture that links to
+ * the repository show. Run `pnpm icons` after changing the logo, and commit the results. Needs Chromium: `pnpm e2e:install`.
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { chromium } from "@playwright/test";
@@ -60,5 +60,37 @@ writeFileSync(join(root, "public/icons/icon-maskable-512.png"), await draw(512, 
 for (const size of [192, 512]) {
   writeFileSync(join(root, `public/icons/icon-${size}.png`), await draw(size));
 }
+
+/** A font as CSS that needs no file next to the page. */
+function fontFace(name: string, weight: number): string {
+  const file = join(root, `node_modules/geist/dist/fonts/geist-sans/${name}.woff2`);
+  const data = readFileSync(file).toString("base64");
+  return `@font-face{font-family:Geist;font-weight:${weight};src:url(data:font/woff2;base64,${data})}`;
+}
+
+// The size that GitHub recommends. Somebody has to upload it in the settings, see docs/launch.md.
+await page.setViewportSize({ width: 1280, height: 640 });
+await page.setContent(
+  `<style>
+     ${fontFace("Geist-Regular", 400)}
+     ${fontFace("Geist-SemiBold", 600)}
+     body{margin:0;box-sizing:border-box;height:640px;padding:80px;display:flex;flex-direction:column;justify-content:space-between;background:${BRAND_COLORS.dark};color:${BRAND_COLORS.light};font-family:Geist}
+     header{display:flex;align-items:center;gap:24px;font-size:40px;font-weight:600}
+     h1{margin:0 0 24px;font-size:84px;font-weight:600;line-height:1.1;letter-spacing:-.03em}
+     p{margin:0;font-size:36px;color:#d4d4d4}
+   </style>
+   <header>
+     <svg width="64" height="64" viewBox="0 0 32 32" fill="${BRAND_COLORS.light}">
+       <path fill-rule="evenodd" d="${LOGO_MARK}" />
+     </svg>
+     Danylo DevKit
+   </header>
+   <main>
+     <h1>Developer tools that<br />run in your browser</h1>
+     <p>JSON, JWT, SQL, cron, .env. What you paste stays with you.</p>
+   </main>`,
+);
+await page.evaluate(() => document.fonts.ready.then(() => undefined));
+await page.screenshot({ path: join(root, "../../docs/social-preview.png") });
 
 await browser.close();

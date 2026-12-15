@@ -28,6 +28,5 @@ export const hashGenerator = defineTool({
   status: "beta",
   runsOn: "client",
   addedAt: "2026-12-13",
-  featured: true,
   related: ["uuid-generator", "jwt-debugger"],
 });
