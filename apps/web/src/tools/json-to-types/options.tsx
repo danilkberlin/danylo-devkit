@@ -8,9 +8,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
-import { DECLARATIONS, type Settings, TARGETS } from "./settings";
+import { DECLARATIONS, NAMINGS, type Settings, TARGETS } from "./settings";
 
-const TARGET_LABELS = { typescript: "targetTypescript", zod: "targetZod" } as const;
+const TARGET_LABELS = {
+  typescript: "targetTypescript",
+  zod: "targetZod",
+  python: "targetPython",
+  php: "targetPhp",
+} as const;
+const NAMING_LABELS = { snake: "namingSnake", camel: "namingCamel" } as const;
 const DECLARATION_LABELS = {
   interface: "declarationInterface",
   type: "declarationType",
@@ -54,6 +60,28 @@ export function TypesOptions({
           }}
         />
       )}
+      {settings.target === "python" && (
+        <Choice
+          label={t("naming")}
+          value={settings.pythonNaming}
+          options={NAMINGS}
+          name={(naming) => t(NAMING_LABELS[naming])}
+          onChange={(pythonNaming) => {
+            onChange({ pythonNaming });
+          }}
+        />
+      )}
+      {settings.target === "php" && (
+        <Choice
+          label={t("naming")}
+          value={settings.phpNaming}
+          options={NAMINGS}
+          name={(naming) => t(NAMING_LABELS[naming])}
+          onChange={(phpNaming) => {
+            onChange({ phpNaming });
+          }}
+        />
+      )}
       <div className="flex items-center gap-2 px-1">
         <Label htmlFor={`${id}-name`}>{t("rootName")}</Label>
         <Input
@@ -69,16 +97,18 @@ export function TypesOptions({
           }}
         />
       </div>
-      <div className="flex items-center gap-2 px-1">
-        <Switch
-          id={`${id}-exported`}
-          checked={settings.exported}
-          onCheckedChange={(exported) => {
-            onChange({ exported });
-          }}
-        />
-        <Label htmlFor={`${id}-exported`}>{t("exported")}</Label>
-      </div>
+      {(settings.target === "typescript" || settings.target === "zod") && (
+        <div className="flex items-center gap-2 px-1">
+          <Switch
+            id={`${id}-exported`}
+            checked={settings.exported}
+            onCheckedChange={(exported) => {
+              onChange({ exported });
+            }}
+          />
+          <Label htmlFor={`${id}-exported`}>{t("exported")}</Label>
+        </div>
+      )}
       <div className="flex items-center gap-2 px-1">
         <Switch
           id={`${id}-null`}

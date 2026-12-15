@@ -11,7 +11,7 @@ minifyJson(text);
 
 `diffJson(left, right, { arrays: "key", key: "id", ignore: ["updatedAt"] })` lists what was added, removed, changed, moved or got another type, each with its JSONPath and range in both texts. For a value that only one text has, `gap` is the offset where the other one lacks it.
 
-`inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written. `emitTypeScript(model)` and `emitZod(model)` write it.
+`inferTypes(samples, { rootName: "order" })` finds the types of one or more JSON samples, as a model from which code for any language can be written. `emitTypeScript(model)`, `emitZod(model)`, `emitPython(model)` and `emitPhp(model)` write it.
 
 `generateJsonSchema(samples, { title: "Order" })` writes a JSON Schema (Draft 2020-12) that accepts all samples.
 
@@ -44,7 +44,7 @@ Why this isn't a library: [ADR-012](../../docs/adr/012-own-type-inference.md).
 - All samples, and all items of an array, are merged. A property that some of the objects lack is `optional`, which is independent of `nullable`. With `nullAsMissing`, a property that is one of them is both, for APIs that don't tell them apart.
 - `1` is an `integer`, `1.0` and `1e3` are a `number`. Strings are always a `string`, also when they look like dates or numbers.
 - Objects with the same properties share one type, named after the first of them. Empty objects don't.
-- Types are named after their key, in the singular for items of arrays. Types that would share a name get their parent's name too: `BillingAddress` and `ShippingAddress`. `reservedNames` are never used.
+- Types are named after their key, in the singular for items of arrays. Types that would share a name get their parent's name too: `BillingAddress` and `ShippingAddress`. `reservedNames` are never used. With `ignoreCase`, names that only differ in upper and lower case count as the same.
 - Property names are the keys, unless `propertyNaming` is `camel`, `snake` or `pascal`. Emitters have to handle reserved words.
 - Objects used as dictionaries, such as `{"id1": {…}, "id2": {…}}`, and types that contain themselves are not recognized.
 - All samples together can have up to 500,000 values (`MAX_TREE_NODES`).
@@ -64,6 +64,23 @@ if (result.ok) emitTypeScript(result.value, { declaration: "type", exported: fal
 - An `integer` is a `number` in both. `z.int()` would reject long IDs, and whole numbers in a sample can be a coincidence.
 - Objects that were always empty allow any content. Values of which nothing is known are `unknown`.
 - The tests compile the code with the options of `tsc --strict` and parse the samples with the schemas.
+
+### Python and PHP
+
+```ts
+const python = { propertyNaming: "snake", reservedNames: PYTHON_RESERVED_NAMES } as const;
+const php = {
+  propertyNaming: "camel",
+  reservedNames: PHP_RESERVED_NAMES,
+  ignoreCase: true,
+} as const;
+```
+
+- Both use the property names of the model, so infer it with one of these options. Names that the language doesn't allow get an underscore.
+- `emitPython` writes models for Pydantic 2 and Python 3.10. A field with another name than the key has it as `alias`. A sample that isn't an object becomes a `RootModel`.
+- `emitPhp` writes `final readonly` classes for PHP 8.3 with constructor promotion. Comments have the types of arrays, and the key where the property has another name. Objects that were always empty are arrays. Class names ignore upper and lower case in PHP, therefore `ignoreCase`.
+- Optional properties have the default value `None` or `null`. In PHP they come last, because the order of parameters matters.
+- The tests run `python3 -m py_compile` and `php -l` on the code and read the samples with Pydantic. They skip what isn't installed. CI sets `REQUIRE_COMPILERS=1`, so that a missing program is an error there.
 
 ## Generating a JSON Schema
 

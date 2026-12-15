@@ -59,19 +59,23 @@ export function singular(name: string): string {
 /**
  * Finds a name for each type. A path has the names from the root to the type. Types use
  * the last part; those that would share a name get the parts before it as well:
- * `BillingAddress` and `ShippingAddress`. What is still the same gets a number.
+ * `BillingAddress` and `ShippingAddress`. What is still the same gets a number. With
+ * `ignoreCase`, names that only differ in upper and lower case are the same.
  */
 export function uniqueNames(
   paths: readonly (readonly string[])[],
-  reserved: ReadonlySet<string>,
+  reservedNames: ReadonlySet<string>,
+  ignoreCase = false,
 ): string[] {
+  const fold = (name: string) => (ignoreCase ? name.toLowerCase() : name);
+  const reserved = new Set([...reservedNames].map(fold));
   const lengths = paths.map(() => 1);
   const names = paths.map((path) => path.at(-1) ?? "");
   for (let round = 1; round < MAX_PARTS; round++) {
-    const counts = countBy(names);
+    const counts = countBy(names.map(fold));
     let changed = false;
     paths.forEach((path, i) => {
-      const name = names[i] ?? "";
+      const name = fold(names[i] ?? "");
       const length = lengths[i] ?? 1;
       if (length === path.length || (counts.get(name) === 1 && !reserved.has(name))) return;
       lengths[i] = length + 1;
@@ -82,13 +86,14 @@ export function uniqueNames(
   }
 
   // Names that are unique already stay as they are, wherever they appear.
-  const counts = countBy(names);
-  const addNumber = numberer(new Set([...reserved, ...names]));
+  const counts = countBy(names.map(fold));
+  const addNumber = numberer(new Set([...reserved, ...names.map(fold)]), fold);
   const taken = new Set(reserved);
   return names.map((name) => {
-    if (counts.get(name) === 1 && !reserved.has(name)) return name;
-    if (!taken.has(name)) {
-      taken.add(name);
+    const folded = fold(name);
+    if (counts.get(folded) === 1 && !reserved.has(folded)) return name;
+    if (!taken.has(folded)) {
+      taken.add(folded);
       return name;
     }
     return addNumber(name);
@@ -114,16 +119,16 @@ export function propertyNames(keys: readonly string[], convention: NamingConvent
 }
 
 /** Returns a function that adds the first free number to a name, from 2 on. */
-function numberer(used: Set<string>): (name: string) => string {
+function numberer(used: Set<string>, fold = (name: string) => name): (name: string) => string {
   const last = new Map<string, number>();
   return (name) => {
     // `a1` with the number 2 would look like `a12`.
     const prefix = /\p{Nd}$/u.test(name) ? `${name}_` : name;
     let number = last.get(prefix) ?? 1;
     do number++;
-    while (used.has(`${prefix}${number}`));
+    while (used.has(fold(`${prefix}${number}`)));
     last.set(prefix, number);
-    used.add(`${prefix}${number}`);
+    used.add(fold(`${prefix}${number}`));
     return `${prefix}${number}`;
   };
 }

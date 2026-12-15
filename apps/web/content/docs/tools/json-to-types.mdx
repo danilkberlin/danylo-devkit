@@ -1,22 +1,22 @@
 ---
 title: JSON to Types
-description: Turn sample JSON into TypeScript types or Zod schemas.
+description: Turn sample JSON into types for TypeScript, Zod, Python or PHP.
 ---
 
 ## Overview
 
-[JSON to Types](/tools/json-to-types) reads sample JSON, such as the answer of an API, and writes the types that describe it: as TypeScript, or as schemas for Zod 4.
+[JSON to Types](/tools/json-to-types) reads sample JSON, such as the answer of an API, and writes the types that describe it: as TypeScript, schemas for Zod 4, models for Pydantic 2, or readonly classes for PHP 8.3.
 
 ## What it does
 
 Every object in the JSON gets a type, named after its key: `customer` becomes `Customer`, and the items of `orders` become `Order`.
 
 - Items of an array are merged into one type. A property that some of them lack is optional.
-- `null` and missing are different things: a property with `null` in some places gets `| null`.
+- `null` and missing are different things: a property with `null` in some places gets `| null`. Python and PHP have only one value for both, so optional properties are `None` or `null` by default there.
 - Objects with the same properties share one type.
 - Two different types that would have the same name get the name of their parent too, such as `BillingAddress` and `ShippingAddress`.
 
-The keys stay exactly as they are in the JSON, because that is how your program receives them.
+In TypeScript and Zod, the keys stay exactly as they are in the JSON, because that is how your program receives them. Python and PHP get names in their usual style: `giftWrap` or `gift-wrap` becomes `gift_wrap` in Python, with an alias for the key, and `$giftWrap` in PHP, with the key in a comment. Names that the language doesn't allow get an underscore, such as `class_`.
 
 ## How to use
 
@@ -31,9 +31,10 @@ When you change an option afterwards, the types change at once.
 
 | Option             | What it does                                                                            |
 | ------------------ | --------------------------------------------------------------------------------------- |
-| Language           | TypeScript types, or Zod schemas together with their types                              |
+| Language           | TypeScript types, Zod schemas together with their types, Pydantic models or PHP classes |
 | Declarations       | `interface` or `type` for objects. Only for TypeScript                                  |
-| Export             | Writes `export` before every type and schema                                            |
+| Property names     | `snake_case` or `camelCase`. Only for Python and PHP, and remembered for each of them   |
+| Export             | Writes `export` before every type and schema. Only for TypeScript and Zod               |
 | Null means missing | Properties that are either optional or `null` can be both, for APIs that mix the two up |
 
 The tool remembers these options for your next visit, but not the name.
@@ -89,6 +90,58 @@ export const OrderSchema = z.object({
 export type Order = z.infer<typeof OrderSchema>;
 ```
 
+As Pydantic models:
+
+```python
+from pydantic import BaseModel, Field
+
+
+class Item(BaseModel):
+    sku: str | None
+    qty: int
+    gift_wrap: bool | None = Field(default=None, alias="gift-wrap")
+
+
+class Order(BaseModel):
+    id: int
+    note: None
+    items: list[Item]
+```
+
+As PHP classes:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+final readonly class Order
+{
+    /**
+     * @param list<Item> $items
+     */
+    public function __construct(
+        public int $id,
+        public null $note,
+        public array $items,
+    ) {
+    }
+}
+
+final readonly class Item
+{
+    /**
+     * @param bool|null $giftWrap JSON key "gift-wrap"
+     */
+    public function __construct(
+        public ?string $sku,
+        public int $qty,
+        public ?bool $giftWrap = null,
+    ) {
+    }
+}
+```
+
 ## Error handling
 
 If the JSON is not valid, the tool gives the line and column, an explanation and a way to fix it. Press the line and column to go there. The messages are the same as in the [JSON Formatter](/docs/tools/json-formatter).
@@ -98,7 +151,10 @@ If an object has the same key twice, the tool warns you and uses the last one, a
 ## Limitations
 
 - The types only know what the sample shows. If a value is always `null`, its type is `null`; the items of an empty array are `unknown`. Use a sample in which every property has a value somewhere.
-- Text is always a `string`, also when it looks like a date.
+- Text is always text, also when it looks like a date.
+- PHP needs a name for every type, but only classes have one. If the JSON is an array or a single value, a comment says what it is.
+- The PHP classes are all in one file. If you use autoloading, move each into its own file and add your namespace.
+- The PHP classes only describe the data. To fill them from JSON, use a library such as Symfony Serializer, or call the constructors yourself.
 - Objects used as dictionaries, with IDs as keys, get a property for every ID.
 - The JSON can be at most 50 MB and have at most 500,000 values. From 200,000 characters on, the tool works in the background and can be cancelled.
 - Only standard JSON is accepted, without comments.
@@ -118,6 +174,10 @@ Turn on **Remember input** below the tool to keep the JSON in this browser for y
 ### Does it work with Zod 3?
 
 The generated schemas are written for Zod 4, and only tested with it.
+
+### How do I read JSON with the Pydantic models?
+
+Call `Order.model_validate_json(text)`. To write JSON with the original keys again, use `order.model_dump_json(by_alias=True)`.
 
 ### Can I use several samples?
 

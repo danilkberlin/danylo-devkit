@@ -1,3 +1,4 @@
+import { dependenciesFirst } from "./emit";
 import type { ObjectType, TypeModel, TypeVariant, ValueType } from "./infer";
 import { propertyKey, rootObject } from "./typescript";
 
@@ -16,6 +17,7 @@ export function emitZod(model: TypeModel, { exported = true }: ZodOptions = {}):
     `${prefix}const ${schemaName(name)} = ${schema};\n` +
     `${prefix}type ${name} = z.infer<typeof ${schemaName(name)}>;`;
 
+  // A schema is a constant, so those it uses have to come before it.
   const declarations = dependenciesFirst(model.types).map((type) =>
     declare(type.name, objectSchema(type)),
   );
@@ -24,25 +26,6 @@ export function emitZod(model: TypeModel, { exported = true }: ZodOptions = {}):
 }
 
 const schemaName = (type: string) => `${type}Schema`;
-
-/** A schema is a constant, so those it uses have to come before it. */
-function dependenciesFirst(types: readonly ObjectType[]): ObjectType[] {
-  // A set keeps the order in which the types were added.
-  const sorted = new Set<ObjectType>();
-  const addValue = ({ variants }: ValueType): void => {
-    for (const variant of variants) {
-      if (variant.kind === "array") addValue(variant.items);
-      if (variant.kind === "object") addType(variant.type);
-    }
-  };
-  const addType = (type: ObjectType): void => {
-    if (sorted.has(type)) return;
-    for (const property of type.properties) addValue(property.type);
-    sorted.add(type);
-  };
-  types.forEach(addType);
-  return [...sorted];
-}
 
 function objectSchema({ properties }: ObjectType): string {
   // `z.object({})` would remove all keys.

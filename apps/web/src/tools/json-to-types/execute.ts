@@ -1,5 +1,16 @@
 import { ok, type Result } from "@devkit/core";
-import { emitTypeScript, emitZod, inferTypes, TYPESCRIPT_RESERVED_NAMES } from "@devkit/tools-json";
+import {
+  emitPhp,
+  emitPython,
+  emitTypeScript,
+  emitZod,
+  type InferOptions,
+  inferTypes,
+  PHP_RESERVED_NAMES,
+  PYTHON_RESERVED_NAMES,
+  type TypeModel,
+  TYPESCRIPT_RESERVED_NAMES,
+} from "@devkit/tools-json";
 
 import type { Settings } from "./settings";
 
@@ -12,24 +23,34 @@ export interface Request extends Settings {
 export const WORKER_THRESHOLD = 200_000;
 
 /** Runs the tool, on the page or in the worker. */
-export function execute({
-  text,
-  rootName,
-  target,
-  declaration,
-  exported,
-  nullAsMissing,
-}: Request): Result<string> {
-  const inferred = inferTypes([text], {
-    rootName,
-    nullAsMissing,
-    reservedNames: TYPESCRIPT_RESERVED_NAMES,
-  });
-  if (!inferred.ok) return inferred;
-  const { value: model, warnings } = inferred;
-  const code =
-    target === "zod"
-      ? emitZod(model, { exported })
-      : emitTypeScript(model, { declaration, exported });
-  return ok(code, warnings);
+export function execute({ text, rootName, ...settings }: Request): Result<string> {
+  const { nullAsMissing } = settings;
+  const inferred = inferTypes([text], { rootName, nullAsMissing, ...namesFor(settings) });
+  return inferred.ok ? ok(emit(inferred.value, settings), inferred.warnings) : inferred;
+}
+
+/** Which names the language allows. */
+function namesFor({ target, pythonNaming, phpNaming }: Settings): InferOptions {
+  switch (target) {
+    case "typescript":
+    case "zod":
+      return { reservedNames: TYPESCRIPT_RESERVED_NAMES };
+    case "python":
+      return { reservedNames: PYTHON_RESERVED_NAMES, propertyNaming: pythonNaming };
+    case "php":
+      return { reservedNames: PHP_RESERVED_NAMES, propertyNaming: phpNaming, ignoreCase: true };
+  }
+}
+
+function emit(model: TypeModel, { target, declaration, exported }: Settings): string {
+  switch (target) {
+    case "typescript":
+      return emitTypeScript(model, { declaration, exported });
+    case "zod":
+      return emitZod(model, { exported });
+    case "python":
+      return emitPython(model);
+    case "php":
+      return emitPhp(model);
+  }
 }
