@@ -59,6 +59,7 @@ export {
   type TypeVariant,
   type ValueType,
 } from "./types/infer";
+export { emitJava, JAVA_RESERVED_NAMES, type JavaOptions } from "./types/java";
 export { convertCase, type NamingConvention } from "./types/names";
 export { emitPhp, PHP_RESERVED_NAMES } from "./types/php";
 export { emitPython, PYTHON_RESERVED_NAMES } from "./types/python";
