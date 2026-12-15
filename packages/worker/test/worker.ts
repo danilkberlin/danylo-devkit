@@ -1,10 +1,6 @@
 /** The tasks of the tests, in a real thread. Node runs this file directly. */
-import { parentPort } from "node:worker_threads";
-
-import nodeEndpoint from "comlink/dist/esm/node-adapter.mjs";
-
-import { exposeTasks } from "../src/expose.ts";
 import type { TaskContext } from "../src/task.ts";
+import { exposeInNode } from "./node-worker.ts";
 
 const tasks = {
   double: (value: number) => ({ ok: true as const, value: value * 2, warnings: [] }),
@@ -34,4 +30,4 @@ const tasks = {
 };
 export type TestTasks = typeof tasks;
 
-if (parentPort) exposeTasks(tasks, nodeEndpoint(parentPort));
+exposeInNode(tasks);

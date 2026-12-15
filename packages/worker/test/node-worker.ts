@@ -1,10 +1,24 @@
-import { Worker as Thread } from "node:worker_threads";
+// For packages that import this file: their tsconfig does not include the declaration.
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference
+/// <reference path="./node-adapter.d.ts" />
+import { parentPort, Worker as Thread } from "node:worker_threads";
 
 import nodeEndpoint from "comlink/dist/esm/node-adapter.mjs";
 
-/** A Node thread with the parts of the browser's `Worker` that the runner uses. */
-export function createNodeWorker(): Worker {
-  const thread = new Thread(new URL("./worker.ts", import.meta.url));
+import { exposeTasks } from "../src/expose.ts";
+import type { Tasks } from "../src/task.ts";
+
+/** `exposeTasks` for a file that `createNodeWorker` starts. */
+export function exposeInNode(tasks: Tasks): void {
+  if (parentPort) exposeTasks(tasks, nodeEndpoint(parentPort));
+}
+
+/**
+ * A Node thread with the parts of the browser's `Worker` that the runner uses. Node runs the file
+ * directly, so its imports need file extensions.
+ */
+export function createNodeWorker(file: URL): Worker {
+  const thread = new Thread(file);
   const messages = nodeEndpoint(thread);
   const errors = new EventTarget();
   thread.on("error", () => {
