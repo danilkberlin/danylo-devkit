@@ -1,25 +1,43 @@
-import type { TypeScriptOptions } from "@devkit/tools-json";
+import type { NamingConvention, TypeScriptOptions } from "@devkit/tools-json";
 
 import { createToolSettings } from "@/lib/tool-settings";
 
-export const TARGETS = ["typescript", "zod"] as const;
+export const TARGETS = ["typescript", "zod", "python", "php"] as const;
 export type Target = (typeof TARGETS)[number];
 
 export const DECLARATIONS = ["interface", "type"] as const;
 
+/** For languages in which properties can have other names than the keys. */
+export const NAMINGS = ["snake", "camel"] as const satisfies readonly NamingConvention[];
+export type Naming = (typeof NAMINGS)[number];
+
 export interface Settings extends Required<TypeScriptOptions> {
   target: Target;
   nullAsMissing: boolean;
+  /** One for each language, because each has its own usual style. */
+  pythonNaming: Naming;
+  phpNaming: Naming;
 }
+
+const isNaming = (value: unknown) => NAMINGS.some((naming) => naming === value);
 
 /** The name of the root type is not saved: it can say something about the user's data. */
 export const settingsStore = createToolSettings<Settings>(
   "json-to-types",
-  { target: "typescript", declaration: "interface", exported: true, nullAsMissing: false },
+  {
+    target: "typescript",
+    declaration: "interface",
+    exported: true,
+    nullAsMissing: false,
+    pythonNaming: "snake",
+    phpNaming: "camel",
+  },
   {
     target: (value) => TARGETS.some((target) => target === value),
     declaration: (value) => DECLARATIONS.some((declaration) => declaration === value),
     exported: (value) => typeof value === "boolean",
     nullAsMissing: (value) => typeof value === "boolean",
+    pythonNaming: isNaming,
+    phpNaming: isNaming,
   },
 );

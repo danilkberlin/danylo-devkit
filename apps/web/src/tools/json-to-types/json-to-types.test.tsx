@@ -65,8 +65,24 @@ describe("JsonToTypes", () => {
 
     expect(output()).toEqual(["type MyOrder = {", "  a?: null;", "};", ""]);
     expect(Object.values(localStorage)).toEqual([
-      '{"target":"typescript","declaration":"type","exported":false,"nullAsMissing":true}',
+      '{"target":"typescript","declaration":"type","exported":false,"nullAsMissing":true,"pythonNaming":"snake","phpNaming":"camel"}',
     ]);
+  });
+
+  it("writes Python and PHP, with names in the style of each", async () => {
+    await open('{"giftWrap":true}');
+    await press("Generate");
+
+    await choose("Language", "Python (Pydantic)");
+    expect(output()).toContain('    gift_wrap: bool = Field(alias="giftWrap")');
+    expect(screen.queryByRole("switch", { name: "Export" })).not.toBeInTheDocument();
+    await choose("Property names", "camelCase");
+    expect(output()).toContain("    giftWrap: bool");
+
+    await choose("Language", "PHP");
+    expect(output()).toContain("        public bool $giftWrap,");
+    await choose("Property names", "snake_case");
+    expect(output()).toContain("        public bool $gift_wrap,");
   });
 
   it("marks the position of an error and goes there", async () => {

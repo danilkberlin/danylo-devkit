@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { offsetAt, type Position, problemsOf } from "@devkit/core";
-import { Editor, type EditorHandle } from "@devkit/editor";
+import { Editor, type EditorHandle, type EditorLanguage } from "@devkit/editor";
 
 import {
   CopyButton,
@@ -29,8 +29,15 @@ import { type Run, timed } from "@/lib/timed";
 import { execute, type Request, WORKER_THRESHOLD } from "./execute";
 import { TypesOptions } from "./options";
 import { SAMPLE } from "./sample";
-import { type Settings, settingsStore } from "./settings";
+import { type Settings, settingsStore, type Target } from "./settings";
 import type { TypesTasks } from "./worker";
+
+const OUTPUTS = {
+  typescript: { filename: "types.ts", language: "typescript" },
+  zod: { filename: "schemas.ts", language: "typescript" },
+  python: { filename: "models.py", language: "python" },
+  php: { filename: "types.php", language: "php" },
+} as const satisfies Record<Target, { filename: string; language: EditorLanguage }>;
 
 const EDITOR_CLASSES =
   "h-72 overflow-hidden rounded-lg border focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:h-full";
@@ -126,6 +133,7 @@ export default function JsonToTypes() {
   useCommand({ id: "json-to-types.generate", label: t("generateCommand"), run: start });
 
   const output = last?.result.ok ? last.result.value : "";
+  const { filename, language } = OUTPUTS[settings.target];
 
   return (
     <ToolLayout
@@ -146,10 +154,7 @@ export default function JsonToTypes() {
           />
           <UploadButton accept={JSON_FILES} onText={openText} />
           <CopyButton text={output} />
-          <DownloadButton
-            text={output}
-            filename={settings.target === "zod" ? "schemas.ts" : "types.ts"}
-          />
+          <DownloadButton text={output} filename={filename} />
           <ResetButton
             disabled={input === "" && !last}
             onReset={() => {
@@ -179,7 +184,7 @@ export default function JsonToTypes() {
         content: (
           <Editor
             aria-label={t("outputLabel")}
-            language="typescript"
+            language={language}
             value={output}
             readOnly
             className={EDITOR_CLASSES}
