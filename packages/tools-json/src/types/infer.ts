@@ -60,6 +60,8 @@ export interface InferOptions {
   propertyNaming?: NamingConvention;
   /** Type names that the target language doesn't allow or already uses. */
   reservedNames?: Iterable<string>;
+  /** Type names must differ in more than upper and lower case, as in PHP. Off by default. */
+  ignoreCase?: boolean;
   /** Makes properties that are either optional or nullable both. Off by default. */
   nullAsMissing?: boolean;
 }
@@ -71,16 +73,25 @@ export type InferTypesResult =
 /** Infers types that fit all JSON samples. */
 export function inferTypes(
   samples: readonly string[],
-  { rootName = "", propertyNaming, reservedNames = [], nullAsMissing = false }: InferOptions = {},
+  {
+    rootName = "",
+    propertyNaming,
+    reservedNames = [],
+    ignoreCase = false,
+    nullAsMissing = false,
+  }: InferOptions = {},
 ): InferTypesResult {
   const merged = mergeSamples(samples);
   if (!merged.ok) return merged;
   const reserved = new Set(reservedNames);
   let name = convertCase(rootName, "pascal") || "Root";
-  while (reserved.has(name)) name += "Type";
+  const fold = (text: string) => (ignoreCase ? text.toLowerCase() : text);
+  const folded = new Set([...reserved].map(fold));
+  while (folded.has(fold(name))) name += "Type";
+  const builder = new ModelBuilder(name, propertyNaming, reserved, ignoreCase, nullAsMissing);
   return {
     ok: true,
-    value: new ModelBuilder(name, propertyNaming, reserved, nullAsMissing).build(merged.value),
+    value: builder.build(merged.value),
     warnings: merged.warnings,
   };
 }
@@ -99,6 +110,7 @@ class ModelBuilder {
     private readonly name: string,
     private readonly propertyNaming: NamingConvention | undefined,
     private readonly reservedNames: ReadonlySet<string>,
+    private readonly ignoreCase: boolean,
     private readonly nullAsMissing: boolean,
   ) {}
 
@@ -110,7 +122,7 @@ class ModelBuilder {
 
     const reserved = new Set([...this.reservedNames, this.name]);
     const start = isObject ? 1 : 0;
-    const names = uniqueNames(this.paths.slice(start), reserved);
+    const names = uniqueNames(this.paths.slice(start), reserved, this.ignoreCase);
     this.types.slice(start).forEach((type, i) => (type.name = names[i] ?? type.name));
     if (isObject && this.types[0]) this.types[0].name = this.name;
     return { name: this.name, root, types: this.types };

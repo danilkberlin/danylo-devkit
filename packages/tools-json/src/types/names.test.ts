@@ -60,6 +60,13 @@ describe("singular", () => {
 });
 
 describe("uniqueNames", () => {
+  it("can ignore upper and lower case", () => {
+    const paths = [["Root", "AB"], ["Root", "Ab"], ["EndIf"], ["Id"]];
+    const reserved = new Set(["endif"]);
+    expect(uniqueNames(paths, reserved)).toEqual(["AB", "Ab", "EndIf", "Id"]);
+    expect(uniqueNames(paths, reserved, true)).toEqual(["RootAB", "RootAb2", "EndIf2", "Id"]);
+  });
+
   const names = (paths: string[], reserved: string[] = []) =>
     uniqueNames(
       paths.map((path) => path.split(".")),
