@@ -78,10 +78,13 @@ for (const group of [inPackage, inWeb]) {
   run(workspace, "exec", "eslint", "--fix", ...group.map((file) => join(root, file)));
 }
 run(".", "exec", "prettier", "--write", "--log-level", "warn", ...files);
+run(".", "readme");
 
 console.info(`
 Created ${name}:
 ${files.map((file) => `  ${file}`).join("\n")}
+
+Added it to the table in README.md.
 
 It works already: run pnpm dev and open http://localhost:3000/tools/${id}
 Next, replace the example and every TODO. See docs/adding-a-tool.md.`);
