@@ -194,6 +194,34 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`JSON Schema has no serious axe violations (Generate, ${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/json-schema", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await page.getByRole("button", { name: "Generate", exact: true }).click();
+    await expect(page.getByRole("textbox", { name: "Generated schema" })).toContainText("$schema");
+
+    expect(await violations(page)).toEqual([]);
+  });
+
+  test(`JSON Schema has no serious axe violations (Validate, ${colorScheme})`, async ({
+    page,
+    browserName,
+  }) => {
+    // The e2e tests of the tool run the same check in Firefox without axe.
+    test.skip(browserName === "firefox", "Firefox crashes when axe runs after a check");
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/json-schema", { waitUntil: "networkidle" });
+    await page.getByRole("tab", { name: "Validate", exact: true }).click();
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await page.getByRole("button", { name: "Validate", exact: true }).click();
+    await expect(page.getByRole("list", { name: "Problems in the JSON" })).toBeVisible();
+
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
   test(`SQL Formatter has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/tools/sql-formatter", { waitUntil: "networkidle" });
