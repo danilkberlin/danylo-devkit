@@ -34,7 +34,7 @@ const snapshot = () =>
     .map((file) => [file, readFileSync(file, "utf8")]);
 const create = (tool: Partial<NewTool> = {}) =>
   createTool(root, {
-    name: "Example Tool",
+    name: "Generated Tool",
     category: "utilities",
     today: "2026-12-15",
     ...tool,
@@ -52,22 +52,22 @@ describe("createTool", () => {
   it("creates all files of a tool, without leftover placeholders", () => {
     const { id, files, newPackage } = create();
 
-    expect(id).toBe("example-tool");
+    expect(id).toBe("generated-tool");
     expect(newPackage).toBeNull();
     expect(files).toEqual([
-      ".changeset/example-tool.md",
-      "apps/web/content/docs/tools/example-tool.mdx",
+      ".changeset/generated-tool.md",
+      "apps/web/content/docs/tools/generated-tool.mdx",
       "apps/web/content/docs/tools/index.mdx",
       "apps/web/messages/en.json",
       "apps/web/src/registry/loaders.ts",
       "apps/web/src/registry/tools.ts",
-      "apps/web/src/tools/example-tool/docs.test.ts",
-      "apps/web/src/tools/example-tool/example-tool.e2e.ts",
-      "apps/web/src/tools/example-tool/example-tool.test.tsx",
-      "apps/web/src/tools/example-tool/example-tool.tsx",
-      "apps/web/src/tools/example-tool/manifest.ts",
-      "packages/tools-utils/src/example-tool/convert.test.ts",
-      "packages/tools-utils/src/example-tool/convert.ts",
+      "apps/web/src/tools/generated-tool/docs.test.ts",
+      "apps/web/src/tools/generated-tool/generated-tool.e2e.ts",
+      "apps/web/src/tools/generated-tool/generated-tool.test.tsx",
+      "apps/web/src/tools/generated-tool/generated-tool.tsx",
+      "apps/web/src/tools/generated-tool/manifest.ts",
+      "packages/tools-utils/src/generated-tool/convert.test.ts",
+      "packages/tools-utils/src/generated-tool/convert.ts",
       "packages/tools-utils/src/index.ts",
     ]);
     for (const file of files) expect(read(file), file).not.toMatch(/__\w+__/);
@@ -77,27 +77,30 @@ describe("createTool", () => {
     create();
 
     const tools = read("apps/web/src/registry/tools.ts");
-    expect(tools).toContain('import { exampleTool } from "@/tools/example-tool/manifest";');
-    expect(tools).toMatch(/\n {2}exampleTool,\n\];/);
-    expect(read("apps/web/src/registry/loaders.ts")).toMatch(
-      /"env-diff": .*\n {2}"example-tool": \(\) => import\("@\/tools\/example-tool\/example-tool"\),\n {2}"hash-generator"/,
+    expect(tools).toContain('import { generatedTool } from "@/tools/generated-tool/manifest";');
+    expect(tools).toMatch(/\n {2}generatedTool,\n\];/);
+    // In order, whatever other tools there are.
+    const loaders = read("apps/web/src/registry/loaders.ts").match(
+      /(?<=import\("@\/tools\/)[\w-]+/g,
     );
-    expect(read("apps/web/content/docs/tools/index.mdx")).toMatch(
-      /\(\/docs\/tools\/env-diff\)\n- \[Example Tool\]\(\/docs\/tools\/example-tool\)\n/,
-    );
-    expect(JSON.parse(read("apps/web/messages/en.json"))).toHaveProperty("exampleTool.input");
-    expect(read("packages/tools-utils/src/index.ts")).toContain('from "./example-tool/convert"');
+    expect(loaders).toContain("generated-tool");
+    expect(loaders).toEqual(loaders?.toSorted());
+    const links = read("apps/web/content/docs/tools/index.mdx").match(/(?<=^- \[).*(?=\]\()/gm);
+    expect(links).toContain("Generated Tool");
+    expect(links).toEqual(links?.toSorted((a, b) => a.localeCompare(b, "en")));
+    expect(JSON.parse(read("apps/web/messages/en.json"))).toHaveProperty("generatedTool.input");
+    expect(read("packages/tools-utils/src/index.ts")).toContain('from "./generated-tool/convert"');
   });
 
   it("writes documentation that follows the template", () => {
     create({ description: 'Reads "a": b.' });
 
-    const file = "apps/web/content/docs/tools/example-tool.mdx";
+    const file = "apps/web/content/docs/tools/generated-tool.mdx";
     const { frontmatter, body } = parseFrontmatter(read(file), file);
-    expect(frontmatter).toMatchObject({ title: "Example Tool", description: 'Reads "a": b.' });
-    const page = { ...frontmatter, body, file, slug: ["tools", "example-tool"], href: "" };
+    expect(frontmatter).toMatchObject({ title: "Generated Tool", description: 'Reads "a": b.' });
+    const page = { ...frontmatter, body, file, slug: ["tools", "generated-tool"], href: "" };
     expect(() => {
-      checkToolDocs([page], [makeTool("example-tool")]);
+      checkToolDocs([page], [makeTool("generated-tool")]);
     }).not.toThrow();
   });
 
@@ -145,7 +148,7 @@ describe("createTool", () => {
     create();
     cpSync(join(repository, "apps/web/messages/en.json"), join(root, "apps/web/messages/en.json"));
     const before = snapshot();
-    expect(() => create()).toThrow(/already exist:\n- packages\/tools-utils\/src\/example-tool/);
+    expect(() => create()).toThrow(/already exist:\n- packages\/tools-utils\/src\/generated-tool/);
     expect(snapshot()).toEqual(before);
   });
 });
