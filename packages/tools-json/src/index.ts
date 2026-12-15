@@ -25,6 +25,14 @@ export {
   type JsonSchema,
   type JsonSchemaOptions,
 } from "./schema/generate";
+export {
+  MAX_VIOLATIONS,
+  validateJson,
+  type ValidateResult,
+  type Validation,
+  type ValidationProblem,
+} from "./schema/validate";
+export type { Violation } from "./schema/violations";
 export { jsonPath, jsPath } from "./tree/path";
 export {
   buildTree,
