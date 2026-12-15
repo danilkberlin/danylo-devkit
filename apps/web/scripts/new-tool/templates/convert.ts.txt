@@ -1,0 +1,15 @@
+import { err, ok, type Result } from "@devkit/core";
+
+export const MAX___CONSTANT___LENGTH = 1_000_000;
+
+/** TODO: replace this example, which only changes the text to upper case. */
+export function convert__Component__(text: string): Result<string> {
+  if (text.length > MAX___CONSTANT___LENGTH) {
+    return err({
+      code: "too-large",
+      message: `The text is longer than ${MAX___CONSTANT___LENGTH.toLocaleString("en")} characters.`,
+      hint: "Use a smaller part of it.",
+    });
+  }
+  return ok(text.toUpperCase());
+}

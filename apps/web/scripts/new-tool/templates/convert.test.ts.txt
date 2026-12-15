@@ -1,0 +1,16 @@
+import { describe, expect, it } from "vitest";
+
+import { convert__Component__, MAX___CONSTANT___LENGTH } from "./convert";
+
+describe("convert__Component__", () => {
+  it("converts text", () => {
+    expect(convert__Component__("Hello")).toEqual({ ok: true, value: "HELLO", warnings: [] });
+  });
+
+  it("rejects text that is too long", () => {
+    expect(convert__Component__("a".repeat(MAX___CONSTANT___LENGTH + 1))).toMatchObject({
+      ok: false,
+      error: { code: "too-large", message: "The text is longer than 1,000,000 characters." },
+    });
+  });
+});
