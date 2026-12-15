@@ -1,5 +1,11 @@
 # @devkit/web
 
+## 0.6.0
+
+### Minor Changes
+
+- f938471: Search the documentation: a search box on every documentation page, and matching sections in the command palette. It works in your browser, also offline once the page has loaded.
+
 ## 0.5.1
 
 ### Patch Changes
