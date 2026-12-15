@@ -3,6 +3,8 @@ export interface AcceptedFiles {
   extensions: readonly string[];
   /** MIME types; `text/*` style wildcards work. */
   mimeTypes: readonly string[];
+  /** Other names that are fine, for files whose extension says nothing. */
+  names?: RegExp;
 }
 
 export const TEXT_FILES: AcceptedFiles = {
@@ -20,18 +22,27 @@ export const SQL_FILES: AcceptedFiles = {
   mimeTypes: ["application/sql", "application/x-sql", "text/x-sql"],
 };
 
+/** `.env`, also with a suffix or a prefix: `.env.local`, `staging.env`, `env.example`. */
+export const ENV_FILES: AcceptedFiles = {
+  extensions: [".env"],
+  mimeTypes: ["text/plain"],
+  names: /^(?:.*\.)?env(?:\.[\w.-]+)?$/i,
+};
+
 /** Largest file the tools open. */
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 
-/** Value for `<input type="file" accept>`. */
-export function acceptAttribute({ extensions, mimeTypes }: AcceptedFiles): string {
+/** Value for `<input type="file" accept>`. Empty for any file: it can't describe `names`. */
+export function acceptAttribute({ extensions, mimeTypes, names }: AcceptedFiles): string {
+  if (names) return "";
   return [...extensions, ...mimeTypes].join(",");
 }
 
-export function isAccepted(file: File, { extensions, mimeTypes }: AcceptedFiles): boolean {
+export function isAccepted(file: File, { extensions, mimeTypes, names }: AcceptedFiles): boolean {
   const name = file.name.toLowerCase();
   // Browsers leave `type` empty for many extensions, so either one is enough.
   return (
+    names?.test(name) === true ||
     extensions.some((extension) => name.endsWith(extension)) ||
     mimeTypes.some((type) =>
       type.endsWith("/*") ? file.type.startsWith(type.slice(0, -1)) : file.type === type,

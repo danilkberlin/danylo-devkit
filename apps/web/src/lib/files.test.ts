@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   acceptAttribute,
+  ENV_FILES,
   isAccepted,
   JSON_FILES,
   MAX_FILE_BYTES,
@@ -20,6 +21,18 @@ describe("isAccepted", () => {
     expect(isAccepted(new File([], name, { type }), JSON_FILES)).toBe(expected);
   });
 
+  it.each([
+    [".env", true],
+    [".env.local", true],
+    [".ENV.production.example", true],
+    ["staging.env", true],
+    ["env.example", true],
+    ["environment.ts", false],
+    ["open.envelope", false],
+  ])("%s as a .env file: %s", (name, expected) => {
+    expect(isAccepted(new File([], name), ENV_FILES)).toBe(expected);
+  });
+
   it("supports wildcard types", () => {
     expect(isAccepted(new File([], "x", { type: "text/html" }), TEXT_FILES)).toBe(true);
     expect(isAccepted(new File([], "x", { type: "texture/x" }), TEXT_FILES)).toBe(false);
@@ -28,6 +41,7 @@ describe("isAccepted", () => {
 
 it("builds the accept attribute", () => {
   expect(acceptAttribute(JSON_FILES)).toBe(".json,application/json");
+  expect(acceptAttribute(ENV_FILES)).toBe("");
 });
 
 describe("readTextFile", () => {
