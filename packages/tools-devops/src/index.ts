@@ -11,3 +11,11 @@ export {
 export { type CronRun, nextRuns, type NextRunsOptions } from "./cron/next-runs";
 export { checkCronFields, type CronFieldCheck, MAX_CRON_LENGTH, parseCron } from "./cron/parse";
 export { cronFieldLimits, setCronField, writeCronField } from "./cron/write";
+export {
+  type EnvDuplicate,
+  type EnvEntry,
+  type EnvFile,
+  type EnvQuote,
+  MAX_ENV_LENGTH,
+  parseEnv,
+} from "./env/parse";
