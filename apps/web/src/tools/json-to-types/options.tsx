@@ -8,15 +8,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
-import { DECLARATIONS, NAMINGS, type Settings, TARGETS } from "./settings";
+import { DECLARATIONS, JAVA_STYLES, NAMINGS, type Settings, TARGETS } from "./settings";
 
 const TARGET_LABELS = {
   typescript: "targetTypescript",
   zod: "targetZod",
   python: "targetPython",
   php: "targetPhp",
+  java: "targetJava",
 } as const;
 const NAMING_LABELS = { snake: "namingSnake", camel: "namingCamel" } as const;
+const JAVA_STYLE_LABELS = { record: "javaRecord", class: "javaClass" } as const;
 const DECLARATION_LABELS = {
   interface: "declarationInterface",
   type: "declarationType",
@@ -82,6 +84,17 @@ export function TypesOptions({
           }}
         />
       )}
+      {settings.target === "java" && (
+        <Choice
+          label={t("declaration")}
+          value={settings.javaStyle}
+          options={JAVA_STYLES}
+          name={(style) => t(JAVA_STYLE_LABELS[style])}
+          onChange={(javaStyle) => {
+            onChange({ javaStyle });
+          }}
+        />
+      )}
       <div className="flex items-center gap-2 px-1">
         <Label htmlFor={`${id}-name`}>{t("rootName")}</Label>
         <Input
@@ -107,6 +120,18 @@ export function TypesOptions({
             }}
           />
           <Label htmlFor={`${id}-exported`}>{t("exported")}</Label>
+        </div>
+      )}
+      {settings.target === "java" && (
+        <div className="flex items-center gap-2 px-1">
+          <Switch
+            id={`${id}-jackson`}
+            checked={settings.jackson}
+            onCheckedChange={(jackson) => {
+              onChange({ jackson });
+            }}
+          />
+          <Label htmlFor={`${id}-jackson`}>{t("jackson")}</Label>
         </div>
       )}
       <div className="flex items-center gap-2 px-1">

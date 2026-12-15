@@ -65,7 +65,7 @@ describe("JsonToTypes", () => {
 
     expect(output()).toEqual(["type MyOrder = {", "  a?: null;", "};", ""]);
     expect(Object.values(localStorage)).toEqual([
-      '{"target":"typescript","declaration":"type","exported":false,"nullAsMissing":true,"pythonNaming":"snake","phpNaming":"camel"}',
+      '{"target":"typescript","declaration":"type","exported":false,"nullAsMissing":true,"pythonNaming":"snake","phpNaming":"camel","javaStyle":"record","jackson":true}',
     ]);
   });
 
@@ -83,6 +83,18 @@ describe("JsonToTypes", () => {
     expect(output()).toContain("        public bool $giftWrap,");
     await choose("Property names", "snake_case");
     expect(output()).toContain("        public bool $gift_wrap,");
+  });
+
+  it("writes Java, as records or classes", async () => {
+    await open('{"gift-wrap":true}');
+    await press("Generate");
+
+    await choose("Language", "Java");
+    expect(output()).toContain('    @JsonProperty("gift-wrap") boolean giftWrap');
+    await toggle("Jackson annotations");
+    expect(output()).toContain('    boolean giftWrap // JSON key "gift-wrap"');
+    await choose("Declarations", "class");
+    expect(output()).toContain("    public boolean isGiftWrap() {");
   });
 
   it("marks the position of an error and goes there", async () => {

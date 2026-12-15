@@ -1,11 +1,13 @@
-import type { NamingConvention, TypeScriptOptions } from "@devkit/tools-json";
+import type { JavaOptions, NamingConvention, TypeScriptOptions } from "@devkit/tools-json";
 
 import { createToolSettings } from "@/lib/tool-settings";
 
-export const TARGETS = ["typescript", "zod", "python", "php"] as const;
+export const TARGETS = ["typescript", "zod", "python", "php", "java"] as const;
 export type Target = (typeof TARGETS)[number];
 
 export const DECLARATIONS = ["interface", "type"] as const;
+
+export const JAVA_STYLES = ["record", "class"] as const;
 
 /** For languages in which properties can have other names than the keys. */
 export const NAMINGS = ["snake", "camel"] as const satisfies readonly NamingConvention[];
@@ -17,6 +19,8 @@ export interface Settings extends Required<TypeScriptOptions> {
   /** One for each language, because each has its own usual style. */
   pythonNaming: Naming;
   phpNaming: Naming;
+  javaStyle: Required<JavaOptions>["style"];
+  jackson: boolean;
 }
 
 const isNaming = (value: unknown) => NAMINGS.some((naming) => naming === value);
@@ -31,6 +35,8 @@ export const settingsStore = createToolSettings<Settings>(
     nullAsMissing: false,
     pythonNaming: "snake",
     phpNaming: "camel",
+    javaStyle: "record",
+    jackson: true,
   },
   {
     target: (value) => TARGETS.some((target) => target === value),
@@ -39,5 +45,7 @@ export const settingsStore = createToolSettings<Settings>(
     nullAsMissing: (value) => typeof value === "boolean",
     pythonNaming: isNaming,
     phpNaming: isNaming,
+    javaStyle: (value) => JAVA_STYLES.some((style) => style === value),
+    jackson: (value) => typeof value === "boolean",
   },
 );
