@@ -15,6 +15,8 @@ minifyJson(text);
 
 `generateJsonSchema(samples, { title: "Order" })` writes a JSON Schema (Draft 2020-12) that accepts all samples.
 
+`validateJson(data, schema)` checks JSON against a JSON Schema (Draft 2020-12). Both are texts.
+
 - Numbers and strings are copied from the input, never converted: `9007199254740993`, `1.0` and `\u00e9` stay exactly as they were.
 - Errors have a stable `code`, the line and column, an explanation and a fix hint, e.g. `trailing-comma`, `single-quotes`, `unquoted-key`, `comment`, `not-finite`.
 - Duplicate keys are kept and reported as warnings (at most 20).
@@ -73,3 +75,18 @@ if (result.ok) emitTypeScript(result.value, { declaration: "type", exported: fal
 - `tuples`: two or more arrays with the same length of 2 to 10 and different types at different positions become `prefixItems`, and can't be longer or shorter. Other arrays have `items`.
 - The tests check the samples against their schema with Ajv. Ajv ignores the key `__proto__` in `properties`, so with `additionalProperties: false` it rejects objects that have it.
 - 100,000 values take about 0.1 s on a developer machine.
+
+## Validating with a JSON Schema
+
+- JSON that breaks the rules is a result: `valid` is `false`, and `violations` has the message, JSONPath, line, column and range of each problem, in the order of the text. At most 1000 are listed (`MAX_VIOLATIONS`), `count` has all.
+- It is an error if one of the texts is not JSON, or the schema itself is wrong. `source` is `data` or `schema`. For a wrong schema, `path`, `start` and `end` say where: `invalid-schema`, `unsupported-draft`, `unknown-ref`, `invalid-pattern`, `endless-schema`, `not-a-schema` or `unusable-schema`.
+- `start` and `end` are the part to highlight. For objects and arrays it is only the key or the opening bracket, and for properties that are not allowed the key.
+- If no schema of an `anyOf` or `oneOf` matches, the reasons of all of them are listed too.
+- Only Draft 2020-12, also when `$schema` is missing. Schemas in other files or at other addresses are never loaded.
+- Formats are checked. Formats that Ajv doesn't know, such as `idn-email`, give the warning `unknown-format`.
+- Numbers are read as JavaScript does it, so very long ones are rounded before they are checked.
+- Ajv doesn't check the rules for a property `__proto__`. There is a warning if a schema has them.
+- A `pattern` can take very long for some texts. Run it in a worker with a time limit.
+- Ajv creates code with `new Function`. A Content Security Policy has to allow `'unsafe-eval'` for the worker's file, which has its own policy. The pages don't need it.
+- Import it only in the worker of its tool, because Ajv is a big library.
+- 100,000 values take about 0.1 s on a developer machine, with 11,000 violations 0.4 s.
