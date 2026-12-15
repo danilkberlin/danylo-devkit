@@ -31,4 +31,5 @@ const result = await runner.run("format", text, { signal, timeoutMs: 30_000, onP
 - One task runs at a time: a new one cancels the one before it. Use a second runner for work in parallel.
 - Cancelling ends the worker, so it also stops code that never pauses. The next task starts a new one.
 - Call `dispose()` when the tool is closed.
+- Tests can use a real thread of Node: `createNodeWorker` and `exposeInNode` from `@devkit/worker/test`.
 - In React, use the hook `useTaskRunner` of the web app; it does that for you.
