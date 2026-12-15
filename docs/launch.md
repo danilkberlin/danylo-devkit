@@ -9,7 +9,7 @@ These block it: without them there is nothing to show, or the site isn't allowed
 - [ ] The site has a public address, and `NEXT_PUBLIC_SITE_URL` is set for the production build (DK-050)
 - [ ] The legal pages are online (DK-060)
 - [ ] Lighthouse is at least 90 for tools and 95 for the home page (DK-051)
-- [ ] The QA pass is done and no serious bug is open (DK-063)
+- [ ] The [QA pass](qa.md) is done, also the checks for a person, and no P1 or P2 is open (DK-063)
 - [ ] All checks on `main` are green, also E2E
 - [ ] Version 1.0.0 is released, see [Releasing](releasing.md)
 

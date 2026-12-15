@@ -9,6 +9,7 @@ Start with [CONTRIBUTING.md](../CONTRIBUTING.md): branches, commits, pull reques
 | [Testing](testing.md)                   | choose, write and run tests                                   |
 | [Coding standards](coding-standards.md) | write code that passes the review                             |
 | [Releasing](releasing.md)               | describe a change for the changelog or publish a version      |
+| [QA](qa.md)                             | see what was tested before version 1.0                        |
 | [Launch](launch.md)                     | prepare the launch of version 1.0                             |
 | [Decisions](adr)                        | know why something was decided                                |
 
