@@ -13,7 +13,7 @@ const page = findToolDoc(pages, "json-to-types");
 if (!page) throw new Error("JSON to Types has no documentation");
 
 const examples = (section: "Input examples" | "Output examples") =>
-  [...getSection(page, section).matchAll(/```(?:json|ts|python|php)\n(.*?)```/gs)].map(
+  [...getSection(page, section).matchAll(/```(?:json|ts|python|php|java)\n(.*?)```/gs)].map(
     (match) => match[1] ?? "",
   );
 
