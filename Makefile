@@ -48,6 +48,7 @@ e2e: ## Run the e2e tests
 .PHONY: check
 check: ## Run what CI runs, except e2e
 	pnpm format:check
+	pnpm readme --check
 	pnpm lint
 	pnpm typecheck
 	pnpm test
