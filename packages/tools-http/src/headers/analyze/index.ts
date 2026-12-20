@@ -1,13 +1,16 @@
 import { groupHeaders, type ParsedHeaders } from "../parse";
+import { cachingChecks } from "./caching";
 import type { HeaderCheck } from "./check";
 import { cookieChecks } from "./cookies";
+import { corsChecks } from "./cors";
 import { cspChecks } from "./csp";
 import { securityChecks } from "./security";
 
 export interface HeaderAnalysis {
   checks: HeaderCheck[];
   /**
-   * From 0 to 100: 100 minus the penalties of the checks. It points at what to look at; it is not a security audit.
+   * From 0 to 100, for security and CORS: 100 minus the penalties of the checks. Caching doesn't
+   * count. It points at what to look at; it is not a security audit.
    */
   score: number;
   grade: "A" | "B" | "C" | "D" | "F";
@@ -22,6 +25,8 @@ export function analyzeHeaders({ headers }: ParsedHeaders): HeaderAnalysis {
     ...cspChecks(byKey),
     ...security,
     ...cookieChecks(byKey),
+    ...corsChecks(byKey),
+    ...cachingChecks(byKey),
   ];
   const penalties = checks.reduce((sum, { penalty }) => sum + penalty, 0);
   const score = Math.max(0, 100 - penalties);
