@@ -6,7 +6,9 @@ export const FIXTURES = [
   "pg15-parallel-sort",
   "pg16-cte-subplans",
   "pg16-estimates",
+  "pg16-nested-loop-many",
   "pg17-hash-aggregate",
+  "pg17-hash-join-batches",
   "pg17-update-trigger",
 ] as const;
 

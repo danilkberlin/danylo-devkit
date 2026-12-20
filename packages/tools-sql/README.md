@@ -7,6 +7,7 @@ formatSql("select a from t", { dialect: "mysql", indent: 4, keywordCase: "upper"
 minifySql(text, { dialect: "postgresql", stripComments: true });
 SQL_DIALECTS.map(dialectName); // PostgreSQL, MySQL, SQLite, …
 parseExplain(json); // the tree of nodes of a PostgreSQL plan
+analyzePlan(plan); // time per node and hints such as sorts that spill to disk
 ```
 
 ## Formatting
@@ -37,6 +38,27 @@ parseExplain(json); // the tree of nodes of a PostgreSQL plan
 - Accepts the output as psql prints it (with `QUERY PLAN` and the `+` at line ends) and as clients export it (rows with a `QUERY PLAN` column), and also only the `Plan` object.
 - Errors: `empty-input` (info), `text-format`, `not-json`, `invalid-json` (with a position), `not-explain`, `too-large`, `too-deep`. Of several plans, only the first is read (`several-plans`).
 - The plans in `src/explain/fixtures` follow the output of PostgreSQL 14 to 17, each with the keys that its version adds.
+
+### Metrics and hints
+
+`analyzePlan` adds to each node:
+
+- `inclusiveTime` (the node and its children, over all loops) and `exclusiveTime` (the node alone), in milliseconds, and `percent` of the whole statement. Under Gather, loops of workers and the leader run at the same time, so their sum is divided by the number of processes. InitPlans and SubPlans count as children of the node that runs them. `hottest` is the node with the most time of its own.
+- `estimate`: how many times the estimated and returned rows per loop differ, and in which direction.
+- `exclusiveBuffers`: buffers of the node without those of its children.
+
+Flags, each with a title and what to try:
+
+| Flag                | When                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `seq-scan-large`    | A sequential scan reads at least `LARGE_SCAN_ROWS` (100,000) rows, or plans to              |
+| `misestimate`       | Rows differ from the estimate by more than `MISESTIMATE_FACTOR` (10×), for 100 rows or more |
+| `sort-spill`        | A sort used disk                                                                            |
+| `hash-spill`        | A hash table or hash aggregate used more than one batch or disk                             |
+| `nested-loop-loops` | The inner side of a nested loop ran at least `MANY_LOOPS` (1,000) times                     |
+| `high-reads`        | A node alone read at least `HIGH_READ_BLOCKS` (10,000) blocks from outside shared buffers   |
+
+Under a Limit, fewer rows than estimated are expected and not flagged. Temporary files don't count as reads: the spill flags cover them. The UI shows `PLAN_GUIDANCE` with the flags: they are guidance, not a complete optimization audit.
 
 ## Limits
 
