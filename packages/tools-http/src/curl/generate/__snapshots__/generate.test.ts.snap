@@ -1,0 +1,135 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fetch > writes auth 1`] = `
+"// curl ran with -k, which doesn't check the TLS certificate. fetch always checks it.
+const response = await fetch("https://api.example.com/me", {
+  headers: {
+    Authorization: "Basic YWRhOnMzY3Ligqx0",
+  },
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes custom 1`] = `
+"const response = await fetch("https://cdn.example.com/a", {
+  method: "PURGE",
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes file 1`] = `
+"import { readFile } from "node:fs/promises";
+
+const response = await fetch("https://api.example.com/upload", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: await readFile("payload.json"),
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes form 1`] = `
+"const response = await fetch("https://api.example.com/search", {
+  method: "PUT",
+  headers: {
+    "Content-Type": "application/x-www-form-urlencoded",
+  },
+  body: "q=tea&size=2",
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes get 1`] = `
+"const response = await fetch("https://api.example.com/items?page=2");
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes head 1`] = `
+"const response = await fetch("https://example.com", {
+  method: "HEAD",
+});
+
+console.log(response.status, Object.fromEntries(response.headers));
+"
+`;
+
+exports[`fetch > writes json 1`] = `
+"const response = await fetch("https://api.example.com/orders", {
+  method: "POST",
+  headers: {
+    "Accept": "application/json",
+    "Cookie": "a=1; b=2",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    "0": 1.5,
+    "name": "Ada",
+    "tags": [
+      "x"
+    ],
+    "meta": {},
+    "paid": true,
+    "note": null
+  }),
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes longNumber 1`] = `
+"const response = await fetch("https://example.com", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+  },
+  body: "{\\"id\\":12345678901234567890}",
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes multipart 1`] = `
+"import { openAsBlob } from "node:fs";
+
+const form = new FormData();
+form.append("name", "Ada");
+form.append("avatar", await openAsBlob("photos/me.png", { type: "image/png" }), "me.png");
+form.append("doc", await openAsBlob("cv.pdf"), "cv.pdf");
+
+const response = await fetch("https://api.example.com/profile", {
+  method: "POST",
+  body: form,
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes strings 1`] = `
+"const response = await fetch("https://example.com/a?q=$x", {
+  method: "POST",
+  headers: {
+    "X-Quote": "it's \\"quoted\\" \\\\ $HOME",
+    "Content-Type": "application/x-www-form-urlencoded",
+  },
+  body: "line 1\\nline 2 é 'q' {\\"not\\":json",
+});
+
+console.log(response.status, await response.text());
+"
+`;
