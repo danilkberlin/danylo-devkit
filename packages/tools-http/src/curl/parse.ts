@@ -581,6 +581,7 @@ function buildRequest(
 
 /** `--data-urlencode`: `name=value`, `=value`, `value`, `name@file` or `@file`. */
 function urlencode(value: string, start: number, warn: Warn): Data {
+  // eslint-disable-next-line sonarjs/super-linear-regex -- anchored, and `.*` with the s flag ends every attempt
   const match = /^([^=@]*)([=@])?(.*)$/s.exec(value) as RegExpExecArray;
   const [, name = "", separator, rest = ""] = match;
   if (separator === "@") {

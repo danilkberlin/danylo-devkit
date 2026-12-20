@@ -209,6 +209,7 @@ function Value({ sign, label, text }: { sign: string; label: string; text: strin
 
 /** The start of a value, on one line. */
 function preview(text: string, { start, end }: Place): string {
+  // eslint-disable-next-line sonarjs/super-linear-regex -- the text is at most MAX_VALUE characters
   const value = text.slice(start, Math.min(end, start + MAX_VALUE)).replace(/\s*\n\s*/g, " ");
   return end - start > MAX_VALUE ? `${value}…` : value;
 }

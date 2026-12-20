@@ -28,6 +28,7 @@ function splitSections(body: string): { title: string; body: string }[] {
     if (marker && !fence) fence = marker;
     else if (marker?.startsWith(fence)) fence = "";
 
+    // eslint-disable-next-line sonarjs/super-linear-regex -- runs on lines of our own docs at build time
     const title = fence ? undefined : /^## +(.+?) *$/.exec(line)?.[1];
     const last = sections.at(-1);
     if (title !== undefined) sections.push({ title, body: "" });

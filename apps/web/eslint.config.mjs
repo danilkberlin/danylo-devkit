@@ -1,5 +1,6 @@
 import { defineConfig } from "eslint/config";
 
+import { complexityBaseline } from "@devkit/config-eslint/base";
 import next from "@devkit/config-eslint/next";
 
 const message = "UI text belongs in messages/en.json. Use useTranslations() or getTranslations().";
@@ -25,4 +26,5 @@ export default defineConfig([
     ignores: ["src/app/dev/**", "**/*.test.tsx", "src/test/**"],
     rules: { "no-restricted-syntax": ["error", ...hardCodedText] },
   },
+  complexityBaseline(["src/registry/validate.ts", "src/tools/regex-tester/regex-tester.tsx"]),
 ]);

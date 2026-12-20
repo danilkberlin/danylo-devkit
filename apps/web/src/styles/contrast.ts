@@ -14,6 +14,7 @@ export interface Color {
 /** WCAG 2.2 AA for normal-size text. */
 export const AA_TEXT_CONTRAST = 4.5;
 
+// eslint-disable-next-line sonarjs/super-linear-regex -- runs on our own design tokens
 const OKLCH = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+)(%?))?\s*\)$/;
 
 /** Parses `oklch(L C H)` or `oklch(L C H / A)`; L and A may be numbers or percentages. */

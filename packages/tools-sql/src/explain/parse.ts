@@ -355,7 +355,7 @@ export function parseExplain(text: string): Result<ExplainPlan> {
   const json = stripPsql(text);
   const start = json.trimStart()[0];
   if (start !== "[" && start !== "{") {
-    const textFormat = /\bcost=\d|\bactual time=|^\s*->/m.test(json);
+    const textFormat = /\bcost=\d|\bactual time=|^[ \t]*->/m.test(json);
     return err({
       code: textFormat ? "text-format" : "not-json",
       message: textFormat

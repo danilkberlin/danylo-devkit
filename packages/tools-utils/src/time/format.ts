@@ -62,6 +62,7 @@ export function toLocalIso(ns: bigint, timeZone: string): string {
 export function toIso(ns: bigint, timeZone: string): string {
   const fraction = String(ns - floorDivide(ns, UNIT_NANOSECONDS.s) * UNIT_NANOSECONDS.s)
     .padStart(9, "0")
+    // eslint-disable-next-line sonarjs/super-linear-regex -- the text has nine digits
     .replace(/0+$/, "");
   const offset = offsetAt(Number(floorDivide(ns, UNIT_NANOSECONDS.ms)), timeZone);
   const zone = timeZone === "UTC" ? "Z" : formatOffset(offset);
