@@ -7,6 +7,7 @@ import { jsonFormatter } from "@/tools/json-formatter/manifest";
 import { jsonSchema } from "@/tools/json-schema/manifest";
 import { jsonToTypes } from "@/tools/json-to-types/manifest";
 import { jwtDebugger } from "@/tools/jwt-debugger/manifest";
+import { regexTester } from "@/tools/regex-tester/manifest";
 import { sqlFormatter } from "@/tools/sql-formatter/manifest";
 import { timestampConverter } from "@/tools/timestamp-converter/manifest";
 import { urlEncoder } from "@/tools/url-encoder/manifest";
@@ -29,4 +30,5 @@ export const tools: readonly ToolManifest[] = [
   cronParser,
   envDiff,
   jsonSchema,
+  regexTester,
 ];
