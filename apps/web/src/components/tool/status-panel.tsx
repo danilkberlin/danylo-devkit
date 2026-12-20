@@ -73,7 +73,7 @@ export function Problem({
   onSelectPosition,
 }: {
   problem: ToolError;
-  onSelectPosition?: StatusPanelProps["onSelectPosition"];
+  onSelectPosition?: NonNullable<StatusPanelProps["onSelectPosition"]>;
 }) {
   const t = useTranslations("status");
   const { Icon, className } = SEVERITIES[problem.severity];

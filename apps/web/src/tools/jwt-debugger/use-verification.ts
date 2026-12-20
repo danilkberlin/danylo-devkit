@@ -27,7 +27,10 @@ export function useVerification(jwt: Jwt | null) {
   const runs = useRef(0);
 
   const isCurrent =
-    last?.inputs.jwt === jwt && last?.inputs.key === key && last.inputs.encoding === encoding;
+    last !== null &&
+    last.inputs.jwt === jwt &&
+    last.inputs.key === key &&
+    last.inputs.encoding === encoding;
 
   const verify = () => {
     if (!jwt) return;
