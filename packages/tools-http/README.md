@@ -30,3 +30,15 @@ findHeaderInfo("Strict-Transport-Security"); // category, description, link to M
 - `parseHeaders` reads headers from the browser, `curl -i` and `curl -v` (only the lines with `< `), with or without the status line. Of several responses, such as redirects, it reads the last one (`several-responses`). An empty line after the headers ends them.
 - Folded lines are joined with a space (`folded-line`). Repeated headers are kept in order; a header that must be there once, such as `Content-Type`, gives `repeated-header`. Lines that are no header give `invalid-line`, and a space before the colon `space-before-colon`. Warnings have the line.
 - The knowledge base knows 60 headers in the categories `caching`, `cors`, `security`, `content`, `cookies`, `connection` and `info`. Each has a description, a link and how it may be repeated: `list` (lines are joined with commas), `each` (such as `Set-Cookie`) or `once`.
+
+## Header analysis
+
+```ts
+const { checks, score, grade } = analyzeHeaders(parsed); // parsed from parseHeaders
+// checks: [{ id: "hsts", area: "security", status: "pass", title, detail, header, line, penalty }]
+```
+
+- Security: `hsts`, `csp` and its weaknesses (`csp-scripts`, `csp-unsafe-inline`, `csp-unsafe-eval`, `csp-wildcard`, `csp-object-src`, `csp-base-uri`), `content-type-options`, `framing` (X-Frame-Options or CSP frame-ancestors), `referrer-policy`, `permissions-policy`, `xss-protection`, `server-version`, `powered-by` and `cookie` for each Set-Cookie.
+- CORS: `cors`, `cors-origin` (several origins, `null`, `*` with credentials), `cors-vary`, `cors-credentials`, `cors-wildcard`.
+- Caching: `cache-policy` says in words who may store the response and for how long; `cache-syntax`, `cache-validator`, `cache-expires`, `cache-cookie`, `cache-vary` and `cache-pragma` point at problems.
+- Each check is `pass`, `warn`, `fail` or `info`, with the header and its line. The score is 100 minus the penalties of security and CORS checks, with the grades A (90+), B (75+), C (60+), D (40+) and F. It is indicative: it shows what to look at, and is not a security audit. Show it with that disclaimer.
