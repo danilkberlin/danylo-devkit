@@ -33,3 +33,16 @@ CODE_TARGETS; // all languages
 - Go and Java leave out headers that their clients set themselves, such as `Connection` and `Content-Length`, with a comment; Go sets `Host` as `req.Host`. Java has no multipart support, so the code builds the body with two small helper methods. Java's `HttpClient` can't skip the certificate check or decompress responses: `-k` and `--compressed` become comments.
 - Strings are written so that each language reads them back unchanged: control characters are escaped, and halves of emoji become `\uXXXX` in Java and U+FFFD in Go, whose source must be UTF-8.
 - Tests check the code with Node, `python3 -m py_compile`, `php -l`, `go vet` with `gofmt -l`, and `javac --release 11`. They are skipped where a program is missing, except with `REQUIRE_COMPILERS=1`, as in CI.
+
+## Response headers
+
+```ts
+const result = parseHeaders("HTTP/2 200\ncontent-type: text/html\ncache-control: max-age=600");
+// status: { version: "HTTP/2", code: 200, reason: "" }, headers: [{ name, value, line }]
+groupHeaders(result.value.headers); // the lines of each header together, with `info`
+findHeaderInfo("Strict-Transport-Security"); // category, description, link to MDN
+```
+
+- `parseHeaders` reads headers from the browser, `curl -i` and `curl -v` (only the lines with `< `), with or without the status line. Of several responses, such as redirects, it reads the last one (`several-responses`). An empty line after the headers ends them.
+- Folded lines are joined with a space (`folded-line`). Repeated headers are kept in order; a header that must be there once, such as `Content-Type`, gives `repeated-header`. Lines that are no header give `invalid-line`, and a space before the colon `space-before-colon`. Warnings have the line.
+- The knowledge base knows 60 headers in the categories `caching`, `cors`, `security`, `content`, `cookies`, `connection` and `info`. Each has a description, a link and how it may be repeated: `list` (lines are joined with commas), `each` (such as `Set-Cookie`) or `once`.
