@@ -1,5 +1,172 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Python requests > writes auth 1`] = `
+"import requests
+
+# curl ran with -k: the TLS certificate is not checked.
+
+response = requests.get(
+    "https://api.example.com/me",
+    auth=("ada", "s3cr€t"),
+    verify=False,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes custom 1`] = `
+"import requests
+
+response = requests.request("PURGE", "https://cdn.example.com/a")
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes file 1`] = `
+"import requests
+
+headers = {
+    "Content-Type": "application/json",
+}
+
+with open("payload.json", "rb") as file:
+    response = requests.post(
+        "https://api.example.com/upload",
+        headers=headers,
+        data=file,
+    )
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes form 1`] = `
+"import requests
+
+headers = {
+    "Content-Type": "application/x-www-form-urlencoded",
+}
+
+data = "q=tea&size=2"
+
+response = requests.put(
+    "https://api.example.com/search",
+    headers=headers,
+    data=data,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes get 1`] = `
+"import requests
+
+response = requests.get("https://api.example.com/items?page=2")
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes head 1`] = `
+"import requests
+
+response = requests.head("https://example.com")
+
+print(response.status_code, response.headers)
+"
+`;
+
+exports[`Python requests > writes json 1`] = `
+"import requests
+
+headers = {
+    "Accept": "application/json",
+    "Cookie": "a=1; b=2",
+    "Content-Type": "application/json",
+}
+
+json_data = {
+    "0": 1.5,
+    "name": "Ada",
+    "tags": [
+        "x",
+    ],
+    "meta": {},
+    "paid": True,
+    "note": None,
+}
+
+response = requests.post(
+    "https://api.example.com/orders",
+    headers=headers,
+    json=json_data,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes longNumber 1`] = `
+"import requests
+
+headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+}
+
+data = "{\\"id\\":12345678901234567890}"
+
+response = requests.post(
+    "https://example.com",
+    headers=headers,
+    data=data,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes multipart 1`] = `
+"import requests
+
+files = {
+    "name": (None, "Ada"),
+    "avatar": ("me.png", open("photos/me.png", "rb"), "image/png"),
+    "doc": ("cv.pdf", open("cv.pdf", "rb")),
+}
+
+response = requests.post(
+    "https://api.example.com/profile",
+    files=files,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
+exports[`Python requests > writes strings 1`] = `
+"import requests
+
+headers = {
+    "X-Quote": "it's \\"quoted\\" \\\\ $HOME",
+    "Content-Type": "application/x-www-form-urlencoded",
+}
+
+data = "line 1\\nline 2 é 'q' {\\"not\\":json"
+
+response = requests.post(
+    "https://example.com/a?q=$x",
+    headers=headers,
+    data=data,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
 exports[`fetch > writes auth 1`] = `
 "// curl ran with -k, which doesn't check the TLS certificate. fetch always checks it.
 const response = await fetch("https://api.example.com/me", {
