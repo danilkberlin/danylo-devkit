@@ -159,6 +159,11 @@ jobs:
         env:
           REQUIRE_COMPILERS: "1"
 
+      - name: Check the code of the cURL Converter
+        run: pnpm --filter @devkit/tools-http exec vitest run src/curl/generate
+        env:
+          REQUIRE_COMPILERS: "1"
+
   new-tool:
     name: New tool
     runs-on: ubuntu-latest
