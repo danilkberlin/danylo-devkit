@@ -9,6 +9,7 @@ New here? Read the [architecture overview](docs/architecture.md), then [add a to
 - Branch from `main`: `feat/DK-123-short-name`, `fix/DK-123-short-name`, `chore/…`.
 - To add a tool, start with `pnpm new:tool`, see [Adding a tool](docs/adding-a-tool.md).
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): subject`, e.g. `feat(json-formatter): add key sorting (DK-100)`. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. A `commit-msg` hook (husky + commitlint, installed by `pnpm install`) rejects other messages.
+- A `pre-commit` hook ([lint-staged](https://github.com/lint-staged/lint-staged), config in [`lint-staged.config.js`](lint-staged.config.js)) runs Prettier on the staged files and `eslint --fix` on staged code, with the ESLint config of each file's workspace. Fixes are added to the commit; an error that ESLint can't fix stops it. It takes a few seconds; CI runs the full checks anyway, so `git commit --no-verify` skips the hook when you need to.
 - One ticket per pull request. PRs are squash-merged, so the **PR title becomes the commit on `main`** and must follow the same format.
 - Issues use the forms under **New issue** (bug, feature, new tool). Security problems go through [private reporting](SECURITY.md), never public issues.
 - A change that users notice needs a changeset, see [Releasing](docs/releasing.md).
