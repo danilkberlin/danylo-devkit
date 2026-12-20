@@ -17,7 +17,8 @@ export function convertCase(text: string, convention: NamingConvention): string 
   const words = text
     .replace(/([\p{Ll}\p{Nd}])(\p{Lu})/gu, "$1 $2")
     .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, "$1 $2")
-    .split(/[^\p{L}\p{Nd}\p{Mn}\p{Mc}]+/u)
+    // Characters that can't be part of a name, such as the letter-like “ⸯ”, separate words.
+    .split(/(?:[^\p{ID_Continue}]|_)+/u)
     .filter(Boolean);
   const name =
     convention === "snake"
@@ -27,7 +28,7 @@ export function convertCase(text: string, convention: NamingConvention): string 
             i === 0 && convention === "camel" ? word.toLowerCase() : capitalize(word),
           )
           .join("");
-  return name === "" || /^\p{L}/u.test(name) ? name : `_${name}`;
+  return name === "" || /^\p{ID_Start}/u.test(name) ? name : `_${name}`;
 }
 
 const IRREGULAR: Readonly<Record<string, string>> = {
