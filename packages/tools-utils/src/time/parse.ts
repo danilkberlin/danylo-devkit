@@ -107,6 +107,7 @@ function readDate(
     return err({ code: "invalid-date", message: problem, hint: "Correct the date or the time." });
   }
 
+  // eslint-disable-next-line sonarjs/no-inverted-boolean-check -- `!(x <= max)` is also true for NaN
   if (!(Math.abs(wallToUtc(wall)) <= MAX_MILLISECONDS)) return outOfRange();
 
   let ms: number;
