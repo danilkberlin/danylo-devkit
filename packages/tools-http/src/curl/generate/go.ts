@@ -116,7 +116,7 @@ func addFile(form *multipart.Writer, name, path, filename, contentType string) {
 export function goString(text: string): string {
   const valid = wellFormed(text);
   // eslint-disable-next-line no-control-regex -- control characters can't be in a raw string
-  if (/["\\]/.test(valid) && !/[`\r\x00-\x08\x0b-\x1f\x7f]/.test(valid) && !valid.includes("\n")) {
+  if (/["\\]/.test(valid) && !/[`\x00-\x08\x0b-\x1f\x7f]/.test(valid) && !valid.includes("\n")) {
     return `\`${valid}\``;
   }
   return JSON.stringify(valid);
