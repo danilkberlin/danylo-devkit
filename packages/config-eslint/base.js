@@ -110,6 +110,8 @@ export const base = defineConfig([
       "sonarjs/no-unused-vars": "off",
       // Calling match() with a global pattern returns every match, which exec() does not.
       "sonarjs/prefer-regexp-exec": "off",
+      // The new:tool generator writes TODOs for the next steps on purpose.
+      "sonarjs/todo-tag": "off",
     },
   },
   {
