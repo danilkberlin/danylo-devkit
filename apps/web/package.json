@@ -18,6 +18,7 @@
     "@devkit/core": "workspace:*",
     "@devkit/editor": "workspace:*",
     "@devkit/tools-devops": "workspace:*",
+    "@devkit/tools-http": "workspace:*",
     "@devkit/tools-json": "workspace:*",
     "@devkit/tools-security": "workspace:*",
     "@devkit/tools-sql": "workspace:*",
