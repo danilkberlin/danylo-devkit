@@ -15,6 +15,7 @@ import {
   type LucideIcon,
   ServerIcon,
   ShieldIcon,
+  TerminalIcon,
   WebhookIcon,
   WrenchIcon,
 } from "lucide-react";
@@ -39,6 +40,7 @@ export const icons = {
   link: LinkIcon,
   server: ServerIcon,
   shield: ShieldIcon,
+  terminal: TerminalIcon,
   webhook: WebhookIcon,
   wrench: WrenchIcon,
 } as const satisfies Record<string, LucideIcon>;

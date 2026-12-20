@@ -1,5 +1,6 @@
 import { base64 } from "@/tools/base64/manifest";
 import { cronParser } from "@/tools/cron-parser/manifest";
+import { curlConverter } from "@/tools/curl-converter/manifest";
 import { envDiff } from "@/tools/env-diff/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
 import { jsonDiff } from "@/tools/json-diff/manifest";
@@ -29,4 +30,5 @@ export const tools: readonly ToolManifest[] = [
   cronParser,
   envDiff,
   jsonSchema,
+  curlConverter,
 ];
