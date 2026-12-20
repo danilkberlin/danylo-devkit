@@ -1,0 +1,120 @@
+---
+title: Regex Tester
+description: Test JavaScript regular expressions live, see matches and groups, replace and split text, and read what each part of a pattern means.
+---
+
+## Overview
+
+The [Regex Tester](/tools/regex-tester) runs a regular expression on a text while you type. It colors the matches, lists their groups and explains the pattern part by part. It uses the engine of your browser, so the result is exactly what JavaScript does.
+
+## What it does
+
+**Match** finds the matches and shows each group in a table. **Replace** shows the text after `String.replace`. **Split** shows the parts of `String.split`. Below the result, **Explanation** says what each part of the pattern means: characters, classes, sets, quantifiers, groups, lookarounds, anchors and backreferences. A cheat sheet and a list of the differences to PCRE are there too.
+
+## How to use
+
+1. Type the pattern without the slashes, and turn flags on or off with the buttons below it.
+2. Paste the text to test. Matches are colored in the text, and each row of the table can show its match.
+3. Choose **Replace** and type a replacement such as `$<day>.$<month>.$<year>`, or **Split**.
+4. **Copy pattern** copies it as a literal, such as `/\d+/g`. In **Replace**, **Copy output** copies the new text.
+
+## Supported operations
+
+| Mode    | Same as                     | What you see                                    |
+| ------- | --------------------------- | ----------------------------------------------- |
+| Match   | `text.matchAll(regex)`      | Every match with its groups, or the first one   |
+| Replace | `text.replace(regex, repl)` | The new text and the number of replaced matches |
+| Split   | `text.split(regex)`         | The parts, with the groups between them         |
+
+| Flag | Meaning                                                    |
+| ---- | ---------------------------------------------------------- |
+| `g`  | Find all matches, not only the first                       |
+| `i`  | Ignore case                                                |
+| `m`  | `^` and `$` match at the start and end of every line       |
+| `s`  | `.` matches line breaks too                                |
+| `u`  | Unicode: see whole characters such as emoji, allow `\p{…}` |
+| `v`  | Unicode with set operations such as `[\p{L}--[a-z]]`       |
+| `y`  | Sticky: each match must start where the last one ended     |
+
+In a replacement, `$1` inserts group 1, `$<name>` a named group, `$&` the whole match and `$$` a dollar sign.
+
+## Input examples
+
+The pattern, with the flag `g`:
+
+```text
+(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})
+```
+
+The text:
+
+```text
+Shipped on 2026-03-14 and 2026-07-02.
+```
+
+The replacement:
+
+```text
+$<day>.$<month>.$<year>
+```
+
+## Output examples
+
+The output of **Replace**:
+
+```text
+Shipped on 14.03.2026 and 02.07.2026.
+```
+
+The explanation of `^\d+`:
+
+```text
+^    The start of the text.
+\d   A digit, 0–9.
++    Repeats the part before it one or more times, as many as possible.
+```
+
+## Error handling
+
+Mistakes in the pattern are marked, and the message has a button that jumps to the place.
+
+| Pattern | Message                               |
+| ------- | ------------------------------------- |
+| `(a`    | The “(” has no closing “)”.           |
+| `a)`    | The “)” has no opening “(”.           |
+| `[a-z`  | The “[” has no closing “]”.           |
+| `+a`    | There is nothing that “+” can repeat. |
+
+Patterns run in a separate thread. A pattern that needs too long, such as `(a+)+$` on a long text of `a`, is stopped after 2 seconds. The message points at the part that repeats something that can repeat itself, and explains what to change.
+
+A replacement that names a group that doesn't exist, such as `$9`, gives a warning: JavaScript inserts `$9` as it is.
+
+## Limitations
+
+- This is the JavaScript engine. PHP, Python, Java and grep use other engines; the list under the explanation names the main differences.
+- Safari stops slow patterns itself after about half a second, and then reports **no match**. The tool can't tell this from a real answer: if Safari finds nothing where you expect a match, try the pattern in another browser.
+- The table shows the first 200 matches, and the tool finds at most 10,000. All are counted.
+- The flag `d` is not offered: the positions of the groups are always known here.
+- Without the flag `u` or `v`, an emoji counts as two characters, and a match can end in the middle of it. That gives a warning.
+
+## Privacy & security
+
+The pattern and the text stay in your browser and are never sent or saved, unless you turn on **Remember input**. The tool saves only the flags and the mode.
+
+## FAQ
+
+### Why does my pattern from PHP not work?
+
+PHP uses PCRE. Possessive quantifiers such as `a++`, atomic groups `(?>…)`, `\A`, `\z` and the flag `x` don't exist in JavaScript. Remove the delimiters too: write `\d+` with the flag `i`, not `/\d+/i`.
+
+### Why does `.` not match a line break?
+
+That is the rule without the flag `s`. Turn it on, or use `[^]` or `[\s\S]`.
+
+### What is catastrophic backtracking?
+
+A pattern such as `(a+)+` can divide a text between the inner and the outer repetition in very many ways. When there is no match, the engine tries all of them, and each extra character doubles the work. Repeat only one of them.
+
+## Related tools
+
+- [URL Encoder, Decoder & Parser](/docs/tools/url-encoder) for the query parameters that a pattern often extracts.

@@ -37,6 +37,7 @@
 | [Cron Expression Parser](apps/web/content/docs/tools/cron-parser.mdx)        | DevOps    | Read, build and check cron expressions for Unix and Quartz, and see the next runs.                                           |
 | [Environment Diff](apps/web/content/docs/tools/env-diff.mdx)                 | DevOps    | Compare two .env files and find missing variables, without showing their values.                                             |
 | [Base64 Encoder & Decoder](apps/web/content/docs/tools/base64.mdx)           | Utilities | Convert text and files to Base64, Base64URL or data URLs and back, with a preview.                                           |
+| [Regex Tester](apps/web/content/docs/tools/regex-tester.mdx)                 | Utilities | Test JavaScript regular expressions live: see matches and groups, replace and split, and read what each part means.          |
 | [Timestamp Converter](apps/web/content/docs/tools/timestamp-converter.mdx)   | Utilities | Convert Unix time, ISO 8601 and RFC 2822 dates into each other, in any time zone.                                            |
 | [URL Encoder, Decoder & Parser](apps/web/content/docs/tools/url-encoder.mdx) | Utilities | Encode and decode URLs, split them into parts and edit their query parameters.                                               |
 

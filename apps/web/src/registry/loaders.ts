@@ -16,6 +16,7 @@ export const loaders: Readonly<Record<string, () => Promise<{ default: Component
   "json-schema": () => import("@/tools/json-schema/json-schema"),
   "json-to-types": () => import("@/tools/json-to-types/json-to-types"),
   "jwt-debugger": () => import("@/tools/jwt-debugger/jwt-debugger"),
+  "regex-tester": () => import("@/tools/regex-tester/regex-tester"),
   "sql-formatter": () => import("@/tools/sql-formatter/sql-formatter"),
   "timestamp-converter": () => import("@/tools/timestamp-converter/timestamp-converter"),
   "url-encoder": () => import("@/tools/url-encoder/url-encoder"),
