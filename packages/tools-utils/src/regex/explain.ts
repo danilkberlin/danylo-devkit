@@ -54,7 +54,7 @@ const CONTROLS: Record<string, string> = {
 };
 
 const QUANTIFIER = /(?:[*+?]|\{(\d+)(?:(,)(\d*))?\})(\??)/y;
-const GROUP_START = /\((?:\?(?:(:)|(=)|(!)|(<=)|(<!)|<([^>]*)>|([a-z]*)(?:-([a-z]*))?:))?/y;
+const GROUP_START = /\((?:\?(?:(:)|(=)|(!)|(<=)|(<!)|<([^>(]*)>|([a-z]*)(?:-([a-z]*))?:))?/y;
 
 /** Splits a pattern into its parts and says what each does. Works for invalid patterns too. */
 export function explainRegex(pattern: string, flags: string): RegexToken[] {

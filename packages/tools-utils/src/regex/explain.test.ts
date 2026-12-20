@@ -182,4 +182,11 @@ describe("explainRegex", () => {
       ),
     );
   });
+
+  it("stays fast for many unclosed group names", () => {
+    const pattern = `(?<${"(?<=".repeat(20_000)}`;
+    const start = performance.now();
+    expect(explainRegex(pattern, "").length).toBeGreaterThan(20_000);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
 });
