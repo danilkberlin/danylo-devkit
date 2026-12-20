@@ -15,16 +15,16 @@ New here? Read the [architecture overview](docs/architecture.md), then [add a to
 - Before pushing, run what CI runs:
 
   ```sh
-  pnpm format:check && pnpm readme --check && pnpm lint && pnpm typecheck && pnpm test && pnpm e2e
+  pnpm format:check && pnpm readme --check && pnpm lint && pnpm dup && pnpm typecheck && pnpm test && pnpm e2e
   ```
 
-  `pnpm format` and `pnpm lint:fix` fix most formatting, import-order and unused-import problems.
+  `pnpm format` and `pnpm lint:fix` fix most formatting, import-order and unused-import problems. `pnpm dup` runs [jscpd](https://github.com/kucherenko/jscpd) with [`.jscpd.json`](.jscpd.json) and fails when more than 2% of the source (tests and fixtures left out) is copy-pasted; it prints each clone, so move the shared code into a function or component.
 
 ## Continuous integration
 
 | Workflow                                             | Runs on                                          | Job (status check)                                     | What it does                                                                                                                              |
 | ---------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `readme --check`, `lint`, `typecheck`, `test`, `build`                                  |
+| [`ci.yml`](.github/workflows/ci.yml)                 | PRs, push to `main`                              | `Lint, typecheck, test, build`                         | `pnpm install --frozen-lockfile`, `format:check`, `readme --check`, `lint`, `dup`, `typecheck`, `test`, `build`                           |
 |                                                      |                                                  | `E2E`                                                  | Playwright browsers, then `pnpm e2e` (build + Chromium, Firefox, WebKit, mobile)                                                          |
 |                                                      |                                                  | `Benchmarks`                                           | `pnpm bench`: Vitest benchmarks of the tool logic                                                                                         |
 |                                                      |                                                  | `Generated code`                                       | Compiles the code that JSON to Types writes with Python, PHP and Java, and reads JSON with Pydantic and Jackson                           |
