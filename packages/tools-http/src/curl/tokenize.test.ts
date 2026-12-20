@@ -101,6 +101,10 @@ describe("splitCommand in Bash", () => {
     });
   });
 
+  it('reads a ^" in single quotes as text', () => {
+    expect(values(`curl '^"' https://example.com`)).toEqual(["curl", '^"', "https://example.com"]);
+  });
+
   it("reads back any word that is put in single quotes", () => {
     fc.assert(
       fc.property(fc.array(fc.string(), { minLength: 1, maxLength: 5 }), (words) => {

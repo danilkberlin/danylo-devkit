@@ -9,6 +9,7 @@ export {
 export { detectFileType, type FileType } from "./base64/file-type";
 export { decodeUtf8 } from "./base64/text";
 export { compileRegex, REGEX_FLAGS, type RegexFlag } from "./regex/compile";
+export { explainRegex, type RegexToken, type RegexTokenKind } from "./regex/explain";
 export {
   matchRegex,
   type RegexMatch,
