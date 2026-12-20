@@ -16,3 +16,12 @@ export {
   type HeaderInfo,
   type HeaderRepeat,
 } from "./headers/knowledge";
+export {
+  groupHeaders,
+  type HeaderGroup,
+  MAX_HEADERS_LENGTH,
+  type ParsedHeaders,
+  parseHeaders,
+  type RawHeader,
+  type StatusLine,
+} from "./headers/parse";
