@@ -1,5 +1,736 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Go net/http > writes auth 1`] = `
+"package main
+
+import (
+	"crypto/tls"
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, err := http.NewRequest("GET", "https://api.example.com/me", nil)
+	check(err)
+	req.SetBasicAuth("ada", "s3cr€t")
+
+	// curl ran with -k: the TLS certificate is not checked.
+	client := &http.Client{Transport: &http.Transport{
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+	}}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes custom 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, err := http.NewRequest("PURGE", "https://cdn.example.com/a", nil)
+	check(err)
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes file 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+)
+
+func main() {
+	body, err := os.Open("payload.json")
+	check(err)
+	defer body.Close()
+
+	req, err := http.NewRequest("POST", "https://api.example.com/upload", body)
+	check(err)
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes form 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
+func main() {
+	body := strings.NewReader("q=tea&size=2")
+
+	req, err := http.NewRequest("PUT", "https://api.example.com/search", body)
+	check(err)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes get 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, err := http.NewRequest("GET", "https://api.example.com/items?page=2", nil)
+	check(err)
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes head 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, err := http.NewRequest("HEAD", "https://example.com", nil)
+	check(err)
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes json 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
+func main() {
+	body := strings.NewReader(\`{"name":"Ada","tags":["x"],"meta":{},"paid":true,"note":null,"0":1.5}\`)
+
+	req, err := http.NewRequest("POST", "https://api.example.com/orders", body)
+	check(err)
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("Cookie", "a=1; b=2")
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes longNumber 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
+func main() {
+	body := strings.NewReader(\`{"id":12345678901234567890}\`)
+
+	req, err := http.NewRequest("POST", "https://example.com", body)
+	check(err)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes multipart 1`] = `
+"package main
+
+import (
+	"bytes"
+	"fmt"
+	"io"
+	"mime/multipart"
+	"net/http"
+	"net/textproto"
+	"os"
+)
+
+func main() {
+	var body bytes.Buffer
+	form := multipart.NewWriter(&body)
+	check(form.WriteField("name", "Ada"))
+	addFile(form, "avatar", "photos/me.png", "me.png", "image/png")
+	addFile(form, "doc", "cv.pdf", "cv.pdf", "application/octet-stream")
+	check(form.Close())
+
+	req, err := http.NewRequest("POST", "https://api.example.com/profile", &body)
+	check(err)
+	req.Header.Set("Content-Type", form.FormDataContentType())
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+// addFile adds a file to the form, with its content type.
+func addFile(form *multipart.Writer, name, path, filename, contentType string) {
+	file, err := os.Open(path)
+	check(err)
+	defer file.Close()
+
+	header := make(textproto.MIMEHeader)
+	header.Set("Content-Disposition", fmt.Sprintf(\`form-data; name=%q; filename=%q\`, name, filename))
+	header.Set("Content-Type", contentType)
+	part, err := form.CreatePart(header)
+	check(err)
+	_, err = io.Copy(part, file)
+	check(err)
+}
+"
+`;
+
+exports[`Go net/http > writes restricted 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
+func main() {
+	body := strings.NewReader("abc")
+
+	req, err := http.NewRequest("POST", "http://10.0.0.1/", body)
+	check(err)
+	req.Host = "a.example"
+	// Go sets "Connection" itself.
+	// Go sets "Content-Length" itself.
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Go net/http > writes strings 1`] = `
+"package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
+func main() {
+	body := strings.NewReader("line 1\\nline 2 é 'q' {\\"not\\":json")
+
+	req, err := http.NewRequest("POST", "https://example.com/a?q=$x", body)
+	check(err)
+	req.Header.Set("X-Quote", \`it's "quoted" \\ $HOME\`)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	check(err)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	check(err)
+	fmt.Println(resp.StatusCode, string(data))
+}
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+"
+`;
+
+exports[`Java HttpClient > writes auth 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // curl ran with -k. HttpClient always checks the TLS certificate.
+        // curl ran with --compressed. HttpClient doesn't decompress responses.
+
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/me"))
+                .header("Authorization", "Basic " + Base64.getEncoder().encodeToString("ada:s3cr€t".getBytes(StandardCharsets.UTF_8)))
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes custom 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://cdn.example.com/a"))
+                .method("PURGE", HttpRequest.BodyPublishers.noBody())
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes file 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.file.Path;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/upload"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofFile(Path.of("payload.json")))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes form 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/search"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString("q=tea&size=2"))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes get 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/items?page=2"))
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes head 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://example.com"))
+                .method("HEAD", HttpRequest.BodyPublishers.noBody())
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.headers().map());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes json 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/orders"))
+                .header("Accept", "application/json")
+                .header("Cookie", "a=1; b=2")
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString("{\\"name\\":\\"Ada\\",\\"tags\\":[\\"x\\"],\\"meta\\":{},\\"paid\\":true,\\"note\\":null,\\"0\\":1.5}"))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes longNumber 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://example.com"))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString("{\\"id\\":12345678901234567890}"))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes multipart 1`] = `
+"import java.io.ByteArrayOutputStream;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.UUID;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        String boundary = "devkit-" + UUID.randomUUID();
+        ByteArrayOutputStream body = new ByteArrayOutputStream();
+        addField(body, boundary, "name", "Ada");
+        addFile(body, boundary, "avatar", Path.of("photos/me.png"), "me.png", "image/png");
+        addFile(body, boundary, "doc", Path.of("cv.pdf"), "cv.pdf", "application/octet-stream");
+        body.write(("--" + boundary + "--\\r\\n").getBytes(StandardCharsets.UTF_8));
+
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/profile"))
+                .header("Content-Type", "multipart/form-data; boundary=" + boundary)
+                .POST(HttpRequest.BodyPublishers.ofByteArray(body.toByteArray()))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+
+    static void addField(ByteArrayOutputStream body, String boundary, String name, String value) throws Exception {
+        String part = "--" + boundary + "\\r\\n"
+                + "Content-Disposition: form-data; name=\\"" + name + "\\"\\r\\n\\r\\n"
+                + value + "\\r\\n";
+        body.write(part.getBytes(StandardCharsets.UTF_8));
+    }
+
+    static void addFile(ByteArrayOutputStream body, String boundary, String name, Path path, String filename, String contentType) throws Exception {
+        String head = "--" + boundary + "\\r\\n"
+                + "Content-Disposition: form-data; name=\\"" + name + "\\"; filename=\\"" + filename + "\\"\\r\\n"
+                + "Content-Type: " + contentType + "\\r\\n\\r\\n";
+        body.write(head.getBytes(StandardCharsets.UTF_8));
+        body.write(Files.readAllBytes(path));
+        body.write("\\r\\n".getBytes(StandardCharsets.UTF_8));
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes restricted 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // HttpClient sets "Host" itself.
+        // HttpClient sets "Connection" itself.
+        // HttpClient sets "Content-Length" itself.
+
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://10.0.0.1/"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString("abc"))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
+exports[`Java HttpClient > writes strings 1`] = `
+"import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://example.com/a?q=$x"))
+                .header("X-Quote", "it's \\"quoted\\" \\\\ $HOME")
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString("line 1\\nline 2 é 'q' {\\"not\\":json"))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}
+"
+`;
+
 exports[`PHP Guzzle > writes auth 1`] = `
 "<?php
 
@@ -193,6 +924,29 @@ echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
 "
 `;
 
+exports[`PHP Guzzle > writes restricted 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('POST', 'http://10.0.0.1/', [
+    'headers' => [
+        'Host' => 'a.example',
+        'Connection' => 'keep-alive',
+        'Content-Length' => '3',
+        'Content-Type' => 'application/x-www-form-urlencoded',
+    ],
+    'body' => 'abc',
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
 exports[`PHP Guzzle > writes strings 1`] = `
 "<?php
 
@@ -361,6 +1115,28 @@ print(response.status_code, response.text)
 "
 `;
 
+exports[`Python requests > writes restricted 1`] = `
+"import requests
+
+headers = {
+    "Host": "a.example",
+    "Connection": "keep-alive",
+    "Content-Length": "3",
+    "Content-Type": "application/x-www-form-urlencoded",
+}
+
+data = "abc"
+
+response = requests.post(
+    "http://10.0.0.1/",
+    headers=headers,
+    data=data,
+)
+
+print(response.status_code, response.text)
+"
+`;
+
 exports[`Python requests > writes strings 1`] = `
 "import requests
 
@@ -495,6 +1271,22 @@ form.append("doc", await openAsBlob("cv.pdf"), "cv.pdf");
 const response = await fetch("https://api.example.com/profile", {
   method: "POST",
   body: form,
+});
+
+console.log(response.status, await response.text());
+"
+`;
+
+exports[`fetch > writes restricted 1`] = `
+"const response = await fetch("http://10.0.0.1/", {
+  method: "POST",
+  headers: {
+    "Host": "a.example",
+    "Connection": "keep-alive",
+    "Content-Length": "3",
+    "Content-Type": "application/x-www-form-urlencoded",
+  },
+  body: "abc",
 });
 
 console.log(response.status, await response.text());

@@ -26,5 +26,8 @@ export const SAMPLES = {
   strings: parse(
     String.raw`curl 'https://example.com/a?q=$x' -H "X-Quote: it's \"quoted\" \\ \$HOME" --data-raw $'line 1\nline 2 \u00e9 \'q\' {"not":json'`,
   ),
+  restricted: parse(
+    "curl -H 'Host: a.example' -H 'Connection: keep-alive' -H 'Content-Length: 3' -d abc http://10.0.0.1/",
+  ),
   longNumber: parse(`curl --json '{"id":12345678901234567890}' https://example.com`),
 };

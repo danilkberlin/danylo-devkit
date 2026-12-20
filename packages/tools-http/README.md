@@ -21,7 +21,7 @@ splitCommand(`curl -H 'a: b'`); // the words, as a shell splits them
 ## Code from a request
 
 ```ts
-generateCode(request, "fetch"); // also "python" (requests) and "php" (Guzzle 7)
+generateCode(request, "fetch"); // also "python" (requests), "php" (Guzzle 7), "go" (net/http) and "java" (HttpClient, Java 11+)
 CODE_TARGETS; // all languages
 ```
 
@@ -30,4 +30,6 @@ CODE_TARGETS; // all languages
 - Headers with the same name are joined, cookies with `; `. The `Content-Type` of a multipart body is left out: the libraries add it with their boundary.
 - Files of `-d @file` and `-F name=@file` are read when the code runs: with `readFile` and `openAsBlob` from Node, `open()` in Python and `Utils::tryFopen` in PHP.
 - `-k` turns off the certificate check where the library can (`verify=False`, `'verify' => false`); `fetch` gets a comment. The libraries follow redirects as if `-L` were there.
-- Tests check the syntax of the code with Node, `python3 -m py_compile` and `php -l`. They are skipped where Python or PHP is missing, except with `REQUIRE_COMPILERS=1`, as in CI.
+- Go and Java leave out headers that their clients set themselves, such as `Connection` and `Content-Length`, with a comment; Go sets `Host` as `req.Host`. Java has no multipart support, so the code builds the body with two small helper methods. Java's `HttpClient` can't skip the certificate check or decompress responses: `-k` and `--compressed` become comments.
+- Strings are written so that each language reads them back unchanged: control characters are escaped, and halves of emoji become `\uXXXX` in Java and U+FFFD in Go, whose source must be UTF-8.
+- Tests check the code with Node, `python3 -m py_compile`, `php -l`, `go vet` with `gofmt -l`, and `javac --release 11`. They are skipped where a program is missing, except with `REQUIRE_COMPILERS=1`, as in CI.

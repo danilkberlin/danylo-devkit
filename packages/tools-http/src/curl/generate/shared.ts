@@ -60,3 +60,7 @@ export const indent = (text: string, by: string) => text.replaceAll("\n", `\n${b
 export const quoted = (text: string) => JSON.stringify(text);
 
 export type { HttpHeader };
+
+/** Replaces halves of emoji that have no other half with U+FFFD, as `toWellFormed` does. */
+export const wellFormed = (text: string) =>
+  text.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "\ufffd");
