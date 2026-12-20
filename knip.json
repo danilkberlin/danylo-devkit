@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["*.config.js"]
+    },
+    "apps/web": {
+      "entry": [
+        "src/**/*.{test,bench}.{ts,tsx}",
+        "{src,e2e}/**/*.{e2e,perf}.ts",
+        "scripts/**/*.ts"
+      ],
+      "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.ts", "e2e/**/*.ts"]
+    },
+    "packages/*": {
+      "entry": ["src/index.ts", "src/**/*.{test,bench}.{ts,tsx}", "vitest.setup.ts"],
+      "project": ["src/**/*.{ts,tsx}", "test/**/*.ts"]
+    }
+  },
+  "ignoreExportsUsedInFile": true,
+  "ignoreBinaries": ["go"],
+  "ignoreIssues": {
+    "packages/config-eslint/*.js": ["duplicates"],
+    "apps/web/src/components/ui/**": ["exports"]
+  }
+}
