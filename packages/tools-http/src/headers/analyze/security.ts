@@ -225,7 +225,7 @@ function permissionsPolicy(headers: Headers): HeaderCheck {
 function xssProtection(headers: Headers): HeaderCheck[] {
   const key = "x-xss-protection";
   const value = joined(headers, key)?.trim();
-  if (value === undefined || value === null) return [];
+  if (value === undefined) return [];
   const off = value === "0";
   return [
     check(headers, key, {
