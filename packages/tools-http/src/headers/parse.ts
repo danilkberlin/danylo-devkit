@@ -37,9 +37,10 @@ export interface HeaderGroup {
 /** Longer texts are not a set of headers. */
 export const MAX_HEADERS_LENGTH = 1_000_000;
 
+// eslint-disable-next-line sonarjs/super-linear-regex -- runs on one line, anchored at both ends
 const STATUS_LINE = /^(HTTP\/\d(?:\.\d)?) +(\d{3})(?: +(.*))?$/i;
 /** A token, as RFC 9110 allows in names, and the pseudo-headers of HTTP/2 such as `:status`. */
-const NAME = /^:?[!#$%&'*+\-.^_`|~\w]+$/;
+const NAME = /^:?[!#$%&'*+\-.^`|~\w]+$/;
 
 /**
  * Reads response headers as they are pasted: from the browser, from `curl -i` or `curl -v`, with

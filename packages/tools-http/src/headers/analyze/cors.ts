@@ -7,7 +7,7 @@ export function corsChecks(headers: Headers): HeaderCheck[] {
   const area = "cors";
   const origin = joined(headers, ORIGIN)?.trim();
   const credentials = joined(headers, "access-control-allow-credentials")?.trim();
-  if (origin === undefined || origin === null) {
+  if (origin === undefined) {
     return [
       check(headers, ORIGIN, {
         id: "cors",
@@ -91,7 +91,7 @@ export function corsChecks(headers: Headers): HeaderCheck[] {
     }
   }
 
-  if (credentials !== undefined && credentials !== null && !withCredentials) {
+  if (credentials !== undefined && !withCredentials) {
     add(
       "access-control-allow-credentials",
       "cors-credentials",

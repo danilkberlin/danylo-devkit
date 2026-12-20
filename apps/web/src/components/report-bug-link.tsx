@@ -10,7 +10,7 @@ const subscribe = () => () => undefined;
 
 interface ReportBugLinkProps {
   /** The tool the report is about, if any. */
-  tool?: Pick<ToolManifest, "id" | "name"> | undefined;
+  tool?: Pick<ToolManifest, "id" | "name">;
   children: ReactNode;
 }
 

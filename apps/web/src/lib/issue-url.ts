@@ -7,6 +7,7 @@ const BROWSERS = [
   ["Opera", /\bOPR\/(\d+)/],
   ["Firefox", /\b(?:Firefox|FxiOS)\/(\d+)/],
   ["Chrome", /\b(?:Chrome|CriOS)\/(\d+)/],
+  // eslint-disable-next-line sonarjs/super-linear-regex -- runs once on the browser's user agent
   ["Safari", /\bVersion\/(\d+(?:\.\d+)?).* Safari\//],
 ] as const;
 

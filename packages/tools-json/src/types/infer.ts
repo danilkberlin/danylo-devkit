@@ -143,7 +143,7 @@ class ModelBuilder {
       return `${JSON.stringify(key)}${optional ? "?" : ""}:${this.describe(shape)}`;
     });
     // Empty objects have nothing in common that would make them the same thing.
-    const content = properties.length ? properties.sort().join() : `empty ${this.ids.size}`;
+    const content = properties.length ? properties.toSorted().join() : `empty ${this.ids.size}`;
     const id = this.known.get(content) ?? this.known.size;
     this.known.set(content, id);
     this.ids.set(object, id);

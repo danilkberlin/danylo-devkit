@@ -15,7 +15,8 @@ export function encodeBase64(bytes: Uint8Array, style: Base64Style = "standard")
   const text = parts.join("");
   return style === "standard"
     ? text
-    : text.replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+    : // btoa() puts at most two `=` at the end.
+      text.replaceAll("+", "-").replaceAll("/", "_").replace(/==?$/, "");
 }
 
 /** A URL that contains the data itself, e.g. for small images in CSS. */
