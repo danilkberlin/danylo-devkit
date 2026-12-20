@@ -8,3 +8,11 @@ export {
 } from "./curl/model";
 export { parseCurl } from "./curl/parse";
 export { MAX_COMMAND_LENGTH, splitCommand, type Word } from "./curl/tokenize";
+export {
+  findHeaderInfo,
+  HEADER_CATEGORIES,
+  HEADER_INFO,
+  type HeaderCategory,
+  type HeaderInfo,
+  type HeaderRepeat,
+} from "./headers/knowledge";
