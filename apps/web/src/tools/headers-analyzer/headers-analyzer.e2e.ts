@@ -52,7 +52,7 @@ test("explains the sample by category with links to MDN", async ({ page }) => {
   await expect(page.getByRole("region", { name: "CORS" })).toContainText("https://app.example.com");
   await expect(page.getByRole("region", { name: "Caching" })).toContainText("10 minutes");
   const link = page.getByRole("link", { name: "More about Strict-Transport-Security" });
-  await expect(link).toHaveAttribute("href", /developer\.mozilla\.org/);
+  await expect(link).toHaveAttribute("href", /^https:\/\/developer\.mozilla\.org\//);
 });
 
 test("reads curl -v output and warns about lines that are no header", async ({ page }) => {

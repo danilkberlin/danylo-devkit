@@ -47,7 +47,7 @@ describe("HeadersAnalyzer", () => {
     expect(headers.getByText("2 times")).toBeInTheDocument();
     expect(
       headers.getByRole("link", { name: "More about Cache-Control", hidden: true }),
-    ).toHaveAttribute("href", expect.stringContaining("developer.mozilla.org"));
+    ).toHaveAttribute("href", expect.stringMatching(/^https:\/\/developer\.mozilla\.org\//));
     expect(headers.getByText(/doesn't know this header/)).toBeInTheDocument();
   });
 
