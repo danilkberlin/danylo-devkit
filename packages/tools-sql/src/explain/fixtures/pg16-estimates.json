@@ -1,0 +1,57 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Hash Join",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Join Type": "Left",
+      "Startup Cost": 30.85,
+      "Total Cost": 1402.18,
+      "Plan Rows": 9850,
+      "Plan Width": 72,
+      "Inner Unique": true,
+      "Hash Cond": "(u.team_id = t.id)",
+      "Plans": [
+        {
+          "Node Type": "Seq Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "users",
+          "Schema": "public",
+          "Alias": "u",
+          "Startup Cost": 0.0,
+          "Total Cost": 1245.0,
+          "Plan Rows": 9850,
+          "Plan Width": 40,
+          "Filter": "(deleted_at IS NULL)"
+        },
+        {
+          "Node Type": "Hash",
+          "Parent Relationship": "Inner",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 18.7,
+          "Total Cost": 18.7,
+          "Plan Rows": 970,
+          "Plan Width": 36,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "teams",
+              "Schema": "public",
+              "Alias": "t",
+              "Startup Cost": 0.0,
+              "Total Cost": 18.7,
+              "Plan Rows": 970,
+              "Plan Width": 36
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

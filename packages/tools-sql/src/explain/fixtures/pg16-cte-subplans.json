@@ -1,0 +1,158 @@
+[
+  {
+    "Plan": {
+      "Node Type": "CTE Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "CTE Name": "recent",
+      "Alias": "r",
+      "Startup Cost": 1243.59,
+      "Total Cost": 8410.27,
+      "Plan Rows": 167,
+      "Plan Width": 44,
+      "Actual Startup Time": 6.802,
+      "Actual Total Time": 41.396,
+      "Actual Rows": 211,
+      "Actual Loops": 1,
+      "Filter": "((total > $1) AND (SubPlan 3))",
+      "Rows Removed by Filter": 289,
+      "Plans": [
+        {
+          "Node Type": "Limit",
+          "Parent Relationship": "InitPlan",
+          "Subplan Name": "CTE recent",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1225.31,
+          "Total Cost": 1226.56,
+          "Plan Rows": 500,
+          "Plan Width": 44,
+          "Actual Startup Time": 6.491,
+          "Actual Total Time": 6.712,
+          "Actual Rows": 500,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1225.31,
+              "Total Cost": 1250.31,
+              "Plan Rows": 10000,
+              "Plan Width": 44,
+              "Actual Startup Time": 6.488,
+              "Actual Total Time": 6.581,
+              "Actual Rows": 500,
+              "Actual Loops": 1,
+              "Sort Key": ["orders.created_at DESC"],
+              "Sort Method": "top-N heapsort",
+              "Sort Space Used": 102,
+              "Sort Space Type": "Memory",
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "orders",
+                  "Alias": "orders",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 184.0,
+                  "Plan Rows": 10000,
+                  "Plan Width": 44,
+                  "Actual Startup Time": 0.009,
+                  "Actual Total Time": 1.402,
+                  "Actual Rows": 10000,
+                  "Actual Loops": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parent Relationship": "InitPlan",
+          "Subplan Name": "InitPlan 2 (returns $1)",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 18.28,
+          "Total Cost": 18.29,
+          "Plan Rows": 1,
+          "Plan Width": 32,
+          "Actual Startup Time": 0.288,
+          "Actual Total Time": 0.289,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "settings",
+              "Alias": "settings",
+              "Startup Cost": 0.0,
+              "Total Cost": 18.25,
+              "Plan Rows": 12,
+              "Plan Width": 32,
+              "Actual Startup Time": 0.004,
+              "Actual Total Time": 0.006,
+              "Actual Rows": 12,
+              "Actual Loops": 1
+            }
+          ]
+        },
+        {
+          "Node Type": "Index Only Scan",
+          "Parent Relationship": "SubPlan",
+          "Subplan Name": "SubPlan 3",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "vip_customers_pkey",
+          "Relation Name": "vip_customers",
+          "Alias": "v",
+          "Startup Cost": 0.15,
+          "Total Cost": 8.17,
+          "Plan Rows": 1,
+          "Plan Width": 0,
+          "Actual Startup Time": 0.066,
+          "Actual Total Time": 0.066,
+          "Actual Rows": 0,
+          "Actual Loops": 500,
+          "Index Cond": "(id = r.customer_id)",
+          "Rows Removed by Index Recheck": 0,
+          "Heap Fetches": 0
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Parent Relationship": "SubPlan",
+          "Subplan Name": "SubPlan 4",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "refunds",
+          "Alias": "refunds",
+          "Startup Cost": 0.0,
+          "Total Cost": 35.5,
+          "Plan Rows": 3,
+          "Plan Width": 0,
+          "Actual Startup Time": 0.0,
+          "Actual Total Time": 0.0,
+          "Actual Rows": 0,
+          "Actual Loops": 0,
+          "Filter": "(order_id = r.id)"
+        }
+      ]
+    },
+    "Settings": {
+      "work_mem": "8MB",
+      "random_page_cost": "1.1"
+    },
+    "Planning Time": 0.402,
+    "Triggers": [],
+    "Execution Time": 41.708
+  }
+]
