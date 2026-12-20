@@ -1,0 +1,124 @@
+---
+title: HTTP Headers Analyzer
+description: Paste response headers to see what each one does, and check the security, CORS and caching headers.
+---
+
+## Overview
+
+[HTTP Headers Analyzer](/tools/headers-analyzer) explains the headers of an HTTP response and checks them. Paste them from the network tab of your browser or from `curl -i`, and see which security headers are missing, who may read the response from a script and how long it may be cached.
+
+## What it does
+
+It reads the headers and gives each check one of these results:
+
+| Result  | Meaning                                                         |
+| ------- | --------------------------------------------------------------- |
+| Passed  | The header is there and set well                                |
+| Warning | The header is missing or weak, but this is not always a problem |
+| Problem | The header is missing or set in a way that is often a weakness  |
+| Note    | What the header means, without a judgment                       |
+
+The checks come in three areas:
+
+- **Security**: `Strict-Transport-Security`, `Content-Security-Policy` with its directives, `X-Content-Type-Options`, framing (`X-Frame-Options` or `frame-ancestors`), `Referrer-Policy`, `Permissions-Policy`, the attributes of each cookie, and headers that give away the server software.
+- **CORS**: which origins may read the response, with credentials or not, and the methods and headers that preflight requests allow.
+- **Caching**: whether browsers and shared caches may store the response, for how long, and how they check it again.
+
+Every header also gets a short description by category, with a link to its reference on MDN.
+
+The checks add up to an indicative score from 0 to 100 and a grade from A to F.
+
+## How to use
+
+1. Open the network tab of your browser's developer tools, select the request and copy its response headers. Or run `curl -i https://example.com` and copy what it prints.
+2. Paste the text into the field on the left. The results follow every change.
+3. Read the problems and warnings first. Press the line number next to a result to see the header in the text.
+
+On small screens, the headers and the analysis are behind tabs.
+
+## Supported operations
+
+| Input                  | What the tool does                                               |
+| ---------------------- | ---------------------------------------------------------------- |
+| Status line            | Reads it, such as `HTTP/1.1 200 OK` or `HTTP/2 200`              |
+| `curl -v`              | Reads the lines that start with `<` and ignores the others       |
+| Several responses      | Reads only the last one, such as the end of a chain of redirects |
+| Folded lines           | Joins them to the header before                                  |
+| Repeated headers       | Keeps every value, and warns where a header should be there once |
+| Body after the headers | Ignores everything after the first empty line                    |
+
+Names of headers are compared without case: `content-type` and `Content-Type` are the same.
+
+## Input examples
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: max-age=3600
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Access-Control-Allow-Origin: *
+Set-Cookie: session=abc; Path=/; HttpOnly
+Server: nginx/1.25.3
+```
+
+## Output examples
+
+The example gets the grade D, with 47 of 100. These are its results:
+
+| Area     | Result  | Check                                                              |
+| -------- | ------- | ------------------------------------------------------------------ |
+| Security | Passed  | Strict-Transport-Security is set for 1 year, with subdomains.      |
+| Security | Problem | Content-Security-Policy is missing.                                |
+| Security | Passed  | X-Content-Type-Options is nosniff.                                 |
+| Security | Problem | Nothing says who may show the page in a frame.                     |
+| Security | Note    | Referrer-Policy is missing.                                        |
+| Security | Warning | Permissions-Policy is missing.                                     |
+| Security | Warning | Server tells its version: “nginx/1.25.3”.                          |
+| Security | Warning | Cookie “session” has no Secure, SameSite.                          |
+| CORS     | Note    | Any site may read the response: Access-Control-Allow-Origin is \*. |
+| Caching  | Note    | Browsers and shared caches may store it, and use it for 1 hour.    |
+
+Each result also says why it matters and what to change.
+
+## Error handling
+
+Lines that the tool can't read are named with their line number, and the rest is still checked:
+
+| Line                       | Message                                                                |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `Content-Type text/html`   | “Content-Type text/html” is not a header.                              |
+| `Content-Type : text/html` | “Content-Type” has a space before its colon, which HTTP doesn't allow. |
+
+A header that should be there once, such as `Content-Type`, gets a warning when it is repeated. Text without any header gets the message “The text has no headers.”
+
+## Limitations
+
+- The text can be at most 1 million characters long.
+- The tool sees only the headers that you paste. It doesn't send a request, so it can't follow redirects, compare pages or check TLS.
+- The score is indicative: it points at what to look at and is not a security audit. A low grade can be right for an API that a browser never shows, and a high grade says nothing about the application behind it.
+- The checks follow current advice from MDN and OWASP. Obsolete headers, such as `X-XSS-Protection`, are checked only for settings that do harm.
+- Request headers can be pasted too, but the checks are made for responses.
+
+## Privacy & security
+
+The headers stay in your browser and are never sent. Headers often hold cookies and tokens: the text is saved in your browser only if you turn on "Remember input".
+
+## FAQ
+
+### Where do I find the response headers?
+
+In Chrome, Edge and Firefox, open the developer tools, then the Network tab, and select a request. The Headers panel shows them, and you can copy them with "Raw". With curl, run `curl -sI https://example.com` for the headers alone.
+
+### Why does my API get a low grade?
+
+Many security headers protect pages that a browser shows, such as against framing. An API that only returns JSON needs fewer of them. Read the results, not only the grade.
+
+### Why is CORS not checked as a problem when the origin is `*`?
+
+Public data, such as fonts or an open API, may be read by any site. It becomes a problem with credentials, which the tool reports.
+
+## Related tools
+
+- [JWT Debugger](/docs/tools/jwt-debugger) decodes the tokens in `Authorization` headers and cookies.
+- [URL Encoder, Decoder & Parser](/docs/tools/url-encoder) takes apart the URLs in redirects and links.

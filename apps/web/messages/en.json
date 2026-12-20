@@ -767,6 +767,45 @@
     "reportDuplicates": "Set more than once in {file}",
     "reportDuplicate": "{name} (lines {lines})"
   },
+  "headersAnalyzer": {
+    "input": "Response headers",
+    "inputLabel": "Response headers to analyze",
+    "placeholder": "Paste the response headers, for example from the network tab of your browser or from curl -i…",
+    "result": "Analysis",
+    "empty": "The analysis of the headers appears here.",
+    "idle": "Paste response headers to analyze them",
+    "score": "Indicative score: {grade} ({score, number} of 100)",
+    "counts": "{fail, plural, =0 {No problems} one {# problem} other {# problems}}, {warn, plural, =0 {no warnings} one {# warning} other {# warnings}}, {pass, number} passed.",
+    "disclaimer": "The score only points at what to look at. It is not a security audit: it can't see the server, the application or what the headers protect.",
+    "areas": {
+      "security": "Security",
+      "cors": "CORS",
+      "caching": "Caching"
+    },
+    "status": {
+      "pass": "Passed",
+      "warn": "Warning",
+      "fail": "Problem",
+      "info": "Note"
+    },
+    "line": "line {line, number}",
+    "headers": "{count, plural, one {# header} other {# headers}}",
+    "categories": {
+      "caching": "Caching",
+      "cors": "CORS",
+      "security": "Security",
+      "content": "Content",
+      "cookies": "Cookies",
+      "connection": "Connection",
+      "info": "Server and other information",
+      "other": "Other"
+    },
+    "showHeader": "Show {name} in the text, line {line, number}",
+    "times": "{count, plural, other {# times}}",
+    "emptyValue": "(empty)",
+    "unknown": "The tool doesn't know this header. Headers that start with X- are often specific to an application.",
+    "learnMore": "More about {name}"
+  },
   "curlConverter": {
     "input": "curl command",
     "inputLabel": "curl command to convert",

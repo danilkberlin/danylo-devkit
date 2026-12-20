@@ -11,6 +11,7 @@ export const loaders: Readonly<Record<string, () => Promise<{ default: Component
   "curl-converter": () => import("@/tools/curl-converter/curl-converter"),
   "env-diff": () => import("@/tools/env-diff/env-diff"),
   "hash-generator": () => import("@/tools/hash-generator/hash-generator"),
+  "headers-analyzer": () => import("@/tools/headers-analyzer/headers-analyzer"),
   "json-diff": () => import("@/tools/json-diff/json-diff"),
   "json-formatter": () => import("@/tools/json-formatter/json-formatter"),
   "json-schema": () => import("@/tools/json-schema/json-schema"),

@@ -33,6 +33,7 @@
 | [JWT Debugger](apps/web/content/docs/tools/jwt-debugger.mdx)                 | Security  | Decode JSON Web Tokens, understand their claims and verify their signature.                                                  |
 | [UUID Generator & Inspector](apps/web/content/docs/tools/uuid-generator.mdx) | Security  | Generate UUIDs of version 4, 7, 1 and 5, and see what a UUID says about itself.                                              |
 | [cURL Converter](apps/web/content/docs/tools/curl-converter.mdx)             | HTTP      | Turn a curl command into code for fetch, Python requests, PHP Guzzle, Go or Java, with warnings for what can't be converted. |
+| [HTTP Headers Analyzer](apps/web/content/docs/tools/headers-analyzer.mdx)    | HTTP      | Paste response headers to see what each one does, and check caching, CORS and security headers.                              |
 | [SQL Formatter](apps/web/content/docs/tools/sql-formatter.mdx)               | Database  | Format or minify SQL for PostgreSQL, MySQL, SQLite and 17 other dialects.                                                    |
 | [Cron Expression Parser](apps/web/content/docs/tools/cron-parser.mdx)        | DevOps    | Read, build and check cron expressions for Unix and Quartz, and see the next runs.                                           |
 | [Environment Diff](apps/web/content/docs/tools/env-diff.mdx)                 | DevOps    | Compare two .env files and find missing variables, without showing their values.                                             |

@@ -269,6 +269,16 @@ test("animations are off when the user prefers reduced motion", async ({ page })
 });
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`HTTP Headers Analyzer has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/headers-analyzer", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await expect(page.getByTestId("score")).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
   test(`cURL Converter has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/tools/curl-converter", { waitUntil: "networkidle" });

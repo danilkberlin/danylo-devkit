@@ -3,6 +3,7 @@ import { cronParser } from "@/tools/cron-parser/manifest";
 import { curlConverter } from "@/tools/curl-converter/manifest";
 import { envDiff } from "@/tools/env-diff/manifest";
 import { hashGenerator } from "@/tools/hash-generator/manifest";
+import { headersAnalyzer } from "@/tools/headers-analyzer/manifest";
 import { jsonDiff } from "@/tools/json-diff/manifest";
 import { jsonFormatter } from "@/tools/json-formatter/manifest";
 import { jsonSchema } from "@/tools/json-schema/manifest";
@@ -31,6 +32,7 @@ export const tools: readonly ToolManifest[] = [
   cronParser,
   envDiff,
   jsonSchema,
+  headersAnalyzer,
   curlConverter,
   regexTester,
 ];
