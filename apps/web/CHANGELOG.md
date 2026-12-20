@@ -1,5 +1,13 @@
 # @devkit/web
 
+## 0.8.0
+
+### Minor Changes
+
+- 537b5a1: cURL Converter: turn a curl command into code for fetch, Python requests, PHP Guzzle, Go or Java.
+- 6a2a0a9: HTTP Headers Analyzer: see what each response header does, and check caching, CORS and security headers.
+- 716f3ba: Regex Tester: test JavaScript regular expressions live, with groups, replace, split and an explanation of the pattern.
+
 ## 0.7.0
 
 ### Minor Changes
