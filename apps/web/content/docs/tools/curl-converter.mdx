@@ -1,0 +1,139 @@
+---
+title: cURL Converter
+description: Turn a curl command into code for JavaScript fetch, Python requests, PHP Guzzle, Go net/http or Java HttpClient, with notes on what can't be converted.
+---
+
+## Overview
+
+The [cURL Converter](/tools/curl-converter) turns a curl command into code that sends the same request. Browsers can copy any request from the network tab as a curl command, so this is the quickest way from “it works in the browser” to “it works in my code”.
+
+## What it does
+
+It reads the command as a shell would, with quotes, escapes and line continuations, then writes code while you type. Each option that the code leaves out or handles differently gets a note next to the code, with a link to its place in the command. Nothing is dropped without a note.
+
+## How to use
+
+1. In the network tab of your browser, right-click a request and choose **Copy as cURL**. Chrome's **Copy as cURL (cmd)** works too.
+2. Paste the command.
+3. Choose the language above the code, then **Copy** or **Download** it.
+
+## Supported operations
+
+| Option                                                      | What the code does                                                     |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `-X`, `--request`                                           | Uses the method                                                        |
+| `-H`, `--header`, `-A`, `-e`, `-b`, `-r`, `--oauth2-bearer` | Sends the header. `-H 'Name:'` removes one that curl would add         |
+| `-d`, `--data`, `--data-raw`, `--data-binary`               | Sends the body, with `Content-Type: application/x-www-form-urlencoded` |
+| `--data-urlencode`                                          | Encodes the value first                                                |
+| `--json`                                                    | Sends JSON, with `Content-Type` and `Accept: application/json`         |
+| `-F`, `--form`, `--form-string`                             | Sends `multipart/form-data`; `name=@file` uploads the file             |
+| `-u`, `--user`                                              | Uses Basic authentication                                              |
+| `-G`, `--get`                                               | Puts the data into the query string                                    |
+| `-I`, `--head`                                              | Sends a HEAD request                                                   |
+| `-k`, `--insecure`                                          | Skips the certificate check where the library can                      |
+| `-L`, `--location`                                          | Follows redirects, as the libraries always do                          |
+| `--compressed`                                              | Accepts compressed responses                                           |
+| `--url`                                                     | Uses the URL                                                           |
+
+| Language   | Library                    | Needs                                |
+| ---------- | -------------------------- | ------------------------------------ |
+| JavaScript | `fetch`                    | Node 20 or a browser                 |
+| Python     | `requests`                 | `pip install requests`               |
+| PHP        | Guzzle 7                   | `composer require guzzlehttp/guzzle` |
+| Go         | `net/http`                 | Nothing                              |
+| Java       | `java.net.http.HttpClient` | Java 11                              |
+
+## Input examples
+
+A command as Chrome copies it:
+
+```bash
+curl 'https://api.example.com/v1/orders' \
+  -H 'accept: application/json' \
+  --json '{"product":"coffee","quantity":2}' \
+  --silent
+```
+
+## Output examples
+
+The code for **Python requests**:
+
+```python
+import requests
+
+headers = {
+    "accept": "application/json",
+    "Content-Type": "application/json",
+}
+
+json_data = {
+    "product": "coffee",
+    "quantity": 2,
+}
+
+response = requests.post(
+    "https://api.example.com/v1/orders",
+    headers=headers,
+    json=json_data,
+)
+
+print(response.status_code, response.text)
+```
+
+The note next to it:
+
+```text
+“--silent” only changes what curl shows or how it connects. The request is the same without it.
+```
+
+## Error handling
+
+| Command                       | Message                                                        |
+| ----------------------------- | -------------------------------------------------------------- |
+| `wget https://example.com`    | The command starts with “wget”, not with curl.                 |
+| `curl -d '{"a":1}`            | The ' has no closing '.                                        |
+| `curl https://example.com -H` | “-H” needs a value after it.                                   |
+| `curl -s`                     | The command has no URL.                                        |
+| `curl -F a=1 -d b=2 x.com`    | The command has both “-F” and “-d”. curl refuses to send both. |
+
+Options that the code doesn't convert are notes, not errors: the code works without them, but may behave differently.
+
+| Option                                    | Note                                                              |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| `-s`, `-v`, `-i`, `--http2` and similar   | Only changes curl's output or connection; the request is the same |
+| `--max-time`, `--proxy`, `-o`, `--cert` … | Not converted; add it by hand if you need it                      |
+| Unknown options                           | Left out; if one takes a value, the value may be read as a URL    |
+| `$TOKEN` and other shell variables        | Kept as text, not replaced by their value                         |
+| A pipe or `;` after the command           | Only the curl command is read                                     |
+
+## Limitations
+
+- Only the first URL is converted, and curl's URL patterns such as `[1-10]` are kept as they are.
+- Files of `-d @file` and `-F name=@file` are read when the code runs, so the code needs them next to it. In JavaScript, that needs Node.
+- curl follows redirects only with `-L`; the generated code follows them as the libraries do.
+- `fetch` and Java's `HttpClient` can't skip the certificate check, and `HttpClient` doesn't decompress responses: the code has a comment for `-k` and `--compressed`.
+- Go and Java set headers such as `Connection` and `Content-Length` themselves: the code leaves them out with a comment.
+- PowerShell commands, and the cookie and header files of `-b file` and `-H @file`, are not read.
+
+## Privacy & security
+
+The command stays in your browser. It is never sent, and never saved unless you turn on **Remember input**. The tool saves only the language. Commands copied from a browser often contain cookies and tokens: remove them before you share the code.
+
+## FAQ
+
+### Why does my command from Windows look different?
+
+**Copy as cURL (cmd)** escapes characters with `^`, for the Windows command prompt. The tool reads that form too.
+
+### Why does the code have a `Content-Type` that my command doesn't?
+
+curl adds `Content-Type: application/x-www-form-urlencoded` for `-d`, and `application/json` for `--json`. The code sends it too, so that the server sees the same request. Add `-H 'Content-Type: …'` to the command to choose another one.
+
+### Why is my JSON body a dictionary in Python but a text in another request?
+
+When the body is JSON and stays the same, the code writes it as a value of the language. Bodies with numbers of 16 digits or more stay text, because the language would round them.
+
+## Related tools
+
+- [URL Encoder, Decoder & Parser](/docs/tools/url-encoder) to read and edit the query of the URL.
+- [JSON to Types](/docs/tools/json-to-types) to write types for the JSON that the request returns.

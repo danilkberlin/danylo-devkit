@@ -269,6 +269,20 @@ test("animations are off when the user prefers reduced motion", async ({ page })
 });
 
 for (const colorScheme of ["light", "dark"] as const) {
+  test(`cURL Converter has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/curl-converter", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    // Waiting for the notes by their role made Firefox crash in axe here.
+    await expect(page.getByRole("textbox", { name: "Generated code" })).toContainText("fetch");
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("tab", { name: "Java", exact: true }).click();
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
   test(`Regex Tester has no serious axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("/tools/regex-tester", { waitUntil: "networkidle" });

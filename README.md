@@ -23,22 +23,23 @@
 
 <!-- tools:start, written by `pnpm readme` -->
 
-| Tool                                                                         | Category  | What it does                                                                                                        |
-| ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
-| [JSON Diff](apps/web/content/docs/tools/json-diff.mdx)                       | JSON      | Compare two JSON documents by structure and go through the changes.                                                 |
-| [JSON Formatter](apps/web/content/docs/tools/json-formatter.mdx)             | JSON      | Format, minify and sort JSON, with clear explanations of syntax errors.                                             |
-| [JSON Schema](apps/web/content/docs/tools/json-schema.mdx)                   | JSON      | Generate a JSON Schema from JSON, or check JSON against one.                                                        |
-| [JSON to Types](apps/web/content/docs/tools/json-to-types.mdx)               | JSON      | Turn sample JSON into types for TypeScript, Zod, Python, PHP or Java.                                               |
-| [Hash Generator](apps/web/content/docs/tools/hash-generator.mdx)             | Security  | Calculate MD5, SHA-1, SHA-2, SHA-3 and HMAC of text or files, and compare with a checksum.                          |
-| [JWT Debugger](apps/web/content/docs/tools/jwt-debugger.mdx)                 | Security  | Decode JSON Web Tokens, understand their claims and verify their signature.                                         |
-| [UUID Generator & Inspector](apps/web/content/docs/tools/uuid-generator.mdx) | Security  | Generate UUIDs of version 4, 7, 1 and 5, and see what a UUID says about itself.                                     |
-| [SQL Formatter](apps/web/content/docs/tools/sql-formatter.mdx)               | Database  | Format or minify SQL for PostgreSQL, MySQL, SQLite and 17 other dialects.                                           |
-| [Cron Expression Parser](apps/web/content/docs/tools/cron-parser.mdx)        | DevOps    | Read, build and check cron expressions for Unix and Quartz, and see the next runs.                                  |
-| [Environment Diff](apps/web/content/docs/tools/env-diff.mdx)                 | DevOps    | Compare two .env files and find missing variables, without showing their values.                                    |
-| [Base64 Encoder & Decoder](apps/web/content/docs/tools/base64.mdx)           | Utilities | Convert text and files to Base64, Base64URL or data URLs and back, with a preview.                                  |
-| [Regex Tester](apps/web/content/docs/tools/regex-tester.mdx)                 | Utilities | Test JavaScript regular expressions live: see matches and groups, replace and split, and read what each part means. |
-| [Timestamp Converter](apps/web/content/docs/tools/timestamp-converter.mdx)   | Utilities | Convert Unix time, ISO 8601 and RFC 2822 dates into each other, in any time zone.                                   |
-| [URL Encoder, Decoder & Parser](apps/web/content/docs/tools/url-encoder.mdx) | Utilities | Encode and decode URLs, split them into parts and edit their query parameters.                                      |
+| Tool                                                                         | Category  | What it does                                                                                                                 |
+| ---------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [JSON Diff](apps/web/content/docs/tools/json-diff.mdx)                       | JSON      | Compare two JSON documents by structure and go through the changes.                                                          |
+| [JSON Formatter](apps/web/content/docs/tools/json-formatter.mdx)             | JSON      | Format, minify and sort JSON, with clear explanations of syntax errors.                                                      |
+| [JSON Schema](apps/web/content/docs/tools/json-schema.mdx)                   | JSON      | Generate a JSON Schema from JSON, or check JSON against one.                                                                 |
+| [JSON to Types](apps/web/content/docs/tools/json-to-types.mdx)               | JSON      | Turn sample JSON into types for TypeScript, Zod, Python, PHP or Java.                                                        |
+| [Hash Generator](apps/web/content/docs/tools/hash-generator.mdx)             | Security  | Calculate MD5, SHA-1, SHA-2, SHA-3 and HMAC of text or files, and compare with a checksum.                                   |
+| [JWT Debugger](apps/web/content/docs/tools/jwt-debugger.mdx)                 | Security  | Decode JSON Web Tokens, understand their claims and verify their signature.                                                  |
+| [UUID Generator & Inspector](apps/web/content/docs/tools/uuid-generator.mdx) | Security  | Generate UUIDs of version 4, 7, 1 and 5, and see what a UUID says about itself.                                              |
+| [cURL Converter](apps/web/content/docs/tools/curl-converter.mdx)             | HTTP      | Turn a curl command into code for fetch, Python requests, PHP Guzzle, Go or Java, with warnings for what can't be converted. |
+| [SQL Formatter](apps/web/content/docs/tools/sql-formatter.mdx)               | Database  | Format or minify SQL for PostgreSQL, MySQL, SQLite and 17 other dialects.                                                    |
+| [Cron Expression Parser](apps/web/content/docs/tools/cron-parser.mdx)        | DevOps    | Read, build and check cron expressions for Unix and Quartz, and see the next runs.                                           |
+| [Environment Diff](apps/web/content/docs/tools/env-diff.mdx)                 | DevOps    | Compare two .env files and find missing variables, without showing their values.                                             |
+| [Base64 Encoder & Decoder](apps/web/content/docs/tools/base64.mdx)           | Utilities | Convert text and files to Base64, Base64URL or data URLs and back, with a preview.                                           |
+| [Regex Tester](apps/web/content/docs/tools/regex-tester.mdx)                 | Utilities | Test JavaScript regular expressions live: see matches and groups, replace and split, and read what each part means.          |
+| [Timestamp Converter](apps/web/content/docs/tools/timestamp-converter.mdx)   | Utilities | Convert Unix time, ISO 8601 and RFC 2822 dates into each other, in any time zone.                                            |
+| [URL Encoder, Decoder & Parser](apps/web/content/docs/tools/url-encoder.mdx) | Utilities | Encode and decode URLs, split them into parts and edit their query parameters.                                               |
 
 <!-- tools:end -->
 
