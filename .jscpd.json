@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/jscpd.json",
+  "path": ["apps/web/src", "apps/web/scripts", "packages"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/*.test.*",
+    "**/*.e2e.*",
+    "**/*.bench.*",
+    "**/*.fixture.*",
+    "**/fixtures/**",
+    "**/__fixtures__/**",
+    "**/test/**",
+    "**/*.d.ts",
+    "**/*.json",
+    "**/*.md"
+  ],
+  "format": ["typescript", "tsx", "javascript", "css"],
+  "minTokens": 50,
+  "threshold": 2,
+  "reporters": ["console"],
+  "gitignore": true,
+  "absolute": false
+}
