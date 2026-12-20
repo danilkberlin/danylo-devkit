@@ -25,8 +25,12 @@ export function splitCommand(command: string): Result<Word[]> {
   return isCmd(command) ? splitCmd(command) : splitBash(command);
 }
 
-/** Chrome's “Copy as cURL (cmd)” escapes every quote with `^`. */
-const isCmd = (command: string) => /\^"|\s\^\r?\n/.test(command);
+/**
+ * Chrome's “Copy as cURL (cmd)” escapes every quote with `^`, starting with the one around the URL,
+ * and ends continued lines with `^`. A `^"` further on can be text in quotes of Bash.
+ */
+const isCmd = (command: string) =>
+  /^\s*(?:\$\s+)?curl(?:\.exe)?\s+\^"/i.test(command) || /\s\^\r?\n/.test(command);
 
 const SIMPLE_ESCAPES: Record<string, string> = {
   a: "\x07",
