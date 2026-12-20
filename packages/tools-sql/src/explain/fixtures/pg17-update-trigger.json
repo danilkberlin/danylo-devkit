@@ -1,0 +1,65 @@
+[
+  {
+    "Plan": {
+      "Node Type": "ModifyTable",
+      "Operation": "Update",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "accounts",
+      "Alias": "accounts",
+      "Startup Cost": 0.29,
+      "Total Cost": 8.31,
+      "Plan Rows": 0,
+      "Plan Width": 0,
+      "Actual Startup Time": 0.093,
+      "Actual Total Time": 0.093,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "WAL Records": 3,
+      "WAL FPI": 1,
+      "WAL Bytes": 8401,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "accounts_pkey",
+          "Relation Name": "accounts",
+          "Alias": "accounts",
+          "Startup Cost": 0.29,
+          "Total Cost": 8.31,
+          "Plan Rows": 1,
+          "Plan Width": 14,
+          "Actual Startup Time": 0.021,
+          "Actual Total Time": 0.023,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Index Cond": "(id = 42)",
+          "Rows Removed by Index Recheck": 0,
+          "WAL Records": 0,
+          "WAL FPI": 0,
+          "WAL Bytes": 0
+        }
+      ]
+    },
+    "Planning Time": 0.077,
+    "Triggers": [
+      {
+        "Trigger Name": "RI_ConstraintTrigger_c_16502",
+        "Constraint Name": "accounts_owner_id_fkey",
+        "Relation": "accounts",
+        "Time": 0.191,
+        "Calls": 1
+      },
+      {
+        "Trigger Name": "accounts_audit",
+        "Relation": "accounts",
+        "Time": 1.472,
+        "Calls": 1
+      }
+    ],
+    "Execution Time": 1.811
+  }
+]

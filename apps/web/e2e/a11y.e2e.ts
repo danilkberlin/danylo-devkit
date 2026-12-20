@@ -267,3 +267,17 @@ test("animations are off when the user prefers reduced motion", async ({ page })
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`Regex Tester has no serious axe violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/tools/regex-tester", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Load sample" }).click();
+    await expect(page.getByTestId("explanation")).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole("tab", { name: "Replace" }).click();
+    await page.getByText("Cheat sheet").click();
+    expect(await violations(page)).toEqual([]);
+  });
+}

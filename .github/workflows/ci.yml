@@ -128,7 +128,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # The runner has Python, PHP and Java already.
+      # The runner has Python, PHP, Java and Go already.
       - name: Install Pydantic
         run: |
           python3 -m venv "$RUNNER_TEMP/python"
@@ -156,6 +156,13 @@ jobs:
           php --version
           javac -version
           pnpm --filter @devkit/tools-json exec vitest run src/types
+        env:
+          REQUIRE_COMPILERS: "1"
+
+      - name: Check the code of the cURL Converter
+        run: |
+          go version
+          pnpm --filter @devkit/tools-http exec vitest run src/curl/generate
         env:
           REQUIRE_COMPILERS: "1"
 
