@@ -1,10 +1,12 @@
 import type { HttpRequest } from "../model";
 import { generateFetch } from "./fetch";
+import { generatePhp } from "./php";
 import { generatePython } from "./python";
 
 const GENERATORS = {
   fetch: generateFetch,
   python: generatePython,
+  php: generatePhp,
 } as const satisfies Record<string, (request: HttpRequest) => string>;
 
 /** The languages to write code in. */

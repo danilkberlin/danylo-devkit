@@ -1,5 +1,219 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`PHP Guzzle > writes auth 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('GET', 'https://api.example.com/me', [
+    'auth' => ['ada', 's3cr€t'],
+    'decode_content' => 'gzip, deflate',
+    'verify' => false,
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes custom 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('PURGE', 'https://cdn.example.com/a');
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes file 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+use GuzzleHttp\\Psr7\\Utils;
+
+$client = new Client();
+
+$response = $client->request('POST', 'https://api.example.com/upload', [
+    'headers' => [
+        'Content-Type' => 'application/json',
+    ],
+    'body' => Utils::tryFopen('payload.json', 'r'),
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes form 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('PUT', 'https://api.example.com/search', [
+    'headers' => [
+        'Content-Type' => 'application/x-www-form-urlencoded',
+    ],
+    'body' => 'q=tea&size=2',
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes get 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('GET', 'https://api.example.com/items?page=2');
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes head 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('HEAD', 'https://example.com');
+
+echo $response->getStatusCode(), PHP_EOL, json_encode($response->getHeaders()), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes json 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('POST', 'https://api.example.com/orders', [
+    'headers' => [
+        'Accept' => 'application/json',
+        'Cookie' => 'a=1; b=2',
+        'Content-Type' => 'application/json',
+    ],
+    'json' => (object) [
+        '0' => 1.5,
+        'name' => 'Ada',
+        'tags' => [
+            'x',
+        ],
+        'meta' => new \\stdClass(),
+        'paid' => true,
+        'note' => null,
+    ],
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes longNumber 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('POST', 'https://example.com', [
+    'headers' => [
+        'Content-Type' => 'application/json',
+        'Accept' => 'application/json',
+    ],
+    'body' => '{"id":12345678901234567890}',
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes multipart 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+use GuzzleHttp\\Psr7\\Utils;
+
+$client = new Client();
+
+$response = $client->request('POST', 'https://api.example.com/profile', [
+    'multipart' => [
+        [
+            'name' => 'name',
+            'contents' => 'Ada',
+        ],
+        [
+            'name' => 'avatar',
+            'contents' => Utils::tryFopen('photos/me.png', 'r'),
+            'filename' => 'me.png',
+            'headers' => [
+                'Content-Type' => 'image/png',
+            ],
+        ],
+        [
+            'name' => 'doc',
+            'contents' => Utils::tryFopen('cv.pdf', 'r'),
+            'filename' => 'cv.pdf',
+        ],
+    ],
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
+exports[`PHP Guzzle > writes strings 1`] = `
+"<?php
+
+require 'vendor/autoload.php';
+
+use GuzzleHttp\\Client;
+
+$client = new Client();
+
+$response = $client->request('POST', 'https://example.com/a?q=$x', [
+    'headers' => [
+        'X-Quote' => 'it\\'s "quoted" \\\\ $HOME',
+        'Content-Type' => 'application/x-www-form-urlencoded',
+    ],
+    'body' => "line 1\\nline 2 é 'q' {\\"not\\":json",
+]);
+
+echo $response->getStatusCode(), PHP_EOL, $response->getBody(), PHP_EOL;
+"
+`;
+
 exports[`Python requests > writes auth 1`] = `
 "import requests
 
