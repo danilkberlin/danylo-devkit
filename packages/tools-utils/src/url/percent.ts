@@ -77,7 +77,7 @@ export function findBadEscape(
     });
     break;
   }
-  return problems.sort((a, b) => a.index - b.index)[0] ?? null;
+  return problems.toSorted((a, b) => a.index - b.index)[0] ?? null;
 }
 
 export function decodeUrl(text: string, mode: UrlMode): Result<string> {

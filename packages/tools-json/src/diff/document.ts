@@ -44,7 +44,7 @@ export class DocumentReader {
         const parts = [...properties(document, node)].map(
           ([key, child]) => `${JSON.stringify(key)}:${ids[child]}`,
         );
-        return `{${parts.sort().join()}`;
+        return `{${parts.toSorted().join()}`;
       }
       case "array": {
         const parts = items(document, node).map((child) => ids[child] ?? -1);

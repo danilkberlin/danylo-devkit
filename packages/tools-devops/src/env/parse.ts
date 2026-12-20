@@ -45,6 +45,7 @@ const NAME = /(export\s+)?([\w.-]+)(?:\s*=|:\s)/y;
 const REST_OF_LINE = /.*/y;
 const UNQUOTED = /[^#\n]*/y;
 /** What may follow a closing quote: nothing, or a comment. */
+// eslint-disable-next-line sonarjs/duplicates-in-character-class -- false positive: \S and the line breaks don't overlap
 const AFTER_QUOTE = /[^\S\n\u2028\u2029]*(?:#.*)?$/my;
 
 /** The start of `${NAME}`, also with an alternative such as `${NAME:-text}`. */

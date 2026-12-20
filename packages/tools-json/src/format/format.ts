@@ -276,6 +276,7 @@ class Printer {
 
   private lineBreak(depth: number): string {
     if (this.indent === "") return "";
+    // eslint-disable-next-line sonarjs/no-nested-assignment -- caches the line break and returns it
     return (this.breaks[depth] ??= `\n${this.indent.repeat(depth)}`);
   }
 

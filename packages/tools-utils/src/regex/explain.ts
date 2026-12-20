@@ -265,7 +265,7 @@ function describeEscape(
       description: `A character that does ${not}have the Unicode property “${property}”.`,
     };
   }
-  if (/^\\(x|u)/.test(text) && text.length > 2) {
+  if (/^\\[xu]/.test(text) && text.length > 2) {
     const hex = text.replace(/^\\[xu]\{?|\}$/g, "");
     const char = String.fromCodePoint(Number.parseInt(hex, 16));
     return {
