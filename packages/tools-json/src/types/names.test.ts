@@ -22,6 +22,11 @@ describe("convertCase", () => {
     expect(convertCase(text, "snake")).toBe(snake);
   });
 
+  it("leaves out letters that can't be part of a name", () => {
+    expect(convertCase("ⸯ", "pascal")).toBe("");
+    expect(convertCase("aⸯb", "snake")).toBe("a_b");
+  });
+
   it("always returns a valid identifier or nothing", () => {
     fc.assert(
       fc.property(
