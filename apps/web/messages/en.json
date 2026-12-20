@@ -806,6 +806,23 @@
     "unknown": "The tool doesn't know this header. Headers that start with X- are often specific to an application.",
     "learnMore": "More about {name}"
   },
+  "curlConverter": {
+    "input": "curl command",
+    "inputLabel": "curl command to convert",
+    "placeholder": "Paste a curl command, for example from “Copy as cURL” in the network tab of your browser…",
+    "output": "Code",
+    "outputLabel": "Generated code",
+    "target": "Language",
+    "targets": {
+      "fetch": "JavaScript fetch",
+      "python": "Python requests",
+      "php": "PHP Guzzle",
+      "go": "Go",
+      "java": "Java"
+    },
+    "warnings": "{count, plural, one {# note about the conversion} other {# notes about the conversion}}",
+    "idle": "Paste a curl command to convert it"
+  },
   "regexTester": {
     "mode": "What to do",
     "match": "Match",
