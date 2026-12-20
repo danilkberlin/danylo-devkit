@@ -5,7 +5,9 @@ Logic of the HTTP tools. Pure TypeScript that uses only web standards, so it run
 ## cURL commands
 
 ```ts
-const result = parseCurl(`curl 'https://api.example.com/items' -H 'accept: application/json' --data-raw '{"a":1}'`);
+const result = parseCurl(
+  `curl 'https://api.example.com/items' -H 'accept: application/json' --data-raw '{"a":1}'`,
+);
 // method: "POST", url, headers, body: { type: "text", text: '{"a":1}' }, auth, flags
 splitCommand(`curl -H 'a: b'`); // the words, as a shell splits them
 ```
