@@ -10,6 +10,13 @@ export {
 export { parseCurl } from "./curl/parse";
 export { MAX_COMMAND_LENGTH, splitCommand, type Word } from "./curl/tokenize";
 export {
+  analyzeHeaders,
+  type CheckArea,
+  type CheckStatus,
+  type HeaderAnalysis,
+  type HeaderCheck,
+} from "./headers/analyze/index";
+export {
   findHeaderInfo,
   HEADER_CATEGORIES,
   HEADER_INFO,
