@@ -1,4 +1,4 @@
-import { findHeader, type HttpHeader, type HttpRequest } from "../model";
+import { findHeader, type HttpRequest } from "../model";
 
 /** A header with all the values that the command gives it. */
 export interface MergedHeader {
@@ -58,8 +58,6 @@ export const indent = (text: string, by: string) => text.replaceAll("\n", `\n${b
 
 /** For JavaScript and Python: a string in double quotes, which both read the same way. */
 export const quoted = (text: string) => JSON.stringify(text);
-
-export type { HttpHeader };
 
 /** Replaces halves of emoji that have no other half with U+FFFD, as `toWellFormed` does. */
 export const wellFormed = (text: string) =>
